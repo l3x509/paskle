@@ -287,6 +287,20 @@ details.lesson[open] summary{border-bottom:1px solid var(--line)}
 .gl[hidden],.gl-none[hidden]{display:none}
 .gl-none{padding:14px 16px;color:var(--muted)}
 .gl .tag{font-size:.74rem;font-weight:700;color:var(--muted)}
+.glink{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--line);cursor:pointer}
+.glink:first-child{border-top:0}
+.glink:hover{background:var(--accent-soft)}
+.glink .tag{display:inline-flex;align-items:center;gap:4px;align-self:center}
+/* Key terms: flashcards and word quiz */
+.wpick{display:flex;flex-direction:column;gap:10px}
+.wico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.fcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:240px;padding:28px 20px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg)}
+.fcard.on{border-color:var(--accent)}
+.fterm{font-family:var(--display);font-size:1.9rem;line-height:1.2;overflow-wrap:anywhere}
+.fmean{font-size:1.3rem;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
+.fcard .back{align-self:center}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score-line{font-size:1.2rem}
 
 /* Plans */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -871,6 +885,14 @@ Object.assign(UI.ht,{estScore:"nòt ou estime",estNeed:"Reponn {k} kesyon ankò 
 Object.assign(UI.en,{estScore:"estimated score",estNeed:"Answer {k} more questions to see your estimated score.",passMark:"Pass: {p}%",estBasis:"Based on {a} of {b} topics",examShort:"{n} questions · {m} minutes",examFree:"Mini exam: 5 questions",missedSub:"{n} questions to retry",focus:"Where to focus",startHere:"Start here",allTopics:"All topics",notStarted:"Not started",pctRight:"{p}% right",topicsSub:"Each bar shows how many you get right. The gold mark is the passing score ({p}%).",pickOne:"Choose an answer",timeLeft:"Time left",verdictPass:"This score would pass.",verdictNeed:"You needed {k} more right answers to pass.",retryWrong:"Retry the {n} you missed",reviewMistakes:"See your mistakes ({n})"});
 
 Object.assign(UI.ht,{estCover:"Pratike nan {k} lòt sijè pou wè nòt ou estime.",verdictMini:"Mini egzamen {n} kesyon. Vrè egzamen an gen {N}."});
+Object.assign(UI.ht,{words:"Pratike mo kle yo",wordsSub:"Aprann mo anglè ou pral wè sou egzamen an.",flash:"Kat memwa",flashSub:"Gade mo a, devine sa l vle di, epi vire kat la.",
+ drill:"Kesyon sou mo",drillSub:"10 kesyon: jwenn bon sans lan.",show:"Montre sa l vle di",knowIt:"Mwen konnen l",notYet:"Ankò",knownOf:"Ou konnen {a} sou {b} mo",
+ taughtIn:"Ou jwenn li nan",deckDone:"Ou fin pase tout kat yo.",restart:"Rekòmanse",wordQ:"Kisa mo anglè sa a vle di?",wordQrev:"Ki mo anglè ki vle di sa?",
+ drillScore:"{a} sou {b} bon repons",reviewWords:"Mo pou revize",noWords:"Poko gen ase mo pou egzamen sa a.",card:"Kat",feedback:"Voye yon kòmantè",rate:"Bay Paskle yon nòt sou Google Play"});
+Object.assign(UI.en,{words:"Practice key terms",wordsSub:"Learn the English words you will see on the exam.",flash:"Flashcards",flashSub:"See the word, guess what it means, then flip the card.",
+ drill:"Word quiz",drillSub:"10 questions: pick the right meaning.",show:"Show the meaning",knowIt:"I know it",notYet:"Again",knownOf:"You know {a} of {b} words",
+ taughtIn:"Taught in",deckDone:"You went through every card.",restart:"Start over",wordQ:"What does this English word mean?",wordQrev:"Which English word means this?",
+ drillScore:"{a} of {b} right",reviewWords:"Words to review",noWords:"Not enough words for this exam yet.",card:"Card",feedback:"Send feedback",rate:"Rate Paskle on Google Play"});
 Object.assign(UI.en,{estCover:"Practice {k} more topics to see your estimated score.",verdictMini:"A {n}-question mini exam. The real test has {N}."});
 
 /* ---------- Launch switches ----------
@@ -878,7 +900,9 @@ Object.assign(UI.en,{estCover:"Practice {k} more topics to see your estimated sc
    accounts:false = no sign-in screen or account card; progress stays on the device.
    Turn each on only when the real service is connected (Play Billing / Stripe; Supabase Auth). */
 const CONFIG={payments:false,accounts:false};
-const APP_VERSION="1.0.3";  /* the Android build reads this as its versionName */
+const FEEDBACK_EMAIL="support@paskleapp.com";
+const PLAY_URL="https://play.google.com/store/apps/details?id=app.lexcellent.paskle";
+const APP_VERSION="1.1.0";  /* the Android build reads this as its versionName */
 /* Running inside the Android app? The app build adds vendor/capacitor.js, which registers the native plugins. */
 const NATIVE=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform());
 const capPlugin=n=>{try{return NATIVE&&window.capacitorExports?window.capacitorExports.registerPlugin(n):null}catch(e){return null}};
@@ -902,11 +926,21 @@ const T=()=>S.track&&TR[S.track]&&!TR[S.track].soon?S.track:null;
 function daysLeft(){if(!S.examDate)return null;return Math.round((new Date(S.examDate+"T00:00:00")-today0())/864e5)}
 function topicStats(t,tp){const qs=Q.filter(x=>x.t===t&&x.tp===tp);let ok=0,done=0;qs.forEach(x=>{const h=S.hist[x.id];if(h){done++;if(h.ok)ok++}});return{total:Math.max(qs.length,((window.QN||{})[t]||{})[tp]||0),ok,done,avail:qs.filter(avail).length}}
 function nextGuide(t){const gs=GUIDES.filter(g=>g.t===t).sort((a,b)=>a.n-b.n);return gs.find(g=>!g.check.every(id=>S.hist[id]&&S.hist[id].ok))||null}
-const ic={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',learn:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/><path d="M9 8h6M9 12h6"/>',
+const ic={cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-2"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',learn:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/><path d="M9 8h6M9 12h6"/>',
  practice:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/>',account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
  chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>'};
 const svg=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 const strip=h=>h.replace(/<span class="en">.*<\/span>/,"");
+/* ---------- Key terms: flashcards and word quiz ---------- */
+const fmtN=(k,o)=>U(k).replace(/\{(\w)\}/g,(m,c)=>o[c]);
+/* The guide chapter that teaches a glossary term (same exam), or null */
+const termGuide=(term,code)=>{const t=(Object.keys(TR).find(k=>TR[k].code===code)),w=term.toLowerCase();
+ const g=GUIDES.filter(x=>x.t===t).sort((a,b)=>a.n-b.n).find(x=>(x.terms||[]).some(z=>z[0].toLowerCase()===w));return g||null};
+const wordsOn=()=>S.lang!=="en"; /* meanings are shown in Kreyòl, French or Spanish */
+const wordPool=t=>{const code=TR[t].code;return GL.filter(g=>g[2]===code).map(g=>({k:code+"|"+g[0].toLowerCase(),en:g[0],ht:g[1],code}))};
+const wordInfo=k=>(S.words||{})[k]||{};
+function wordMark(k,known,miss){S.words=S.words||{};const w=Object.assign({},S.words[k]);w.k=known?1:0;if(miss)w.m=(w.m||0)+1;else if(known&&w.m)w.m=Math.max(0,w.m-1);w.t=Date.now();S.words[k]=w;save()}
+const meaning=w=>LT(w.en,w.ht);
 
 /* Estimated score: accuracy on answered questions in each topic, weighted by the topic's share of the exam
    (the CNA blueprint) or equally (HHA). Shown once the learner has answered EST_MIN questions. */
@@ -978,6 +1012,9 @@ const views={
   const chap=gs.map(g=>{const ok=g.check.filter(id=>S.hist[id]&&S.hist[id].ok).length,done=ok===g.check.length;
    return `<button type="button" class="li" data-act="openGuide" data-v="${g.id}" aria-label="${esc(U("chapter"))} ${g.n}"><span class="chrow"><span class="chnum">${g.n}</span><span><b>${strip(LO(g.title))}</b>${g.observed?`<br><span class="small muted">${esc(U("observed"))}</span>`:""}</span></span><span class="cnt">${done?'<span class="pill ok">✓</span>':`${ok}/${g.check.length}`} ${g.free||prem?"":lockIcon}</span></button>`}).join("");
   return `<section><h1>${esc(U("learnTitle"))}</h1><p class="muted">${esc(U("learnSub"))}</p></section>
+  ${wordsOn()&&wordPool(t).length>=4?`<section><h2>${esc(U("words"))}</h2><p class="small muted">${esc(U("wordsSub"))}</p>
+   <div class="wpick"><button type="button" class="choice" data-act="startFlash"><span class="wico">${svg("cards",22)}</span><span><b>${esc(U("flash"))}</b><span class="small muted">${esc(fmtN("knownOf",{a:wordPool(t).filter(w=>wordInfo(w.k).k).length,b:wordPool(t).length}))}</span></span></button>
+   <button type="button" class="choice" data-act="startDrill"><span class="wico">${svg("practice",22)}</span><span><b>${esc(U("drill"))}</b><span class="small muted">${esc(U("drillSub"))}</span></span></button></div></section>`:""}
   ${gs.length?`<section><h2>${esc(U("guides"))}</h2><div class="list">${chap}</div></section>`:`<p class="small muted">${esc(U("guidesLocked"))}</p>`}
   ${(()=>{if(t!=="cna")return "";const sh=GUIDES.filter(g=>g.t==="hha"&&Q.some(x=>x.t==="cna"&&x.g===g.id)).sort((a,b)=>a.n-b.n);
    return sh.length?`<section><h2>${esc(U("alsoGuides"))}</h2><div class="list">${sh.map(g=>`<button type="button" class="li" data-act="openGuide" data-v="${g.id}"><span class="chrow"><span class="chnum">${g.n}</span><b>${strip(LO(g.title))}</b></span><span class="cnt">${prem||g.free?"":lockIcon}</span></button>`).join("")}</div></section>`:""})()}
@@ -992,7 +1029,38 @@ const views={
   <section><h1>${esc(U("glossTitle"))}</h1><p class="muted">${esc(U("glossSub"))}</p>
    <label for="gq" class="eyebrow">${esc(U("search"))}</label><input id="gq" class="search" type="search" placeholder="${esc(U("search"))}" autocomplete="off" value="${esc(V.q||"")}">
    <label class="small"><input type="checkbox" data-act="allTerms" ${all?"checked":""}> ${esc(U("allTerms"))}</label></section>
-  <div class="list" id="gl">${rows.map(g=>`<div class="gl" data-s="${esc(fold(g[0]+' '+g[1]+' '+LT(g[0],g[1])))}"><b>${esc(g[0])}</b><span>${esc(LT(g[0],g[1]))}</span><span class="tag">${all?esc(codeName(g[2])):""}</span></div>`).join("")}<p class="gl-none" id="glNone" hidden>${esc(U("noTerms"))}</p></div>`;
+  <div class="list" id="gl">${rows.map(g=>{const gd=termGuide(g[0],g[2]),inner=`<b>${esc(g[0])}</b><span>${esc(LT(g[0],g[1]))}</span><span class="tag">${all?esc(codeName(g[2])):""}${gd?svg("chev",16):""}</span>`;
+   return gd?`<button type="button" class="gl glink" data-act="openGuide" data-v="${gd.id}" data-s="${esc(fold(g[0]+' '+g[1]+' '+LT(g[0],g[1])))}" aria-label="${esc(g[0])}: ${esc(LT(g[0],g[1]))}. ${esc(U("taughtIn"))} ${esc(U("chapter"))} ${gd.n}">${inner}</button>`
+    :`<div class="gl" data-s="${esc(fold(g[0]+' '+g[1]+' '+LT(g[0],g[1])))}">${inner}</div>`}).join("")}<p class="gl-none" id="glNone" hidden>${esc(U("noTerms"))}</p></div>`;
+ },
+ flash(){
+  const d=V.deck||[],w=d[V.i],t=T(),pool=wordPool(t),known=pool.filter(x=>wordInfo(x.k).k).length;
+  const back=`<button type="button" class="back bk" data-act="nav" data-v="learn">${esc(U("back"))}</button>`;
+  if(!w)return `${back}<section><h1>${esc(U("flash"))}</h1><p class="muted">${esc(U("deckDone"))}</p><p><b>${esc(fmtN("knownOf",{a:known,b:pool.length}))}</b></p></section>
+   <button type="button" class="btn full" data-act="startFlash">${esc(U("restart"))}</button><button type="button" class="btn ghost full" data-act="startDrill">${esc(U("drill"))}</button>`;
+  const gd=termGuide(w.en,w.code);
+  return `${back}<section><h1>${esc(U("flash"))}</h1><p class="small muted">${esc(U("card"))} ${V.i+1} / ${d.length} · ${esc(fmtN("knownOf",{a:known,b:pool.length}))}</p></section>
+  <div class="fcard${V.flip?" on":""}" aria-live="polite"><span class="eyebrow">English</span><b class="fterm" lang="en">${esc(w.en)}</b>
+   ${V.flip?`<span class="fmean">${esc(meaning(w))}</span>${gd?`<button type="button" class="back" data-act="openGuide" data-v="${gd.id}">${esc(U("taughtIn"))}: ${esc(U("chapter"))} ${gd.n}, ${strip(LO(gd.title))}</button>`:""}`:""}</div>
+  ${V.flip?`<div class="fbtns"><button type="button" class="btn ghost" data-act="flashMark" data-v="0">${esc(U("notYet"))}</button><button type="button" class="btn" data-act="flashMark" data-v="1">${esc(U("knowIt"))}</button></div>`
+   :`<button type="button" class="btn full" data-act="flashShow">${esc(U("show"))}</button>`}`;
+ },
+ drill(){
+  const back=`<button type="button" class="back bk" data-act="nav" data-v="learn">${esc(U("back"))}</button>`,qs=V.dq||[],n=qs.length;
+  if(!n)return `${back}<p class="muted">${esc(U("noWords"))}</p>`;
+  if(V.i>=n){const right=qs.filter(q=>q.a===q.c).length,miss=qs.filter(q=>q.a!==q.c);
+   return `${back}<section><h1>${esc(U("drill"))}</h1><p class="score-line"><b>${esc(fmtN("drillScore",{a:right,b:n}))}</b></p></section>
+   ${miss.length?`<section><h2>${esc(U("reviewWords"))}</h2><div class="list">${miss.map(q=>`<div class="gl"><b>${esc(q.w.en)}</b><span>${esc(meaning(q.w))}</span><span></span></div>`).join("")}</div></section>`:""}
+   <button type="button" class="btn full" data-act="startDrill">${esc(U("restart"))}</button><button type="button" class="btn ghost full" data-act="startFlash">${esc(U("flash"))}</button>`}
+  const q=qs[V.i],done=q.a!==undefined,label=o=>q.rev?o.en:meaning(o);
+  const opts=q.o.map((o,pos)=>{const cls=!done?"":pos===q.c?"ok":pos===q.a?"bad":"dim";
+   return `<button type="button" class="opt ${cls}" data-act="drillPick" data-v="${pos}" ${done?"disabled":""}><span class="ltr">${"ABCD"[pos]}</span><span${q.rev?' lang="en"':""}>${esc(label(o))}</span></button>`}).join("");
+  return `${back}<div class="qhead"><span class="qcount">${esc(U("question"))} <b>${V.i+1}</b> / ${n}</span></div>
+  <h1 class="sr">${esc(U("drill"))}</h1>
+  <p class="small muted">${esc(U(q.rev?"wordQrev":"wordQ"))}</p><p class="qtext"${q.rev?"":' lang="en"'}><b>${esc(q.rev?meaning(q.w):q.w.en)}</b></p>
+  <div class="opts">${opts}</div>
+  ${done?`<div class="fb ${q.a===q.c?"yes":"no"}"><h3>${esc(q.a===q.c?U("right"):U("wrong"))}</h3><span class="term"><b lang="en">${esc(q.w.en)}</b><span>=</span><span>${esc(meaning(q.w))}</span></span></div>`:""}
+  <div class="qbar"><div class="in">${done?`<button type="button" class="btn" data-act="drillNext">${esc(V.i===n-1?U("finish"):U("next"))}</button>`:`<span class="hint">${esc(U("pickOne"))}</span>`}</div></div>`;
  },
  switch(){
   return `<button type="button" class="back bk" data-act="nav" data-v="home">${esc(U("back"))}</button>
@@ -1013,6 +1081,8 @@ const views={
    <label class="li static" for="ed"><span>${esc(U("examDate"))}</span><input id="ed" class="date" type="date" value="${S.examDate||""}"></label>
    ${faqOf(t)?`<button type="button" class="li" data-act="nav" data-v="faq"><span>${esc(U("faq"))}</span>${svg("chev",16)}</button>`:""}
    <button type="button" class="li" data-act="nav" data-v="sources"><span>${esc(U("viewSources"))}</span>${svg("chev",16)}</button>
+   <a class="li" href="mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Paskle "+APP_VERSION+" ("+CODE(tr)+")")}"><span>${esc(U("feedback"))}</span>${svg("chev",16)}</a>
+   ${NATIVE?`<a class="li" href="${PLAY_URL}" target="_blank" rel="noopener"><span>${esc(U("rate"))}</span>${svg("chev",16)}</a>`:""}
    <a class="li" href="privacy.html"><span>${esc(U("privacy"))}</span>${svg("chev",16)}</a>
    <a class="li" href="terms.html"><span>${esc(U("terms"))}</span>${svg("chev",16)}</a>
    ${u?`<button type="button" class="li danger" data-act="delAcct"><span>${esc(U("delAcct"))}</span></button>`:""}
@@ -1197,7 +1267,7 @@ function render(){
  const off=document.getElementById("offline");off.hidden=navigator.onLine!==false;off.textContent=U("offline");
  const tc=document.getElementById("trackChip");tc.hidden=ob||!T();if(T())tc.querySelector("b").textContent=CODE(TR[T()]);
  document.querySelectorAll("[data-ui]").forEach(el=>el.textContent=U(el.dataset.ui));
- const tab={home:"home",switch:"home",faq:"home",quiz:"practice",result:"practice",practice:"practice",learn:"learn",guide:"learn",glossary:"learn",account:"account",auth:"account",upgrade:"account",sources:"account"}[V.view];
+ const tab={home:"home",switch:"home",faq:"home",quiz:"practice",result:"practice",practice:"practice",learn:"learn",guide:"learn",glossary:"learn",flash:"learn",drill:"learn",account:"account",auth:"account",upgrade:"account",sources:"account"}[V.view];
  document.querySelectorAll("nav.tabs button").forEach(b=>b.dataset.v===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  document.getElementById("app").innerHTML=views[V.view]();
  if(V.view==="quiz"&&sess.mode==="exam"){
@@ -1229,6 +1299,22 @@ const H={
  obExam:v=>{if(!TR[v]||TR[v].soon)return;S.track=v;save();go("onboard",{step:2},{replace:true});wantMore(v)},
  obDone:()=>{const d=document.getElementById("obd").value;S.examDate=d||null;save();navDepth=0;go("home",null,{replace:true})},
  obSkip:()=>{S.examDate=null;save();navDepth=0;go("home",null,{replace:true})},
+ startFlash:()=>{const t=T(),pool=wordPool(t);if(!pool.length)return;
+  /* words you don't know yet come first, then the rest; each group shuffled */
+  const deck=shuffle(pool.filter(w=>!wordInfo(w.k).k)).concat(shuffle(pool.filter(w=>wordInfo(w.k).k)));
+  go("flash",{deck,i:0,flip:false},{replace:["flash","drill"].includes(V.view)})},
+ flashShow:()=>{V.flip=true;render()},
+ flashMark:v=>{const w=V.deck[V.i];if(!w)return;wordMark(w.k,v==="1",v!=="1");V.i++;V.flip=false;try{history.replaceState({V,d:navDepth},"")}catch(e){}render();window.scrollTo(0,0)},
+ startDrill:()=>{const t=T(),pool=wordPool(t);if(pool.length<4)return;
+  /* missed and not-yet-known words first, then the rest */
+  const rank=w=>{const i=wordInfo(w.k);return (i.m||0)*2+(i.k?0:1)+Math.random()};
+  const same=w=>fold(meaning(w))===fold(w.en),cand=pool.filter(w=>!same(w));if(cand.length<4)return;
+  const pick=cand.slice().sort((a,b)=>rank(b)-rank(a)).slice(0,Math.min(10,cand.length));
+  const dq=pick.map((w,i)=>{const seen=new Set([fold(meaning(w))]),others=shuffle(cand.filter(o=>o.k!==w.k&&o.en.toLowerCase()!==w.en.toLowerCase())).filter(o=>{const m=fold(meaning(o));if(seen.has(m))return false;seen.add(m);return true}).slice(0,3);
+   const o=shuffle([w].concat(others));return {w,o,c:o.indexOf(w),rev:i%2===1}});
+  go("drill",{dq:shuffle(dq),i:0},{replace:["flash","drill"].includes(V.view)})},
+ drillPick:v=>{const q=V.dq[V.i];if(!q||q.a!==undefined)return;q.a=+v;wordMark(q.w.k,q.a===q.c,q.a!==q.c);try{history.replaceState({V,d:navDepth},"")}catch(e){}render()},
+ drillNext:()=>{V.i++;try{history.replaceState({V,d:navDepth},"")}catch(e){}render();window.scrollTo(0,0)},
  setTrack:v=>{if(!TR[v]||TR[v].soon)return;S.track=v;save();go("home");wantMore(v)},
  quick:()=>start("quick",T()),
  practice:v=>start("practice",T(),v||null),

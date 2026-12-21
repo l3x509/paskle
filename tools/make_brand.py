@@ -1,126 +1,117 @@
-"""Draw the Paskle logo (the k in Paskle is a key) and every icon and store graphic made from it.
-Usage (from the repo root): python3 tools/make_brand.py
-Needs: fonttools + brotli (pip), Playwright with Chromium (for the PNG files).
+"""Make every Paskle logo, icon and store graphic from the two source images in brand/source/.
+Usage (from the repo root): python3 tools/make_brand.py        Needs: pillow, numpy, opencv-python.
+Sources:  brand/source/paskle-icon-source.png  (app icon on a white page)
+          brand/source/paskle-logo-source.png  (full logo with tagline on a white page)
 Writes:
-  brand/paskle-wordmark-dark.svg, brand/paskle-wordmark-light.svg, brand/paskle-k.svg, brand/paskle-icon.svg
-  icons/icon.svg, icons/icon-192.png, icons/icon-512.png, icons/icon-maskable-512.png
+  brand/paskle-logo.png          full-colour logo, transparent background (light pages)
+  brand/paskle-logo-dark.png     logo for dark backgrounds: blue parts white, gold kept
+  brand/paskle-logo-header.png   dark-background logo without the tagline, for the app header
+  brand/og-image.png             link-preview image (1024x500)
+  icons/icon-192.png, icons/icon-512.png (rounded corners), icons/icon-maskable-512.png, icons/favicon.png
   android-app/assets/icon-only.png, icon-foreground.png, icon-background.png, splash.png, splash-dark.png
-  android-app/store-assets/play-icon-512.png, feature-graphic.png, brand/og-image.png
-and prints the inline SVG used in the index.html header."""
-import asyncio, os
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
+  android-app/store-assets/play-icon-512.png, feature-graphic.png
+After it runs: cd android-app && npm run icons
+Store screenshots (android-app/store-assets/screenshots) are separate; the website's install screenshots are smaller copies in brand/screens/."""
+import os
+import numpy as np, cv2
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONT = os.path.join(ROOT, "fonts", "atkinson-hyperlegible-latin-700-normal.woff2")
-NAVY, BRASS, BRASS_DARK, WHITE = "#13213D", "#E3A83A", "#C88A12", "#F0F4FC"
+P = lambda *a: os.path.join(ROOT, *a)
+NAVY = (14, 24, 48)          # dark splash background, close to the app's dark theme
 
-# Units: font size 1000, baseline at y=1000 (SVG y grows downward).
-S = 130                     # stroke width of the key-k, matched to the letters
-font = TTFont(FONT); gs = font.getGlyphSet(); cmap = font.getBestCmap(); hmtx = font["hmtx"]
+def load(rel): return np.array(Image.open(P(rel)).convert("RGB"))
 
-def glyphs(text, x0):
-    """Path data for text set at x0 on the baseline, and the x after the last letter."""
-    out, x = [], x0
-    for ch in text:
-        name = cmap[ord(ch)]
-        pen = SVGPathPen(gs); gs[name].draw(pen)
-        out.append(f'<path transform="translate({x} 1000) scale(1 -1)" d="{pen.getCommands()}"/>')
-        x += hmtx[name][0]
-    return "".join(out), x
+def save(arr, rel):
+    os.makedirs(os.path.dirname(P(rel)), exist_ok=True)
+    Image.fromarray(arr).save(P(rel)); print("wrote", rel, arr.shape[1], "x", arr.shape[0])
 
-def key_k(cx, cls_attr):
-    """The k drawn as a key: round bow with a hole on top of the stem, arms as the key's bit."""
-    r, hole, cy = S * 1.25, S * 0.42, 150
-    bow = (f'M{cx - r},{cy}a{r},{r} 0 1,0 {2 * r},0a{r},{r} 0 1,0 {-2 * r},0z'
-           f'M{cx - hole},{cy}a{hole},{hole} 0 1,1 {2 * hole},0a{hole},{hole} 0 1,1 {-2 * hole},0z')
-    return (f'<g {cls_attr}><path fill-rule="evenodd" d="{bow}"/>'
-            f'<g fill="none" stroke-width="{S}" stroke-linecap="round" stroke-linejoin="round">'
-            f'<path d="M{cx},990V300"/><path d="M{cx + 0.3 * S},760L{cx + 2.55 * S},510"/><path d="M{cx + 0.95 * S},710L{cx + 2.65 * S},990"/></g></g>')
+def bbox(mask, pad=0):
+    ys, xs = np.where(mask); h, w = mask.shape
+    return max(0, ys.min() - pad), min(h, ys.max() + 1 + pad), max(0, xs.min() - pad), min(w, xs.max() + 1 + pad)
 
-K_LEFT, K_RIGHT = S * 1.25, S * 2.65 + S / 2     # extent of the key-k around its stem centre
-K_TOP, K_BOTTOM = 150 - S * 1.25, 990 + S / 2
+# ---------- the icon: a full-bleed square without the white corners ----------
+def icon_square():
+    src = load("brand/source/paskle-icon-source.png")
+    ink = src.min(axis=2) < 235                                    # everything that is not the white page
+    y0, y1, x0, x1 = bbox(ink); sq = src[y0:y1, x0:x1].copy()
+    s = min(sq.shape[:2]); sq = cv2.resize(sq, (s, s), interpolation=cv2.INTER_AREA)
+    # the white corners outside the rounded square: flood from each corner, then paint them with the nearby blue
+    white = (sq.min(axis=2) >= 200).astype(np.uint8); outside = np.zeros((s + 2, s + 2), np.uint8)
+    for cx, cy in ((0, 0), (s - 1, 0), (0, s - 1), (s - 1, s - 1)):
+        if white[cy, cx]: cv2.floodFill(white, outside, (cx, cy), 2)
+    hole = cv2.dilate((white == 2).astype(np.uint8) * 255, np.ones((9, 9), np.uint8))
+    full = cv2.inpaint(cv2.cvtColor(sq, cv2.COLOR_RGB2BGR), hole, 25, cv2.INPAINT_TELEA)
+    full = cv2.cvtColor(full, cv2.COLOR_BGR2RGB)
+    e = int(s * 0.015)                                             # trim the thin rim the source draws around its square
+    return cv2.resize(full[e:s - e, e:s - e], (s, s), interpolation=cv2.INTER_CUBIC)
 
-def wordmark(letters, key, key_attr=None):
-    pas, x = glyphs("Pas", 0)
-    cx = x + 135
-    le, end = glyphs("le", cx + K_RIGHT + 10)
-    w = end + 20
-    k = key_k(cx, key_attr or f'fill="{key}" stroke="{key}"')
-    vb = f"-10 {K_TOP - 10:.0f} {w + 20:.0f} {K_BOTTOM - K_TOP + 20:.0f}"
-    return vb, f'<g fill="{letters}">{pas}{le}</g>{k}'
+def rounded(rgb, radius=0.2237):
+    """The square with rounded, transparent corners (smooth edge)."""
+    s = rgb.shape[0]; k = 4; S = s * k
+    m = np.zeros((S, S), np.uint8); r = int(S * radius)
+    cv2.rectangle(m, (r, 0), (S - r, S), 255, -1); cv2.rectangle(m, (0, r), (S, S - r), 255, -1)
+    for cx, cy in ((r, r), (S - r, r), (r, S - r), (S - r, S - r)): cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
+    a = cv2.resize(m, (s, s), interpolation=cv2.INTER_AREA)
+    return np.dstack([rgb, a])
 
-def k_mark(size, frac, bg, color=BRASS, cx_shift=0):
-    """The key-k alone, centred in a size x size square, its height = frac of the square."""
-    h = K_BOTTOM - K_TOP; sc = size * frac / h
-    w = (K_LEFT + K_RIGHT) * sc
-    tx = (size - w) / 2 + K_LEFT * sc + cx_shift * size; ty = (size - h * sc) / 2 - K_TOP * sc
-    back = f'<rect width="{size}" height="{size}" fill="{bg}"/>' if bg else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}">{back}'
-            f'<g transform="translate({tx:.2f} {ty:.2f}) scale({sc:.5f})">{key_k(0, f"fill={chr(34)}{color}{chr(34)} stroke={chr(34)}{color}{chr(34)}")}</g></svg>')
+def padded(rgb, size, frac):
+    """The square scaled to `frac` of a size x size canvas; the rest continues the background colours."""
+    inner = int(round(size * frac)); small = cv2.resize(rgb, (inner, inner), interpolation=cv2.INTER_AREA)
+    p0 = (size - inner) // 2; p1 = size - inner - p0
+    return cv2.copyMakeBorder(small, p0, p1, p0, p1, cv2.BORDER_REPLICATE)
 
-def svg(vb, body, w=None, h=None):
-    dims = f' width="{w}" height="{h}"' if w else ""
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"{dims}>{body}</svg>'
+def resized(arr, size): return cv2.resize(arr, (size, size), interpolation=cv2.INTER_AREA)
 
-def write(rel, text):
-    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w", encoding="utf-8").write(text)
+# ---------- the logo: lift it off the white page ----------
+def logo_layers():
+    src = load("brand/source/paskle-logo-source.png").astype(np.float32)
+    mn = src.min(axis=2)
+    a = np.clip((250 - mn) / (250 - 30), 0, 1)                    # white page -> 0, ink -> 1, soft edges between
+    safe = np.maximum(a, 1e-3)[..., None]
+    col = np.clip((src - (1 - a[..., None]) * 255) / safe, 0, 255)   # colour without the white mixed in
+    r, g, b = col[..., 0], col[..., 1], col[..., 2]
+    gold = (r > 150) & (r - b > 90) & (g > 90)
+    y0, y1, x0, x1 = bbox(a > 0.05, pad=6)
+    crop = lambda arr: arr[y0:y1, x0:x1]
+    alpha = (a * 255).astype(np.uint8)
+    light = np.dstack([col.astype(np.uint8), alpha])
+    dark_rgb = np.where(gold[..., None], col, 255).astype(np.uint8)
+    dark = np.dstack([dark_rgb, alpha])
+    # header: no tagline and no lower arc (both sit right of the book, below the letters)
+    h, w = mn.shape; yy, xx = np.mgrid[0:h, 0:w]
+    hdr_alpha = np.where((xx > w * 0.415) & (yy > h * 0.655), 0, alpha).astype(np.uint8)
+    header = np.dstack([dark_rgb, hdr_alpha])
+    hy0, hy1, hx0, hx1 = bbox(hdr_alpha > 12, pad=4)
+    return crop(light), crop(dark), header[hy0:hy1, hx0:hx1]
+
+def fit(rgba, width):
+    h = int(round(rgba.shape[0] * width / rgba.shape[1]))
+    return cv2.resize(rgba, (width, h), interpolation=cv2.INTER_AREA)
+
+def on_canvas(rgba, W, H, bg, width):
+    img = Image.new("RGB", (W, H), bg); lg = Image.fromarray(fit(rgba, width))
+    img.paste(lg, ((W - lg.width) // 2, (H - lg.height) // 2), lg); return np.array(img)
 
 def main():
-    vb, dark = wordmark(WHITE, BRASS); _, light = wordmark(NAVY, BRASS_DARK)
-    write("brand/paskle-wordmark-dark.svg", svg(vb, dark))
-    write("brand/paskle-wordmark-light.svg", svg(vb, light))
-    write("brand/paskle-k.svg", k_mark(1000, 0.9, None))
-    icon_svg = k_mark(1000, 0.66, NAVY)
-    write("brand/paskle-icon.svg", icon_svg); write("icons/icon.svg", icon_svg)
+    sq = icon_square()
+    save(resized(sq, 512), "android-app/store-assets/play-icon-512.png")      # Play rounds the corners itself
+    save(resized(rounded(sq), 512), "icons/icon-512.png")
+    save(resized(rounded(sq), 192), "icons/icon-192.png")
+    save(resized(rounded(sq), 64), "icons/favicon.png")
+    save(padded(sq, 512, 0.80), "icons/icon-maskable-512.png")                 # maskable safe zone: 80%
+    save(resized(rounded(sq), 1024), "android-app/assets/icon-only.png")
+    save(padded(sq, 1024, 0.82), "android-app/assets/icon-background.png")     # adaptive icon: capacitor-assets shows this in the 72dp visible area; 82% keeps the art inside a round mask
+    save(np.zeros((1024, 1024, 4), np.uint8), "android-app/assets/icon-foreground.png")
 
-    # Inline header logo: letters take the text colour, the key takes the brass colour.
-    _, head = wordmark("currentColor", None, 'class="k"')
-    header = f'<svg class="logo" viewBox="{vb}" role="img" aria-label="Paskle">{head}</svg>'
-    write("brand/header-logo.svg.txt", header)
-
-    vbw = [float(v) for v in vb.split()]
-    def wm_html(width, color_letters=WHITE, color_key=BRASS):
-        h = width * vbw[3] / vbw[2]
-        return svg(vb, wordmark(color_letters, color_key)[1], f"{width:.0f}", f"{h:.0f}")
-
-    pngs = {
-        "icons/icon-192.png": (192, k_mark(192, 0.66, NAVY)),
-        "icons/icon-512.png": (512, k_mark(512, 0.66, NAVY)),
-        "icons/icon-maskable-512.png": (512, k_mark(512, 0.5, NAVY)),
-        "android-app/store-assets/play-icon-512.png": (512, k_mark(512, 0.66, NAVY)),
-        "android-app/assets/icon-only.png": (1024, k_mark(1024, 0.66, NAVY)),
-        "android-app/assets/icon-background.png": (1024, f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><rect width="1024" height="1024" fill="{NAVY}"/></svg>'),
-        "android-app/assets/icon-foreground.png": (1024, k_mark(1024, 0.44, None)),
-    }
-    splash = (f'<div style="width:2732px;height:2732px;background:{NAVY};display:flex;align-items:center;justify-content:center">{wm_html(980)}</div>')
-    feature = (f'<div style="width:1024px;height:500px;background:{NAVY};display:flex;flex-direction:column;justify-content:center;padding-left:96px;box-sizing:border-box;font-family:AH;color:{WHITE}">'
-               f'{wm_html(470)}<div style="width:84px;height:7px;background:{BRASS};margin:30px 0 26px"></div>'
-               f'<div style="font-size:34px;font-weight:700">CNA · HHA · Driver\'s permit</div>'
-               f'<div style="font-size:28px;color:#C8D2E6;margin-top:10px">Kreyòl · English · Français · Español</div></div>')
-
-    async def render():
-        from playwright.async_api import async_playwright
-        import base64
-        fonturl = "data:font/woff2;base64," + base64.b64encode(open(FONT, "rb").read()).decode()
-        css = f'<style>@font-face{{font-family:AH;font-weight:700;src:url({fonturl})}}body{{margin:0}}</style>'
-        async with async_playwright() as p:
-            b = await p.chromium.launch()
-            for rel, (n, body) in pngs.items():
-                pg = await b.new_page(viewport={"width": n, "height": n})
-                await pg.set_content(css + body); out = os.path.join(ROOT, rel)
-                await pg.screenshot(path=out, omit_background=True, clip={"x": 0, "y": 0, "width": n, "height": n}); await pg.close()
-            for rel, (w, h, body) in {"android-app/assets/splash.png": (2732, 2732, splash), "android-app/assets/splash-dark.png": (2732, 2732, splash),
-                                      "android-app/store-assets/feature-graphic.png": (1024, 500, feature)}.items():
-                pg = await b.new_page(viewport={"width": w, "height": h})
-                await pg.set_content(css + body); await pg.wait_for_timeout(300)
-                await pg.screenshot(path=os.path.join(ROOT, rel), clip={"x": 0, "y": 0, "width": w, "height": h}); await pg.close()
-            await b.close()
-    asyncio.run(render())
-    import shutil   # the website's link-preview image (og:image) is the feature graphic
-    shutil.copyfile(os.path.join(ROOT, "android-app/store-assets/feature-graphic.png"), os.path.join(ROOT, "brand/og-image.png"))
-    print("brand files written")
+    light, dark, header = logo_layers()
+    save(fit(light, 1200), "brand/paskle-logo.png")
+    save(fit(dark, 1200), "brand/paskle-logo-dark.png")
+    save(fit(header, 600), "brand/paskle-logo-header.png")
+    save(on_canvas(light, 2732, 2732, (255, 255, 255), 1800), "android-app/assets/splash.png")
+    save(on_canvas(dark, 2732, 2732, NAVY, 1800), "android-app/assets/splash-dark.png")
+    fg = on_canvas(light, 1024, 500, (255, 255, 255), 820)
+    save(fg, "android-app/store-assets/feature-graphic.png"); save(fg, "brand/og-image.png")
 
 if __name__ == "__main__":
     main()

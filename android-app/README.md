@@ -41,7 +41,7 @@ Upload key: Google Play expects bundles for Paskle signed with the HaitiQ upload
 
 ## Icons and splash screen
 
-The logo (the k in Paskle drawn as a key) and all icons, splash screens and store graphics are drawn by `tools/make_brand.py` in the repo root. After changing the logo:
+The logo and app icon come from the two images in `brand/source/` (the "P" with a key, graduation cap and open book). `tools/make_brand.py` in the repo root makes every logo version, icon, splash screen and store graphic from them. After changing either image:
 
 ```
 python3 tools/make_brand.py     # from the repo root

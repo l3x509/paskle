@@ -5,7 +5,7 @@
   "description": "Android app for Paskle (Capacitor). The web app in the repo root is copied into www/ and packaged as is.",
   "scripts": {
     "sync": "node scripts/sync-www.mjs && npx cap sync android",
-    "icons": "npx capacitor-assets generate --android --iconBackgroundColor \"#13213D\" --iconBackgroundColorDark \"#13213D\" --splashBackgroundColor \"#13213D\" --splashBackgroundColorDark \"#13213D\"",
+    "icons": "npx capacitor-assets generate --android --iconBackgroundColor \"#0A3FC0\" --iconBackgroundColorDark \"#0A3FC0\" --splashBackgroundColor \"#FFFFFF\" --splashBackgroundColorDark \"#0E1830\"",
     "open": "npx cap open android"
   },
   "dependencies": {

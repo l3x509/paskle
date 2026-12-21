@@ -34,20 +34,20 @@
   ],
   "screenshots": [
     {
-      "src": "android-app/store-assets/screenshots/1-home-permit.png",
-      "sizes": "1080x1920",
+      "src": "brand/screens/1-home-permit.png",
+      "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
-      "src": "android-app/store-assets/screenshots/2-question-sign.png",
-      "sizes": "1080x1920",
+      "src": "brand/screens/2-question-sign.png",
+      "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
-      "src": "android-app/store-assets/screenshots/3-guide.png",
-      "sizes": "1080x1920",
+      "src": "brand/screens/3-guide.png",
+      "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow"
     }

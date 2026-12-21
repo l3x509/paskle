@@ -12,7 +12,7 @@ Live site: [paskleapp.com](https://paskleapp.com)
   - CNA: Massachusetts written exam outline, `data/cna-a.js` and `data/ma-cna.js`.
   - Permit: 8 chapters, 181 questions and a 62-question FAQ from the RMV Driver's Manual (April 2026), `data/permit-a.js`.
 - **What the app loads:** `data/web/<exam>.js` (guides, terms, FAQ, free questions) right away, and `data/web/<exam>-more.js` (the other questions) only for people with access. `tools/split_web.js` makes them from the files above; run it after editing `data/hha-*.js` by hand.
-- **Key terms practice:** flashcards and a 10-question word quiz in Learn, built from each exam's glossary terms (shown when the language isn't English only). Progress is saved per word in `S.words`. Glossary terms link to the guide chapter that teaches them.
+- **Key terms practice:** flashcards and a 10-question word quiz in Learn, built from each exam's glossary terms (in English-only mode it uses example sentences from the guides). Progress is saved per word in `S.words`. Glossary terms link to the guide chapter that teaches them.
 - **Feedback:** Account has "Send feedback" (email to support@paskleapp.com) and, inside the Android app, "Rate Paskle on Google Play".
 - **Logo and icons:** the source images are in `brand/source/`; `python3 tools/make_brand.py` makes the header logo, favicon, app icons, splash screens and store graphics from them.
 - **French and Spanish:** `data/i18n-fr.js` and `data/i18n-es.js`, keyed by the English text. They load only when someone picks that language.

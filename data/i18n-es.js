@@ -4552,5 +4552,6 @@
 "Not enough words for this exam yet.": "Todavía no hay suficientes palabras para este examen.",
 "Card": "Tarjeta",
 "Send feedback": "Enviar comentarios",
-"Rate Paskle on Google Play": "Calificar Paskle en Google Play"
+"Rate Paskle on Google Play": "Calificar Paskle en Google Play",
+"Which word completes the sentence?": "¿Qué palabra completa la oración?"
 };

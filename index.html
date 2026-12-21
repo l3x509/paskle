@@ -905,7 +905,9 @@ Object.assign(UI.en,{estCover:"Practice {k} more topics to see your estimated sc
    payments:false = every lesson, question and full-length exam is open, and no Premium, prices or Buy buttons show.
    accounts:false = no sign-in screen or account card; progress stays on the device.
    Turn each on only when the real service is connected (Play Billing / Stripe; Supabase Auth). */
-const CONFIG={payments:false,accounts:false};
+const CONFIG={payments:false,accounts:false,
+ /* flashcards:false hides the Flashcards cards until they hold real questions and answers (the code stays) */
+ flashcards:false};
 const FEEDBACK_EMAIL="support@paskleapp.com";
 const PLAY_URL="https://play.google.com/store/apps/details?id=app.lexcellent.paskle";
 const APP_VERSION="1.1.0";  /* the Android build reads this as its versionName */
@@ -1033,7 +1035,7 @@ const views={
    return `<button type="button" class="li" data-act="openGuide" data-v="${g.id}" aria-label="${esc(U("chapter"))} ${g.n}"><span class="chrow"><span class="chnum">${g.n}</span><span><b>${strip(LO(g.title))}</b>${g.observed?`<br><span class="small muted">${esc(U("observed"))}</span>`:""}</span></span><span class="cnt">${done?'<span class="pill ok">✓</span>':`${ok}/${g.check.length}`} ${g.free||prem?"":lockIcon}</span></button>`}).join("");
   return `<section><h1>${esc(U("learnTitle"))}</h1><p class="muted">${esc(U("learnSub"))}</p></section>
   ${wordsOn()&&wordPool(t).length>=4?`<section><h2>${esc(U("words"))}</h2><p class="small muted">${esc(U("wordsSub"))}</p>
-   <div class="wpick"><button type="button" class="choice" data-act="startFlash"><span class="wico">${svg("cards",22)}</span><span><b>${esc(U("flash"))}</b><span class="small muted">${esc(fmtN("knownOf",{a:wordPool(t).filter(w=>wordInfo(w.k).k).length,b:wordPool(t).length}))}</span></span></button>
+   <div class="wpick">${CONFIG.flashcards?`<button type="button" class="choice" data-act="startFlash"><span class="wico">${svg("cards",22)}</span><span><b>${esc(U("flash"))}</b><span class="small muted">${esc(fmtN("knownOf",{a:wordPool(t).filter(w=>wordInfo(w.k).k).length,b:wordPool(t).length}))}</span></span></button>`:""}
    <button type="button" class="choice" data-act="startDrill"><span class="wico">${svg("practice",22)}</span><span><b>${esc(U("drill"))}</b><span class="small muted">${esc(U("drillSub"))}</span></span></button></div></section>`:""}
   ${gs.length?`<section><h2>${esc(U("guides"))}</h2><div class="list">${chap}</div></section>`:`<p class="small muted">${esc(U("guidesLocked"))}</p>`}
   ${(()=>{if(t!=="cna")return "";const sh=GUIDES.filter(g=>g.t==="hha"&&Q.some(x=>x.t==="cna"&&x.g===g.id)).sort((a,b)=>a.n-b.n);
@@ -1071,7 +1073,7 @@ const views={
   if(V.i>=n){const right=qs.filter(q=>q.a===q.c).length,miss=qs.filter(q=>q.a!==q.c);
    return `${back}<section><h1>${esc(U("drill"))}</h1><p class="score-line"><b>${esc(fmtN("drillScore",{a:right,b:n}))}</b></p></section>
    ${miss.length?`<section><h2>${esc(U("reviewWords"))}</h2><div class="list">${miss.map(q=>`<div class="gl"><b>${esc(q.w.en)}</b><span>${q.ctx?`<span lang="en">${ctxHtml(q.w)}</span>`:esc(meaning(q.w))}</span><span></span></div>`).join("")}</div></section>`:""}
-   <button type="button" class="btn full" data-act="startDrill">${esc(U("restart"))}</button><button type="button" class="btn ghost full" data-act="startFlash">${esc(U("flash"))}</button>`}
+   <button type="button" class="btn full" data-act="startDrill">${esc(U("restart"))}</button>${CONFIG.flashcards?`<button type="button" class="btn ghost full" data-act="startFlash">${esc(U("flash"))}</button>`:""}`}
   const q=qs[V.i],done=q.a!==undefined,label=o=>q.rev||q.ctx?o.en:meaning(o);
   const opts=q.o.map((o,pos)=>{const cls=!done?"":pos===q.c?"ok":pos===q.a?"bad":"dim";
    return `<button type="button" class="opt ${cls}" data-act="drillPick" data-v="${pos}" ${done?"disabled":""}><span class="ltr">${"ABCD"[pos]}</span><span${q.rev||q.ctx?' lang="en"':""}>${esc(label(o))}</span></button>`}).join("");
@@ -1279,6 +1281,7 @@ window.addEventListener("popstate",e=>{
 function render(){
  clearInterval(timer);
  if(!T()&&V.view!=="onboard")V={view:"onboard",step:S.track?1:0}; /* a user whose exam was parked goes straight to choosing an exam */
+ if(V.view==="flash"&&!CONFIG.flashcards)V={view:"learn"}; /* flashcards are switched off */
  const ob=V.view==="onboard";
  document.body.classList.toggle("ob",ob);
  document.body.classList.toggle("focus",V.view==="quiz");
@@ -1320,7 +1323,7 @@ const H={
  obExam:v=>{if(!TR[v]||TR[v].soon)return;S.track=v;save();go("onboard",{step:2},{replace:true});wantMore(v)},
  obDone:()=>{const d=document.getElementById("obd").value;S.examDate=d||null;save();navDepth=0;go("home",null,{replace:true})},
  obSkip:()=>{S.examDate=null;save();navDepth=0;go("home",null,{replace:true})},
- startFlash:()=>{const t=T(),pool=wordPool(t);if(!pool.length)return;
+ startFlash:()=>{const t=T(),pool=wordPool(t);if(!CONFIG.flashcards||!pool.length)return;
   /* words you don't know yet come first, then the rest; each group shuffled */
   const deck=shuffle(pool.filter(w=>!wordInfo(w.k).k)).concat(shuffle(pool.filter(w=>wordInfo(w.k).k)));
   go("flash",{deck,i:0,flip:false},{replace:["flash","drill"].includes(V.view)})},

@@ -2,6 +2,7 @@
 
 Package name: `app.lexcellent.paskle` (permanent, can't be changed after the first upload)
 Category: Education · Contains ads: No · In-app purchases: No (Premium is switched off in this version; see "Before you submit" in ../README.md)
+Health apps declaration: Medical reference and education (the not-a-medical-device line at the end of each description is required for that)
 Privacy policy URL: https://paskleapp.com/privacy.html
 Contact email: privacy@paskleapp.com (create this mailbox in Hostinger first)
 
@@ -35,7 +36,7 @@ HOW IT HELPS
 • Every answer explains why, and shows the source and page it comes from.
 • Timed practice exams and an estimated score, so you know when you're ready.
 • Review the questions you missed.
-• Key English terms with their meaning in your language.
+• Key English terms with their meaning in your language, and a quick word quiz to learn them.
 • A 62-question FAQ on getting your Massachusetts permit and license.
 • Listen to questions read aloud in English.
 • Works offline after the first visit.
@@ -50,6 +51,8 @@ SOURCES
 • CDC infection control: https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html
 
 Paskle is an independent study tool. It is not affiliated with the Massachusetts RMV, the Department of Public Health or any testing company. Content is based on free public sources, such as the Massachusetts Driver's Manual and open nursing assistant textbooks, and each source is cited in the app. Paskle is not a government app. Always check the latest official manual.
+
+Paskle is a study aid for exam preparation. It is not a medical device and does not diagnose, treat, cure, or prevent any medical condition.
 
 ---
 
@@ -75,7 +78,7 @@ COMMENT PASKLE VOUS AIDE
 • Chaque réponse est expliquée, avec sa source et sa page.
 • Examens chronométrés et note estimée.
 • Révision de vos erreurs.
-• Les termes anglais clés avec leur sens en français.
+• Les termes anglais clés avec leur sens en français, et un petit quiz pour les apprendre.
 • Fonctionne hors ligne après la première visite.
 
 SOURCES
@@ -85,6 +88,8 @@ SOURCES
 • CDC, prévention des infections : https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html
 
 Paskle est un outil d'étude indépendant, sans lien avec le RMV du Massachusetts, le département de la Santé publique ou un organisme d'examen. Le contenu repose sur des sources publiques gratuites, citées dans l'application. Paskle n'est pas une application gouvernementale.
+
+Paskle est un outil d'étude pour préparer des examens. Ce n'est pas un dispositif médical et il ne diagnostique, ne traite, ne guérit ni ne prévient aucune maladie.
 
 ---
 
@@ -110,7 +115,7 @@ CÓMO LE AYUDA
 • Cada respuesta se explica, con su fuente y página.
 • Exámenes cronometrados y puntaje estimado.
 • Repaso de sus errores.
-• Términos clave en inglés con su significado en español.
+• Términos clave en inglés con su significado en español, y un breve cuestionario para aprenderlos.
 • Funciona sin conexión después de la primera visita.
 
 FUENTES
@@ -120,6 +125,8 @@ FUENTES
 • CDC, control de infecciones: https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html
 
 Paskle es una herramienta de estudio independiente, sin relación con el RMV de Massachusetts, el Departamento de Salud Pública ni ninguna empresa de exámenes. El contenido se basa en fuentes públicas gratuitas, citadas en la aplicación. Paskle no es una aplicación del gobierno.
+
+Paskle es una herramienta de estudio para preparar exámenes. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección médica.
 
 ---
 

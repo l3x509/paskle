@@ -4553,5 +4553,15 @@
 "Card": "Carte",
 "Send feedback": "Envoyer un commentaire",
 "Rate Paskle on Google Play": "Noter Paskle sur Google Play",
-"Which word completes the sentence?": "Quel mot complète la phrase ?"
+"Which word completes the sentence?": "Quel mot complète la phrase ?",
+"Save your progress and pick it up on your phone or computer.": "Enregistrez votre progression et reprenez-la sur votre téléphone ou votre ordinateur.",
+"Email me a sign-in code": "M'envoyer un code de connexion",
+"We sent a sign-in code to {e}. Enter it below. It can take a minute to arrive; check your spam folder too.": "Nous avons envoyé un code de connexion à {e}. Saisissez-le ci-dessous. Il peut mettre une minute à arriver ; vérifiez aussi vos courriers indésirables.",
+"Sign-in code": "Code de connexion",
+"Send a new code": "Envoyer un nouveau code",
+"Use a different email": "Utiliser une autre adresse",
+"Something went wrong. Check your connection and try again.": "Un problème est survenu. Vérifiez votre connexion et réessayez.",
+"That code didn't work. Check it, or send a new one.": "Ce code n'a pas fonctionné. Vérifiez-le ou demandez-en un nouveau.",
+"Too many tries. Wait a few minutes, then try again.": "Trop d'essais. Attendez quelques minutes, puis réessayez.",
+"We couldn't delete your account. Check your connection and try again.": "Nous n'avons pas pu supprimer votre compte. Vérifiez votre connexion et réessayez."
 };

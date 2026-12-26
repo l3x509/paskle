@@ -5,7 +5,7 @@ RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # The repo also holds project files that are not part of the website; answer "not found" for them.
-RedirectMatch 404 ^/(content|tools|android-app|__pycache__)(/.*)?$
+RedirectMatch 404 ^/(content|tools|android-app|supabase|__pycache__)(/.*)?$
 RedirectMatch 404 ^/(README\.md|\.gitignore)$
 RedirectMatch 404 /\.git(/.*)?$
 

@@ -286,6 +286,8 @@ details.lesson[open] summary{border-bottom:1px solid var(--line)}
 .search{width:100%;padding:12px 14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
 .search:focus{border-color:var(--fg);outline:none}
 .gl.one{grid-template-columns:minmax(0,1fr) auto}
+.err{color:var(--bad,#b42318);margin:6px 0 10px}
+.otp{letter-spacing:.3em;font-size:1.3rem;text-align:center}
 .gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 16px;border-top:1px solid var(--line)}
 .gl:first-child{border-top:0}
 .gl[hidden],.gl-none[hidden]{display:none}
@@ -706,7 +708,8 @@ const GL=[
 const KEY="pase:v1"; /* storage key kept from the app's first name so saved progress carries over */
 function load(){const d={lang:"both",premium:false,hist:{}};try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");const o=Object.assign(d,s,{hist:Object.assign({},s.hist||{})});if(o.lang==="ht")o.lang="both"; /* Kreyòl-only mode was retired: show Kreyòl with English */return o}catch(e){return d}}
 const S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){S.u=Date.now();saveLocal();if(window.Sync)Sync.later()} /* u: when progress last changed on this device; Sync sends it to the account a few seconds later */
 let V={view:"home"}, sess=null, timer=null;
 const byId=id=>Q.find(x=>x.id===id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -900,6 +903,8 @@ Object.assign(UI.en,{words:"Practice key terms",wordsSub:"Learn the English word
  drill:"Word quiz",drillSub:"10 questions: pick the right meaning.",show:"Show the meaning",knowIt:"I know it",notYet:"Again",knownOf:"You know {a} of {b} words",
  taughtIn:"Taught in",deckDone:"You went through every card.",restart:"Start over",wordQ:"What does this English word mean?",wordQrev:"Which English word means this?",
  drillScore:"{a} of {b} right",reviewWords:"Words to review",noWords:"Not enough words for this exam yet.",card:"Card",wordCtx:"Which word completes the sentence?",feedback:"Send feedback",rate:"Rate Paskle on Google Play"});
+Object.assign(UI.ht,{authSub2:"Sove pwogrè w epi kontinye sou telefòn oswa òdinatè w.",sendCode:"Voye yon kòd pou konekte nan imèl mwen",codeSent:"Nou voye yon kòd pou konekte bay {e}. Antre l anba a. Li ka pran yon minit pou l rive; gade nan dosye spam ou tou.",codeLabel:"Kòd pou konekte",confirmCode:"Konekte",resend:"Voye yon lòt kòd",otherEmail:"Sèvi ak yon lòt imèl",authErr:"Gen yon pwoblèm. Tcheke koneksyon w epi eseye ankò.",codeBad:"Kòd sa a pa mache. Tcheke l, oswa mande yon lòt.",tooMany:"Twòp eseye. Tann kèk minit, epi eseye ankò.",delFail:"Nou pa t ka efase kont ou. Tcheke koneksyon w epi eseye ankò."});
+Object.assign(UI.en,{authSub2:"Save your progress and pick it up on your phone or computer.",sendCode:"Email me a sign-in code",codeSent:"We sent a sign-in code to {e}. Enter it below. It can take a minute to arrive; check your spam folder too.",codeLabel:"Sign-in code",confirmCode:"Sign in",resend:"Send a new code",otherEmail:"Use a different email",authErr:"Something went wrong. Check your connection and try again.",codeBad:"That code didn't work. Check it, or send a new one.",tooMany:"Too many tries. Wait a few minutes, then try again.",delFail:"We couldn't delete your account. Check your connection and try again."});
 Object.assign(UI.en,{estCover:"Practice {k} more topics to see your estimated score.",verdictMini:"A {n}-question mini exam. The real test has {N}."});
 
 /* ---------- Launch switches ----------
@@ -909,6 +914,10 @@ Object.assign(UI.en,{estCover:"Practice {k} more topics to see your estimated sc
 const CONFIG={payments:false,accounts:false,
  /* flashcards:false hides the Flashcards cards until they hold real questions and answers (the code stays) */
  flashcards:false};
+/* Supabase project for accounts (Project Settings > API). The URL and the publishable (anon) key are meant to be public;
+   the database rules in supabase/schema.sql keep each person's data private. With accounts on and these empty,
+   sign-in runs in demo mode on this device only. See content/ACCOUNTS.md. */
+const SUPA={url:"",key:""};
 const FEEDBACK_EMAIL="support@paskleapp.com";
 const PLAY_URL="https://play.google.com/store/apps/details?id=app.lexcellent.paskle";
 const APP_VERSION="1.1.0";  /* the Android build reads this as its versionName */
@@ -920,16 +929,66 @@ const NATIVE_APP=capPlugin("App"),NATIVE_TTS=capPlugin("TextToSpeech");
 /* ---------- Accounts and entitlements (demo adapter; swap for Supabase Auth + Stripe, see content/ACCOUNTS.md) ---------- */
 if(S.premium){S.ent=Object.assign({},S.ent,{all:"9999-12-31"});delete S.premium}
 S.ent=S.ent||{};
+if(!S.u)S.u=Date.now(); /* installs from before accounts: count their settings as current */
 const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const hasPrem=t=>!CONFIG.payments||["all",t].some(k=>S.ent[k]&&new Date(S.ent[k])>new Date());
 const avail=x=>hasPrem(x.t)||!!x.free;
+var SB={c:null, /* the Supabase client, loaded only when accounts are on and configured */
+ on:()=>CONFIG.accounts&&!!SUPA.url,
+ async get(){if(!SB.on())return null;if(SB.c)return SB.c;
+  if(!window.supabase&&!await loadScript("vendor/supabase.js"))return null;
+  if(SB.c)return SB.c;
+  SB.c=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:!NATIVE}});
+  /* never call Supabase inside this callback (it can deadlock): hand off with setTimeout */
+  SB.c.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>Acct.onSession(ev,ses),0));
+  return SB.c}
+};
 const Acct={
  user:()=>CONFIG.accounts&&S.user||null,
- signInEmail(email){/* TODO: supabase.auth.signInWithOtp({email}) */S.user={email,name:email.split("@")[0],via:"email"};save()},
- signInGoogle(){/* TODO: supabase.auth.signInWithOAuth({provider:"google"}) */S.user={email:"demo@gmail.com",name:"Demo",via:"google"};save()},
- signOut(){/* TODO: supabase.auth.signOut() */S.user=null;save()},
+ demo:()=>CONFIG.accounts&&!SUPA.url,
+ /* step 1: email a sign-in code (the same code works on the website and in the app, no links to open) */
+ async sendCode(email){if(Acct.demo())return{ok:true};const c=await SB.get();if(!c)return{ok:false};
+  const {error}=await c.auth.signInWithOtp({email,options:{shouldCreateUser:true}});return{ok:!error,error}},
+ /* step 2: check the code; a session fires onSession, which saves the user and syncs progress */
+ async verifyCode(email,token){if(Acct.demo()){S.user={email,name:email.split("@")[0],via:"email"};save();return{ok:true}}
+  const c=await SB.get();if(!c)return{ok:false};const {data,error}=await c.auth.verifyOtp({email,token,type:"email"});
+  if(!error&&data&&data.session)await Acct.onSession("SIGNED_IN",data.session);return{ok:!error,error}},
+ async signInGoogle(){if(Acct.demo()){S.user={email:"demo@gmail.com",name:"Demo",via:"google"};save();return{ok:true}}
+  const c=await SB.get();if(!c)return{ok:false};
+  if(NATIVE){/* the app opens Google in a browser tab; Google sends the person back to app.lexcellent.paskle://auth (see appUrlOpen below) */
+   const {data,error}=await c.auth.signInWithOAuth({provider:"google",options:{redirectTo:"app.lexcellent.paskle://auth",skipBrowserRedirect:true}});
+   if(error||!data||!data.url)return{ok:false,error};const B=capPlugin("Browser");try{if(B)await B.open({url:data.url});else location.href=data.url}catch(x){return{ok:false}}return{ok:true,away:true}}
+  const {error}=await c.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});return{ok:!error,error,away:true}},
+ async onSession(ev,ses){const u=ses&&ses.user;
+  if(u){const before=S.user&&S.user.id,md=u.user_metadata||{};
+   S.user={id:u.id,email:u.email||"",name:md.full_name||md.name||(u.email||"").split("@")[0],via:(u.app_metadata||{}).provider||"email"};saveLocal();
+   if(before!==u.id){await Sync.pull();if(V.view==="auth")H.authBack();else render()}}
+  else if(ev==="SIGNED_OUT"||(ev==="INITIAL_SESSION"&&S.user&&S.user.id)){if(S.user){S.user=null;saveLocal();render()}}},
+ /* progress stays on this device after signing out */
+ async signOut(){if(SB.on()){await Sync.push();const c=await SB.get();if(c)await c.auth.signOut().catch(()=>{})}S.user=null;saveLocal()},
+ /* deletes the account and its saved progress on the server (supabase/schema.sql: delete_my_account) */
+ async deleteAccount(){if(SB.on()){const c=await SB.get();if(!c)return{ok:false};clearTimeout(Sync.t);const {error}=await c.rpc("delete_my_account");if(error)return{ok:false,error};
+   await c.auth.signOut({scope:"local"}).catch(()=>{})}
+  S.user=null;S.ent={};saveLocal();return{ok:true}},
  buy(kind,t){/* TODO: create Stripe Checkout session on the server; entitlement is written by the webhook, never by the client */
   const d=new Date();if(kind==="pass"){d.setDate(d.getDate()+90);S.ent[t]=d.toISOString().slice(0,10)}else{d.setMonth(d.getMonth()+1);S.ent.all=d.toISOString().slice(0,10)}save()}
+};
+/* Progress sync: one row per account holding answers, word practice, exam, exam date and language.
+   Merging never loses work: each answer keeps the copy answered more times, each word the newest copy,
+   and the settings come from whichever device changed something last. */
+var Sync={t:null,
+ pack:()=>({hist:S.hist||{},words:S.words||{},track:S.track||null,examDate:S.examDate||null,lang:S.lang,u:S.u||0}),
+ merge(r){if(!r||typeof r!=="object")return false;let ch=false;const h=r.hist||{},w=r.words||{};S.words=S.words||{};
+  for(const id in h){const a=S.hist[id];if(h[id]&&(!a||(h[id].n||0)>(a.n||0))){S.hist[id]=h[id];ch=true}}
+  for(const k in w){const a=S.words[k];if(w[k]&&(!a||(w[k].t||0)>(a.t||0))){S.words[k]=w[k];ch=true}}
+  if((r.u||0)>(S.u||0)){["track","examDate","lang"].forEach(k=>{if(r[k]!=null&&r[k]!==S[k]){S[k]=r[k];ch=true}});S.u=r.u}
+  return ch},
+ async pull(){const c=await SB.get();if(!c||!S.user||!S.user.id)return;
+  const {data,error}=await c.from("progress").select("data").eq("user_id",S.user.id).maybeSingle();if(error)return;
+  if(Sync.merge(data&&data.data)){saveLocal();render()}await Sync.push()},
+ later(){if(!S.user||!S.user.id||!SB.on())return;clearTimeout(Sync.t);Sync.t=setTimeout(()=>Sync.push(),4000)},
+ async push(){clearTimeout(Sync.t);if(!S.user||!S.user.id)return;const c=await SB.get();if(!c)return;
+  await c.from("progress").upsert({user_id:S.user.id,data:Sync.pack(),updated_at:new Date().toISOString()}).then(()=>{},()=>{})}
 };
 const T=()=>S.track&&TR[S.track]&&!TR[S.track].soon?S.track:null;
 function daysLeft(){if(!S.examDate)return null;return Math.round((new Date(S.examDate+"T00:00:00")-today0())/864e5)}
@@ -1118,14 +1177,19 @@ const views={
   <p class="foot small muted">Paskle ${APP_VERSION}</p>`;
  },
  auth(){
+  const sent=V.sent,busy=V.busy,err=V.err?`<p class="small err" role="alert">${esc(U(V.err))}</p>`:"";
   return `<button type="button" class="back bk" data-act="authBack">${esc(U("back"))}</button>
-  <section><h1>${esc(U("authTitle"))}</h1><p class="muted">${esc(U("authSub"))}</p></section>
+  <section><h1>${esc(U("authTitle"))}</h1><p class="muted">${esc(U(CONFIG.payments?"authSub":"authSub2"))}</p></section>
   ${V.why?`<div class="banner"><span class="small">${esc(U("needAcct"))}</span></div>`:""}
-  <button type="button" class="btn ghost full" data-act="google">${esc(U("google"))}</button>
-  <div class="or"><span>${W({en:"or",ht:"oswa",fr:"ou",es:"o"})}</span></div>
-  <label class="eyebrow" for="em">${esc(U("email"))}</label><input id="em" class="search" type="email" autocomplete="email" placeholder="you@example.com">
-  <button type="button" class="btn full" data-act="emailIn">${esc(U("sendLink"))}</button>
-  <p class="small muted">${esc(U("authWhy"))}</p><p class="small muted">${esc(U("authDemo"))}</p>`;
+  ${sent?`<p>${esc(U("codeSent")).replace("{e}",`<b>${esc(sent)}</b>`)}</p>
+   <label class="eyebrow" for="otp">${esc(U("codeLabel"))}</label><input id="otp" class="search otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" ${busy?"disabled":""}>
+   ${err}<button type="button" class="btn full" data-act="codeIn" ${busy?"disabled":""}>${esc(U("confirmCode"))}</button>
+   <div class="row" style="justify-content:space-between;margin-top:10px"><button type="button" class="back" data-act="codeAgain" ${busy?"disabled":""}>${esc(U("resend"))}</button><button type="button" class="back" data-act="otherEmail">${esc(U("otherEmail"))}</button></div>`
+  :`<button type="button" class="btn ghost full" data-act="google" ${busy?"disabled":""}>${esc(U("google"))}</button>
+   <div class="or"><span>${W({en:"or",ht:"oswa",fr:"ou",es:"o"})}</span></div>
+   <label class="eyebrow" for="em">${esc(U("email"))}</label><input id="em" class="search" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(V.em||"")}" ${busy?"disabled":""}>
+   ${err}<button type="button" class="btn full" data-act="emailIn" ${busy?"disabled":""}>${esc(U("sendCode"))}</button>`}
+  <p class="small muted">${esc(U("authWhy"))} <a href="privacy.html">${esc(U("privacy"))}</a></p>${Acct.demo()?`<p class="small muted">${esc(U("authDemo"))}</p>`:""}`;
  },
  upgrade(){
   const t=T(),tr=TR[t],s=trackStats(t);
@@ -1360,10 +1424,17 @@ const H={
  listen:v=>speak(v),
  allTerms:()=>go("glossary",{all:!V.all,q:V.q},{replace:true}),
  reset:()=>{if(!confirm(U("resetQ")))return;Q.filter(x=>x.t===T()).forEach(x=>delete S.hist[x.id]);save();render()},
- signOut:()=>{Acct.signOut();render()},
- delAcct:()=>{if(!confirm(U("delQ")))return;/* TODO: call delete-account Edge Function, then sign out */Acct.signOut();S.ent={};save();render()},
- google:()=>{Acct.signInGoogle();H.authBack()},
- emailIn:()=>{const e=document.getElementById("em"),v=e.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){e.focus();e.setAttribute("aria-invalid","true");return}Acct.signInEmail(v);H.authBack()},
+ signOut:async()=>{await Acct.signOut();render()},
+ delAcct:async()=>{if(!confirm(U("delQ")))return;const r=await Acct.deleteAccount();if(!r.ok){alert(U("delFail"));return}render()},
+ google:async()=>{V.busy=1;V.err=null;render();const r=await Acct.signInGoogle();V.busy=0;if(!r.ok){V.err="authErr";render()}else if(!r.away)H.authBack();else render()},
+ emailIn:async()=>{const e=document.getElementById("em"),v=e.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){e.focus();e.setAttribute("aria-invalid","true");return}
+  V.em=v;V.busy=1;V.err=null;render();const r=await Acct.sendCode(v);V.busy=0;if(r.ok)V.sent=v;else V.err=(r.error&&r.error.status===429)?"tooMany":"authErr";render();
+  const f=document.getElementById(V.sent?"otp":"em");if(f)f.focus()},
+ codeIn:async()=>{const e=document.getElementById("otp"),v=e.value.replace(/\D/g,"");if(v.length<6){e.focus();e.setAttribute("aria-invalid","true");return}
+  V.busy=1;V.err=null;render();const r=await Acct.verifyCode(V.sent,v);V.busy=0;
+  if(r.ok){if(V.view==="auth")H.authBack()}else{V.err=r.error&&r.error.status>=400&&r.error.status<500&&r.error.status!==429?"codeBad":"authErr";render();const f=document.getElementById("otp");if(f)f.focus()}},
+ codeAgain:async()=>{V.busy=1;V.err=null;render();const r=await Acct.sendCode(V.sent);V.busy=0;if(!r.ok)V.err=(r.error&&r.error.status===429)?"tooMany":"authErr";render()},
+ otherEmail:()=>{V.sent=null;V.err=null;render();const f=document.getElementById("em");if(f)f.focus()},
  authBack:()=>{const n=V.next;if(n&&Acct.user()){go(n.view,n)}else go(n?n.view:"account",n||{})},
  buy:v=>{if(!CONFIG.payments)return;if(!Acct.user()){go("auth",{why:1,next:{view:"upgrade"}});return}Acct.buy(v,T());render();wantMore()}
 };
@@ -1390,6 +1461,20 @@ if(NATIVE){
  const setBars=()=>{if(!bars)return;bars.setStyle({style:"DARK",bar:"StatusBar"}).catch(()=>{});
   bars.setStyle({style:matchMedia("(prefers-color-scheme: dark)").matches?"DARK":"LIGHT",bar:"NavigationBar"}).catch(()=>{})};
  setBars();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",setBars);
+}
+/* Accounts: restore the session (and finish a Google sign-in that just came back to the website), then keep progress in step */
+if(SB.on()){
+ const qs=new URLSearchParams(location.search),back=qs.has("code")||qs.has("error_description");
+ if(S.user||back)SB.get().then(()=>{if(back){if(qs.has("error_description"))setTimeout(()=>alert(U("authErr")),50);try{history.replaceState(history.state,"",location.pathname)}catch(e){}}});
+ if(S.user&&S.user.id)setTimeout(()=>Sync.pull(),1500);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&Sync.t)Sync.push()});
+ window.addEventListener("online",()=>{if(S.user&&S.user.id)Sync.pull()});
+ /* the app: Google sends the person back to app.lexcellent.paskle://auth?code=... */
+ if(NATIVE&&NATIVE_APP)NATIVE_APP.addListener("appUrlOpen",async e=>{if(!e||!e.url||!e.url.startsWith("app.lexcellent.paskle://auth"))return;
+  const B=capPlugin("Browser");if(B)B.close().catch(()=>{});
+  let code=null;try{code=new URL(e.url).searchParams.get("code")}catch(x){}
+  const c=await SB.get();if(!c)return;if(!code){alert(U("authErr"));return}
+  const {error}=await c.auth.exchangeCodeForSession(code);if(error)alert(U("authErr"))});
 }
 window.addEventListener("online",()=>{render();wantMore()});window.addEventListener("offline",render);
 /* Offline support: works when the app is served over http(s), e.g. GitHub Pages. Fails quietly where service workers are not allowed. */

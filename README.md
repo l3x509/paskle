@@ -6,7 +6,9 @@ Live site: [paskleapp.com](https://paskleapp.com)
 
 ## What's inside
 
-- **One-page app:** `index.html` holds the app's code, screens and styles. It works offline (`sw.js`) and can be installed on a phone (`manifest.webmanifest`). Fonts are served from `fonts/` (SIL Open Font License). Privacy policy: `privacy.html`; terms of use: `terms.html`.
+- **Website:** the homepage (`index.html`, paskleapp.com) and one page per exam (`permit.html`, `cna.html`, `hha.html`, at paskleapp.com/permit and so on, the links people share) are built by `python3 tools/make_pages.py`, which also writes `site.js`. Their text is in that tool, in English, Kreyòl, French and Spanish; exam names, chapters and question counts come from the app. Styles are in `site.css`. After editing either, run the tool again.
+- **Links into the app:** paskleapp.com/app?exam=permit&lang=both opens the app on that exam and language (`lang` is both, fr, es or en). New visitors still choose an exam date. The Share buttons (website and app) send paskleapp.com/<exam>?lang=… links.
+- **One-page app:** `app.html` (served at paskleapp.com/app; `.htaccess` maps the clean addresses) holds the app's code, screens and styles. It works offline (`sw.js`) and can be installed on a phone (`manifest.webmanifest`). Fonts are served from `fonts/` (SIL Open Font License). Privacy policy: `privacy.html`; terms of use: `terms.html`.
 - **Study guides and questions:** in `data/`.
   - HHA: 14 federal subjects, `data/hha-*.js`.
   - CNA: Massachusetts written exam outline, `data/cna-a.js` and `data/ma-cna.js`.
@@ -34,7 +36,7 @@ node tools/check-dupes.js                 # flags questions that test the same f
 node tools/i18n-check.js                  # lists missing or stale French/Spanish strings
 ```
 
-After any change, bump `VERSION` in `sw.js` so installed copies update. The version shown in Account is `APP_VERSION` in `index.html`; the Android build reads it as its versionName and sets versionCode by itself.
+After any change, bump `VERSION` in `sw.js` so installed copies update. The version shown in Account is `APP_VERSION` in `app.html`; the Android build reads it as its versionName and sets versionCode by itself.
 
 ## Editing the Kreyòl text
 
@@ -49,7 +51,7 @@ The Google Play app is the same web app packaged with Capacitor. Build steps, st
 
 ## Switches
 
-Near the top of the script in `index.html`, `CONFIG={payments:false,accounts:false}` hides Premium and sign-in. With both off, everything is free and nothing is locked. Turn them on only once Google Play Billing and real accounts (with account deletion) exist.
+Near the top of the script in `app.html`, `CONFIG={payments:false,accounts:false}` hides Premium and sign-in. With both off, everything is free and nothing is locked. Turn them on only once Google Play Billing and real accounts (with account deletion) exist.
 
 ## Content rules
 

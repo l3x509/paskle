@@ -32,7 +32,7 @@ Let Play App Signing manage the app signing key (the default). Your keystore the
 ## Every update
 
 1. Make the change in the web app (repo root) and push. The website updates by itself.
-2. If people should see a new version number, change `APP_VERSION` in `index.html` (for example "1.0.2" → "1.0.3"). It shows in Account and becomes the app's versionName.
+2. If people should see a new version number, change `APP_VERSION` in `app.html` (for example "1.0.2" → "1.0.3"). It shows in Account and becomes the app's versionName.
 3. `git pull`, then `npm run sync` in this folder, then build a new signed bundle with the same key and upload it.
 
 You never edit `versionCode`: the build counts the commits in this repo and adds them to 111042208, so every release (there is always a new commit) is exactly a little higher than the last. Build from a git clone with git installed. If you upload twice without a new commit, Play rejects the second one as a duplicate; ask for a change or an empty commit first.
@@ -59,6 +59,6 @@ cd android-app && npm run icons # rebuild the Android icon and splash files
 
 ## Before you submit
 
-- **Premium and sign-in are switched off** for now (`CONFIG={payments:false,accounts:false}` near the top of the script in `index.html`). Everything is free and nothing is locked, on the website and in the app. Google Play requires Google Play Billing for selling digital content in an app, and requires in-app and web account deletion once accounts exist, so turn these on only after billing and real accounts are built.
+- **Premium and sign-in are switched off** for now (`CONFIG={payments:false,accounts:false}` near the top of the script in `app.html`). Everything is free and nothing is locked, on the website and in the app. Google Play requires Google Play Billing for selling digital content in an app, and requires in-app and web account deletion once accounts exist, so turn these on only after billing and real accounts are built.
 - **Create the privacy@paskleapp.com mailbox** in Hostinger. It is the contact on the privacy page and in the listing.
 - **Test on a real phone** (Back button, Listen, dark mode, offline) with an internal-testing build before production.

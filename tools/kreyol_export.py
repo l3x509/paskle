@@ -8,7 +8,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Files that hold Kreyòl text by hand. Generated files (data/cna-a.js, data/ma-cna.js, data/permit-a.js) are rebuilt from the content/ sources.
-SOURCES = ["index.html", "data/hha-a.js", "data/hha-b.js", "data/hha-c.js", "data/hha-d.js",
+SOURCES = ["app.html", "data/hha-a.js", "data/hha-b.js", "data/hha-c.js", "data/hha-d.js",
            "content/cna/cna_src.py", "content/permit/permit_src.py", "content/permit/permit_faq.py"]
 
 def quoted(s):

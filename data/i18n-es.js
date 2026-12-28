@@ -4563,5 +4563,12 @@
 "Something went wrong. Check your connection and try again.": "Algo salió mal. Revise su conexión e inténtelo de nuevo.",
 "That code didn't work. Check it, or send a new one.": "Ese código no funcionó. Revíselo o pida uno nuevo.",
 "Too many tries. Wait a few minutes, then try again.": "Demasiados intentos. Espere unos minutos e inténtelo de nuevo.",
-"We couldn't delete your account. Check your connection and try again.": "No pudimos eliminar su cuenta. Revise su conexión e inténtelo de nuevo."
+"We couldn't delete your account. Check your connection and try again.": "No pudimos eliminar su cuenta. Revise su conexión e inténtelo de nuevo.",
+"Share {exam} practice with a friend": "Comparta la práctica de {exam} con un amigo",
+"Studying together helps. It's free for them too.": "Estudiar juntos ayuda. También es gratis para ellos.",
+"Share Paskle with a friend": "Compartir Paskle con un amigo",
+"Share with": "Compartir con",
+"I'm practicing for the {exam} test with Paskle. It's free, in Kreyòl, French, Spanish and English:": "Estoy practicando para el examen {exam} con Paskle. Es gratis, en criollo, francés, español e inglés:",
+"Link copied. Paste it in a message to a friend.": "Enlace copiado. Péguelo en un mensaje a un amigo.",
+"Copy this link:": "Copie este enlace:"
 };

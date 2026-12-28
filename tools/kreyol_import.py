@@ -6,7 +6,7 @@ import json, os, re, subprocess, sys
 from openpyxl import load_workbook
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCES = ["index.html", "data/hha-a.js", "data/hha-b.js", "data/hha-c.js", "data/hha-d.js",
+SOURCES = ["app.html", "data/hha-a.js", "data/hha-b.js", "data/hha-c.js", "data/hha-d.js",
            "content/cna/cna_src.py", "content/permit/permit_src.py", "content/permit/permit_faq.py"]
 quoted = lambda s: '"' + json.dumps(s, ensure_ascii=False)[1:-1] + '"'
 holes = lambda s: sorted(re.findall(r"\{\w+\}", s))

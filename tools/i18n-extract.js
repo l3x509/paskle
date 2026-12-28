@@ -2,7 +2,7 @@
    Usage: node tools/i18n-extract.js [repoRoot] > strings.json   (prints [{id,en}] in a stable order) */
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.resolve(process.argv[2]||'.');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=fs.readFileSync(path.join(root,'app.html'),'utf8');
 const js=html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
 // Run data files + app script in a sandbox with a fake DOM, stopping before render().
 const win={HHA:[],addEventListener(){}};const ctx={window:win,history:{pushState(){},replaceState(){},back(){}},localStorage:{getItem:()=>null,setItem(){}},document:{getElementById:()=>({setAttribute(){},querySelector:()=>({}),hidden:0}),querySelectorAll:()=>[],addEventListener(){},documentElement:{},body:{classList:{toggle(){}}}},confirm:()=>false,console};

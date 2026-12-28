@@ -3,7 +3,7 @@
    For each exam, data/web/<exam>.js holds the guides, terms, FAQ and the free questions,
    and data/web/<exam>-more.js holds the other questions. The app loads the first file right away
    and the "-more" file only when the person has access to everything (today: always, since
-   Premium is switched off). Which questions are free is decided by the app itself (index.html),
+   Premium is switched off). Which questions are free is decided by the app itself (app.html),
    so this tool runs the app's own setup code to find out.
    Run it after any change to data/hha-*.js, data/cna-a.js, data/ma-cna.js or data/permit-a.js
    (build_cna.py, build_permit.py and kreyol_import.py run it for you). */
@@ -18,7 +18,7 @@ const rctx = { window: raw }; vm.createContext(rctx);
 for (const f of SRC) vm.runInContext(fs.readFileSync(D(f + '.js'), 'utf8'), rctx);
 
 // 2. Run the app's setup with the same files, to learn which questions are free and how many each exam has.
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'app.html'), 'utf8');
 const js = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
 const win = { HHA: [], addEventListener() {} };
 const ctx = { window: win, history: { pushState() {}, replaceState() {}, back() {} }, localStorage: { getItem: () => null, setItem() {} },

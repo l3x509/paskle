@@ -68,7 +68,7 @@ Supabase, **Authentication → URL Configuration**:
 
 ## 5. Switch accounts on
 
-In `index.html`:
+In `app.html`:
 
 ```js
 const CONFIG={payments:false,accounts:true, ...};
@@ -94,7 +94,7 @@ then `npm run sync`, and build a new release.
 
 - `vendor/supabase.js` is the Supabase JavaScript library (v2.121.0, MIT), loaded only when
   accounts are on and configured.
-- `Acct` in `index.html` handles sign-in, sign-out and deletion. `Sync` keeps one row per
+- `Acct` in `app.html` handles sign-in, sign-out and deletion. `Sync` keeps one row per
   account in `progress`: on sign-in it merges guest progress with the account (each answer keeps
   the copy answered more times, each word the newest, and settings come from the device that
   changed something last), then saves changes a few seconds after they happen.

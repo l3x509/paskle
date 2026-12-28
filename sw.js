@@ -2,9 +2,9 @@
    App files, fonts and free questions are saved on install; the other questions (data/web/*-more.js)
    and the language files are saved the first time they load.
    Bump VERSION whenever any file changes, so phones pick up the new version. */
-const VERSION = "paskle-2026-12-25a";
+const VERSION = "paskle-2026-12-28a";
 const CORE = [
-  "./", "index.html", "manifest.webmanifest",
+  "app.html", "manifest.webmanifest",
   "data/web/hha.js", "data/web/cna.js", "data/web/permit.js",
   // While Premium is switched off, everyone gets every question, so save them all for offline use.
   // When Premium goes live, remove these three lines: buyers' copies are saved the first time they load.
@@ -31,11 +31,13 @@ self.addEventListener("fetch", e => {
 
   // Pages: try the network first so updates show, fall back to the saved copy offline.
   if (req.mode === "navigate") {
-    const app = url.pathname === "/" || url.pathname.endsWith("/index.html");
+    // The app lives at /app (app.html). The homepage and exam pages (/, /permit, /cna, /hha) are saved as they load.
+    const app = url.pathname === "/app" || url.pathname.endsWith("/app.html");
+    const key = app ? "app.html" : url.pathname;
     e.respondWith(fetch(req).then(r => {
-      if (r.ok) { const c = r.clone(); caches.open(VERSION).then(x => x.put(app ? "index.html" : req, c)); }
+      if (r.ok) { const c = r.clone(); caches.open(VERSION).then(x => x.put(key, c)); }
       return r;
-    }).catch(() => (app ? caches.match("index.html") : caches.match(req).then(hit => hit || caches.match("index.html")))));
+    }).catch(() => caches.match(key).then(hit => hit || caches.match("app.html"))));
     return;
   }
   // Everything else: answer from the cache right away, refresh it in the background.

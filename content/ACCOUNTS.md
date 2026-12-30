@@ -68,12 +68,16 @@ Supabase, **Authentication → URL Configuration**:
 
 ## 5. Switch accounts on
 
-In `app.html`:
+In `config.js` (shared by the app and the website):
 
 ```js
-const CONFIG={payments:false,accounts:true, ...};
-const SUPA={url:"https://xxxx.supabase.co",key:"your publishable key"};
+window.PASKLE_CONFIG = {
+  supabaseUrl: "https://xxxx.supabase.co",
+  supabaseKey: "your publishable key"
+};
 ```
+
+and in `app.html`: `const CONFIG={payments:false,accounts:true, ...};`
 
 Bump `VERSION` in `sw.js`, commit and push. The website updates by itself. For the Android app,
 run `npm install` once in `android-app/` (it adds the Browser plugin used for Google sign-in),
@@ -100,5 +104,5 @@ then `npm run sync`, and build a new release.
   changed something last), then saves changes a few seconds after they happen.
 - Signing out leaves progress on the device. Deleting the account removes the account and its
   progress row on the server (`delete_my_account`), and keeps the device's progress as a guest.
-- With `accounts:true` and `SUPA.url` empty, sign-in runs in demo mode on the device only, which
+- With `accounts:true` and `config.js` empty, sign-in runs in demo mode on the device only, which
   is useful for testing screens.

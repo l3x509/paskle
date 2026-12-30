@@ -381,6 +381,7 @@ body.ob nav.tabs{display:none}
 <script src="data/web/hha.js"></script>
 <script src="data/web/cna.js"></script>
 <script src="data/web/permit.js"></script>
+<script src="config.js"></script>
 <script>
 /* ---------- UI strings ---------- */
 const UI={
@@ -722,6 +723,7 @@ const LINK=(()=>{try{const q=new URLSearchParams(location.search),ex=q.get("exam
  if(ex&&TR[ex]&&!TR[ex].soon){S.track=ex;used=exam=true}
  if(used){S.u=Date.now();saveLocal();q.delete("exam");q.delete("lang");try{history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}catch(e){}}
  if(exam&&FIRST_RUN)V={view:"onboard",step:lang?2:0};
+ if(exam)setTimeout(()=>countEvent("link_open",ex),0); /* later: the counter is set up further down */
  return{used,exam,lang}}catch(e){return{}}})();
 const byId=id=>Q.find(x=>x.id===id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -928,15 +930,21 @@ Object.assign(UI.en,{estCover:"Practice {k} more topics to see your estimated sc
 const CONFIG={payments:false,accounts:false,
  /* flashcards:false hides the Flashcards cards until they hold real questions and answers (the code stays) */
  flashcards:false};
-/* Supabase project for accounts (Project Settings > API). The URL and the publishable (anon) key are meant to be public;
-   the database rules in supabase/schema.sql keep each person's data private. With accounts on and these empty,
+/* Supabase project: set in config.js (shared with the website). With accounts on and it empty,
    sign-in runs in demo mode on this device only. See content/ACCOUNTS.md. */
-const SUPA={url:"",key:""};
+const SUPA=(()=>{const c=window.PASKLE_CONFIG||{};return{url:String(c.supabaseUrl||"").replace(/\/+$/,""),key:String(c.supabaseKey||"")}})();
+/* Anonymous daily counts (supabase/schema.sql: count_event; content/COUNTS.md). Each call adds 1 to a total for
+   today, like "permit exams finished: 37". No cookies, IP addresses, device or account IDs are sent or kept,
+   and nothing is counted when the browser asks not to be tracked (Do Not Track / Global Privacy Control). */
+function countEvent(ev,key){try{if(!SUPA.url||navigator.doNotTrack==="1"||navigator.globalPrivacyControl===true)return;
+ fetch(SUPA.url+"/rest/v1/rpc/count_event",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:SUPA.key},
+  body:JSON.stringify({p_event:ev,p_key:String(key||"").toLowerCase().slice(0,32)})}).catch(()=>{})}catch(e){}}
+function countOnce(ev,key){try{const k="pk.c."+ev+"."+(key||"");if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}countEvent(ev,key)} /* once per visit */
 const FEEDBACK_EMAIL="support@paskleapp.com";
 const SITE="https://paskleapp.com/";
 /* Share an exam: the link opens that exam's page on paskleapp.com, in the sharer's language. */
 function shareLink(t){return SITE+(t||"")+(S.lang&&S.lang!=="en"?"?lang="+S.lang:"")}
-async function shareExam(t){t=t&&TR[t]?t:T();const url=shareLink(t),title="Paskle",nm=t?P(TR[t].name):"",text=U("shareText").replace("{exam}",t&&t!=="permit"&&!nm.includes(TR[t].code)?nm+" ("+TR[t].code+")":nm);
+async function shareExam(t){t=t&&TR[t]?t:T();countEvent("share",t||"app");const url=shareLink(t),title="Paskle",nm=t?P(TR[t].name):"",text=U("shareText").replace("{exam}",t&&t!=="permit"&&!nm.includes(TR[t].code)?nm+" ("+TR[t].code+")":nm);
  try{const P=NATIVE?capPlugin("Share"):null;
   if(P){await P.share({title,text,url,dialogTitle:U("shareTitle")});return}
   if(navigator.share){await navigator.share({title,text,url});return}}
@@ -987,7 +995,7 @@ const Acct={
  async onSession(ev,ses){const u=ses&&ses.user;
   if(u){const before=S.user&&S.user.id,md=u.user_metadata||{};
    S.user={id:u.id,email:u.email||"",name:md.full_name||md.name||(u.email||"").split("@")[0],via:(u.app_metadata||{}).provider||"email"};saveLocal();
-   if(before!==u.id){await Sync.pull();if(V.view==="auth")H.authBack();else render()}}
+   if(before!==u.id){if(ev==="SIGNED_IN")countEvent("signin",S.user.via);await Sync.pull();if(V.view==="auth")H.authBack();else render()}}
   else if(ev==="SIGNED_OUT"||(ev==="INITIAL_SESSION"&&S.user&&S.user.id)){if(S.user){S.user=null;saveLocal();render()}}},
  /* progress stays on this device after signing out */
  async signOut(){if(SB.on()){await Sync.push();const c=await SB.get();if(c)await c.auth.signOut().catch(()=>{})}S.user=null;saveLocal()},
@@ -1330,6 +1338,7 @@ function start(mode,t,tp,ids){
  if(mode==="quick"){const rank=x=>{const h=S.hist[x.id];return !h?0:h.ok===false?1:2};pool.sort((a,b)=>rank(a)-rank(b));pool=pool.slice(0,10);mode="practice"}
  if(mode==="exam")pool=hasPrem(t)?examDraw(t,pool):pool.slice(0,Math.min(5,pool.length));
  const ex=TR[t].exam||{n:pool.length,min:pool.length};
+ countEvent("started",mode+":"+t);
  sess={mode,t,tp,ids,origin,list:pool.map(x=>x.id),i:0,ans:{},perm:{},end:mode==="exam"?Date.now()+Math.round(ex.min*60000*pool.length/ex.n):0,timeUp:false};
  pool.forEach(x=>sess.perm[x.id]=shuffle([0,1,2,3]));
  go("quiz",null,{replace:["quiz","result"].includes(V.view)});
@@ -1337,7 +1346,7 @@ function start(mode,t,tp,ids){
 function record(id,choice){const x=byId(id),h=S.hist[id]||{n:0};S.hist[id]={ok:choice===x.c,n:h.n+1}}
 function finish(timeUp){
  if(sess.mode==="exam")sess.list.forEach(id=>{if(sess.ans[id]!==undefined)record(id,sess.ans[id]);else record(id,-1)});
- sess.timeUp=!!timeUp;save();go("result",null,{replace:true});
+ sess.timeUp=!!timeUp;save();countEvent("finished",sess.mode+":"+sess.t);go("result",null,{replace:true});
 }
 /* Read the question and answers aloud in English: the phone's own speech engine in the Android app
    (its web view has no speech support), the browser's speech elsewhere. No engine = no Listen button. */
@@ -1416,15 +1425,15 @@ const H={
  obStep:v=>go("onboard",{step:+v},{replace:true}),
  obLang:v=>{S.lang=v;save();go("onboard",{step:T()?2:1},{replace:true});needLang(v,render)}, /* an exam picked by a shared link skips the exam step */
  obExam:v=>{if(!TR[v]||TR[v].soon)return;S.track=v;save();go("onboard",{step:2},{replace:true});wantMore(v)},
- obDone:()=>{const d=document.getElementById("obd").value;S.examDate=d||null;save();navDepth=0;go("home",null,{replace:true})},
- obSkip:()=>{S.examDate=null;save();navDepth=0;go("home",null,{replace:true})},
+ obDone:()=>{const d=document.getElementById("obd").value;S.examDate=d||null;save();countEvent("onboarded",T());navDepth=0;go("home",null,{replace:true})},
+ obSkip:()=>{S.examDate=null;save();countEvent("onboarded",T());navDepth=0;go("home",null,{replace:true})},
  startFlash:()=>{const t=T(),pool=wordPool(t);if(!CONFIG.flashcards||!pool.length)return;
   /* words you don't know yet come first, then the rest; each group shuffled */
   const deck=shuffle(pool.filter(w=>!wordInfo(w.k).k)).concat(shuffle(pool.filter(w=>wordInfo(w.k).k)));
   go("flash",{deck,i:0,flip:false},{replace:["flash","drill"].includes(V.view)})},
  flashShow:()=>{V.flip=true;render()},
  flashMark:v=>{const w=V.deck[V.i];if(!w)return;wordMark(w.k,v==="1",v!=="1");V.i++;V.flip=false;try{history.replaceState({V,d:navDepth},"")}catch(e){}render();window.scrollTo(0,0)},
- startDrill:()=>{const t=T(),pool=wordPool(t);if(pool.length<4)return;
+ startDrill:()=>{const t=T(),pool=wordPool(t);if(pool.length<4)return;countEvent("word_quiz",t);
   /* missed and not-yet-known words first, then the rest */
   const rank=w=>{const i=wordInfo(w.k);return (i.m||0)*2+(i.k?0:1)+Math.random()};
   const en=S.lang==="en",same=w=>!en&&fold(meaning(w))===fold(w.en),cand=pool.filter(w=>!same(w));if(cand.length<4)return;
@@ -1445,7 +1454,7 @@ const H={
  next:()=>{if(sess.i<sess.list.length-1){sess.i++;render();window.scrollTo(0,0)}else finish(false)},
  quit:()=>{const o=sess&&sess.origin;goBack(()=>go(o&&o.view&&views[o.view]&&!["quiz","result"].includes(o.view)?o.view:"practice",o))},
  restart:()=>start(sess.mode,sess.t,sess.tp,sess.ids),
- openGuide:v=>go("guide",{g:v}),
+ openGuide:v=>{countEvent("guide",T());go("guide",{g:v})},
  openSec:v=>{const [g,i]=v.split("|");go("guide",{g,sec:+i,from:V.view==="quiz"||V.view==="result"?V.view:null});const el=document.getElementById("sec-"+i);if(el)el.scrollIntoView({block:"start"})},
  backFrom:()=>{goBack(()=>go(V.from))},
  guideCheck:v=>{const g=GUIDES.find(x=>x.id===v);if(g.t==="hha"&&T()==="cna"){const ids=g.check.map(i=>"c-"+i).filter(byId);start("practice","cna",null,ids.length?ids:Q.filter(x=>x.t==="cna"&&x.g===g.id).slice(0,5).map(x=>x.id));return}start("practice",g.t,null,g.check)},
@@ -1504,6 +1513,8 @@ if(SB.on()){
   const c=await SB.get();if(!c)return;if(!code){alert(U("authErr"));return}
   const {error}=await c.auth.exchangeCodeForSession(code);if(error)alert(U("authErr"))});
 }
+/* once per visit: where people use Paskle, in which language and for which exam */
+setTimeout(()=>{countOnce("app_open",NATIVE?"android":"web");countOnce("lang",S.lang);if(T())countOnce("exam",T());if(NATIVE)countOnce("version",APP_VERSION)},1500);
 window.addEventListener("online",()=>{render();wantMore()});window.addEventListener("offline",render);
 /* Offline support: works when the app is served over http(s), e.g. GitHub Pages. Fails quietly where service workers are not allowed. */
 /* Not inside the Android app: it already has every file on the phone, and a cache there could show last version's files after an update. */

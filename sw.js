@@ -2,9 +2,9 @@
    App files, fonts and free questions are saved on install; the other questions (data/web/*-more.js)
    and the language files are saved the first time they load.
    Bump VERSION whenever any file changes, so phones pick up the new version. */
-const VERSION = "paskle-2026-12-28a";
+const VERSION = "paskle-2026-12-30a";
 const CORE = [
-  "app.html", "manifest.webmanifest",
+  "app.html", "config.js", "manifest.webmanifest",
   "data/web/hha.js", "data/web/cna.js", "data/web/permit.js",
   // While Premium is switched off, everyone gets every question, so save them all for offline use.
   // When Premium goes live, remove these three lines: buyers' copies are saved the first time they load.

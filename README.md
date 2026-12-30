@@ -7,6 +7,7 @@ Live site: [paskleapp.com](https://paskleapp.com)
 ## What's inside
 
 - **Website:** the homepage (`index.html`, paskleapp.com) and one page per exam (`permit.html`, `cna.html`, `hha.html`, at paskleapp.com/permit and so on, the links people share) are built by `python3 tools/make_pages.py`, which also writes `site.js`. Their text is in that tool, in English, Kreyòl, French and Spanish; exam names, chapters and question counts come from the app. Styles are in `site.css`. After editing either, run the tool again.
+- **Usage counts:** anonymous daily totals (visits, sources, exams started and finished, shares and more) kept in your own Supabase, with no cookies or IDs; see `content/COUNTS.md`. The Supabase address for counts and accounts is in `config.js`, shared by the app and website.
 - **Links into the app:** paskleapp.com/app?exam=permit&lang=both opens the app on that exam and language (`lang` is both, fr, es or en). New visitors still choose an exam date. The Share buttons (website and app) send paskleapp.com/<exam>?lang=… links.
 - **One-page app:** `app.html` (served at paskleapp.com/app; `.htaccess` maps the clean addresses) holds the app's code, screens and styles. It works offline (`sw.js`) and can be installed on a phone (`manifest.webmanifest`). Fonts are served from `fonts/` (SIL Open Font License). Privacy policy: `privacy.html`; terms of use: `terms.html`.
 - **Study guides and questions:** in `data/`.

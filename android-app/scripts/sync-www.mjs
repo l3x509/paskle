@@ -12,6 +12,7 @@ for (const f of ["sw.js", "manifest.webmanifest", "privacy.html", "terms.html", 
 }
 // The web app page (app.html; paskleapp.com/app) is the Android app's start page, index.html.
 cpSync(path.join(root, "app.html"), path.join(www, "index.html"));
+cpSync(path.join(root, "config.js"), path.join(www, "config.js"));
 // Only the data the app loads goes in (data/web and the translations), not the content source files.
 // The app build also loads Capacitor's JavaScript (vendor/capacitor.js), which connects the page to the native
 // plugins: the Back button (App), text-to-speech and the status bar. The website never loads it.

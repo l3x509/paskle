@@ -204,6 +204,7 @@ def footer(d):
 <p class="copy">© 2026 Lexcellent Solutions LLC</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js?v={VER}"></script>
 <script src="site.js?v={VER}"></script>
 </body>
 </html>
@@ -310,7 +311,7 @@ def main():
     d = build_dict(D)
     # cache-busting tag for site.css and site.js: changes whenever either (or the copy) changes
     h = hashlib.md5(json.dumps(d, sort_keys=True).encode())
-    for f in ("site.css", "tools/site.template.js"):
+    for f in ("site.css", "tools/site.template.js", "config.js"):
         h.update(open(os.path.join(ROOT, f), "rb").read())
     VER = h.hexdigest()[:8]
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home(D, d))

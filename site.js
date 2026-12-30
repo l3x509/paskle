@@ -71,9 +71,46 @@
     else window.prompt("", url);
   }
 
+  /* Anonymous daily counts, the same as in the app (content/COUNTS.md): totals only, no cookies or IDs,
+     nothing counted when the browser asks not to be tracked. */
+  var CFG = window.PASKLE_CONFIG || {}, SB = String(CFG.supabaseUrl || "").replace(/\/+$/, "");
+  function count(ev, key) {
+    try {
+      if (!SB || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+      fetch(SB + "/rest/v1/rpc/count_event", { method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey },
+        body: JSON.stringify({ p_event: ev, p_key: String(key || "").toLowerCase().slice(0, 32) }) }).catch(function () {});
+    } catch (e) {}
+  }
+  function countOnce(ev, key) {
+    try { var k = "pk.c." + ev + "." + (key || ""); if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+    count(ev, key);
+  }
+  // Where a visit came from, as a rough label: a ?ref= tag you add to links, else the site that linked here.
+  function source() {
+    try {
+      var tag = (q.get("ref") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 24);
+      if (tag) return "ref:" + tag;
+      if (q.has("lang")) return "shared_link";
+      var r = document.referrer ? new URL(document.referrer).hostname : "";
+      if (!r) return "direct";
+      if (/(^|\.)paskleapp\.com$/.test(r)) return "internal";
+      var M = [["google", "google"], ["bing", "bing"], ["duckduckgo", "duckduckgo"], ["yahoo", "yahoo"], ["facebook", "facebook"], ["fb.", "facebook"],
+        ["instagram", "instagram"], ["whatsapp", "whatsapp"], ["tiktok", "tiktok"], ["youtube", "youtube"], ["reddit", "reddit"], ["t.co", "x"],
+        ["twitter", "x"], ["x.com", "x"], ["linkedin", "linkedin"], ["play.google", "play"], ["android-app", "android"]];
+      for (var i = 0; i < M.length; i++) if (r.indexOf(M[i][0]) >= 0) return M[i][1];
+      return "other";
+    } catch (e) { return "other"; }
+  }
+  countOnce("visit", document.body.dataset.page);
+  countOnce("source", source());
+
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-share]");
-    if (b) { e.preventDefault(); share(b.dataset.share); }
+    if (b) { e.preventDefault(); count("share", b.dataset.share || "site"); share(b.dataset.share); return; }
+    var a = e.target.closest("a[data-app]");
+    if (a) { count("start", a.dataset.app || "home"); return; }
+    if (e.target.closest("a[href*='play.google.com']")) count("play_click", document.body.dataset.page);
   });
   var sel = document.getElementById("lang");
   if (sel) sel.addEventListener("change", function () {

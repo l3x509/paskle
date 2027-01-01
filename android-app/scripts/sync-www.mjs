@@ -7,7 +7,7 @@ const root = path.resolve(here, "..", "..");
 const www = path.resolve(here, "..", "www");
 rmSync(www, { recursive: true, force: true });
 mkdirSync(www);
-for (const f of ["sw.js", "manifest.webmanifest", "privacy.html", "terms.html", "delete-account.html", "data/web", "data/i18n-fr.js", "data/i18n-es.js", "icons", "fonts", "brand/paskle-logo.png", "brand/paskle-logo-dark.png", "brand/paskle-logo-header.png"]) {
+for (const f of ["sw.js", "manifest.webmanifest", "privacy.html", "terms.html", "delete-account.html", "data/web", "data/i18n-fr.js", "data/i18n-es.js", "data/i18n-pt.js", "icons", "fonts", "brand/paskle-logo.png", "brand/paskle-logo-dark.png", "brand/paskle-logo-header.png"]) {
   cpSync(path.join(root, f), path.join(www, f), { recursive: true });
 }
 // The web app page (app.html; paskleapp.com/app) is the Android app's start page, index.html.

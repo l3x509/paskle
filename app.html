@@ -441,7 +441,7 @@ const TR={
   pass:.8,goalNote:{ht:"Objektif pratik: 80% oswa plis",en:"Practice goal: 80% or higher"},exam:{n:50,min:50},
   examNote:{ht:"Pa gen yon sèl egzamen ekri HHA: se ajans oswa lekòl ou ki bay li. Egzamen pratik sa a gen 50 kesyon sou tout 14 sijè yo.",en:"There is no single HHA written exam: your agency or school gives it. This practice test uses 50 questions from all 14 subjects."},
   topics:{scope:{ht:"Wòl ak limit travay",en:"Role and scope"},home:{ht:"Sekirite lakay",en:"Home safety"},inf:{ht:"Enfeksyon",en:"Infection control"},food:{ht:"Manje",en:"Food safety"},emerg:{ht:"Ijans ak abi",en:"Emergencies and abuse"},doc:{ht:"Rapò ak dwa",en:"Reporting and rights"}}},
- permit:{code:"PÈMI",abbr:{ht:"PÈMI",en:"PERMIT",fr:"PERMIS",es:"PERMISO"},name:{ht:"Pèmi Kondui Massachusetts",en:"Massachusetts Learner's Permit"},
+ permit:{code:"PÈMI",abbr:{ht:"PÈMI",en:"PERMIT",fr:"PERMIS",es:"PERMISO",pt:"PERMISSÃO"},name:{ht:"Pèmi Kondui Massachusetts",en:"Massachusetts Learner's Permit"},
   fact:{ht:"Egzamen RMV: 25 kesyon, 18 bon pou pase, disponib an Kreyòl",en:"RMV test: 25 questions, 18 to pass, available in Haitian Creole"},
   pass:.72,goalNote:{ht:"Nòt pou pase: 72% (18 sou 25)",en:"Passing score: 72% (18 of 25)"},exam:{n:25,min:25},
   examNote:{ht:"Menm longè ak menm nòt pou pase tankou egzamen RMV a: 25 kesyon, 25 minit, 18 bon. RMV pa pibliye konbyen kesyon ki soti nan chak sijè; Paskle separe yo sou tout 8 chapit yo.",en:"Same length and passing score as the RMV test: 25 questions, 25 minutes, 18 right. The RMV does not publish how many questions come from each topic; Paskle spreads them across all 8 chapters."},
@@ -712,6 +712,10 @@ const GL=[
 const KEY="pase:v1"; /* storage key kept from the app's first name so saved progress carries over */
 function load(){const d={lang:"both",premium:false,hist:{}};try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");const o=Object.assign(d,s,{hist:Object.assign({},s.hist||{})});if(o.lang==="ht")o.lang="both"; /* Kreyòl-only mode was retired: show Kreyòl with English */return o}catch(e){return d}}
 const FIRST_RUN=(()=>{try{return !localStorage.getItem(KEY)}catch(e){return false}})();
+/* Português + English stays hidden until data/i18n-pt.js covers every string (node tools/i18n-check.js).
+   To preview it early on one device: localStorage.setItem("paskle:pt-preview","1") and reload. */
+const PT_DONE=false;
+const PT_READY=PT_DONE||(()=>{try{return localStorage.getItem("paskle:pt-preview")==="1"}catch(e){return false}})();
 const S=load();
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){S.u=Date.now();saveLocal();if(window.Sync)Sync.later()} /* u: when progress last changed on this device; Sync sends it to the account a few seconds later */
@@ -719,7 +723,7 @@ let V={view:"home"}, sess=null, timer=null;
 /* Links from the website and from friends: /app?exam=permit&lang=both opens that exam (and language).
    Someone new still picks a language (unless the link carries one) and an exam date; then the address is cleaned up. */
 const LINK=(()=>{try{const q=new URLSearchParams(location.search),ex=q.get("exam"),lg=q.get("lang");let used=false,exam=false,lang=false;
- if(lg&&["both","fr","es","en","ht"].includes(lg)){S.lang=lg==="ht"?"both":lg;used=lang=true}
+ if(lg&&["both","fr","es","en","ht"].concat(PT_READY?["pt"]:[]).includes(lg)){S.lang=lg==="ht"?"both":lg;used=lang=true}
  if(ex&&TR[ex]&&!TR[ex].soon){S.track=ex;used=exam=true}
  if(used){S.u=Date.now();saveLocal();q.delete("exam");q.delete("lang");try{history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}catch(e){}}
  if(exam&&FIRST_RUN)V={view:"onboard",step:lang?2:0};
@@ -727,15 +731,16 @@ const LINK=(()=>{try{const q=new URLSearchParams(location.search),ex=q.get("exam
  return{used,exam,lang}}catch(e){return{}}})();
 const byId=id=>Q.find(x=>x.id===id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-/* Language modes: both (Kreyòl + English), fr (Français + English), es (Español + English), en (English).
-   French and Spanish come from data/i18n-*.js, keyed by the English string; a missing entry falls back to English. */
-const LANGS=["both","fr","es","en"];
-const LANG_NAMES={both:"Kreyòl + English",fr:"Français + English",es:"Español + English",en:"English"};
-const LANG_SHORT={both:"Kreyòl",fr:"Français",es:"Español",en:"English"};
-const isX=()=>S.lang==="fr"||S.lang==="es";
+/* Language modes: both (Kreyòl + English), fr (Français + English), es (Español + English), pt (Português + English), en (English).
+   French, Spanish and Portuguese come from data/i18n-*.js, keyed by the English string; a missing entry falls back to English. */
+const LANGS=["both","fr","es"].concat(PT_READY?["pt"]:[],["en"]);
+const LANG_NAMES={both:"Kreyòl + English",fr:"Français + English",es:"Español + English",pt:"Português + English",en:"English"};
+const LANG_SHORT={both:"Kreyòl",fr:"Français",es:"Español",pt:"Português",en:"English"};
+const XL=["fr","es","pt"]; /* modes whose text comes from a translation file */
+const isX=()=>XL.includes(S.lang);
 const TX=en=>{const d=(window.I18N||{})[S.lang];return d?d[en]:undefined};
-/* Load data/i18n-fr.js or -es.js only when that mode is chosen; until it arrives the page shows English. */
-function needLang(l,done){if(!(l==="fr"||l==="es")||(window.I18N&&window.I18N[l]))return done();
+/* Load data/i18n-fr.js, -es.js or -pt.js only when that mode is chosen; until it arrives the page shows English. */
+function needLang(l,done){if(!XL.includes(l)||(window.I18N&&window.I18N[l]))return done();
  const sc=document.createElement("script");sc.src="data/i18n-"+l+".js";sc.onload=done;sc.onerror=done;document.head.appendChild(sc)}
 const U=k=>isX()?(TX(UI.en[k])||UI.en[k]):(S.lang==="en"?UI.en:UI.ht)[k];
 function L(ht,en){if(S.lang==="en")return esc(en);if(S.lang==="ht")return esc(ht);
@@ -1076,7 +1081,7 @@ const views={
   const st=V.step||0;
   const dots=`<div class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<=st?"on":""}"></i>`).join("")}</div>`;
   if(st===0)return `${dots}<section><h1>${esc(U("obLang"))}</h1><p class="muted">${esc(U("obLangSub"))}</p></section>
-   <div class="choices">${[["both","Kreyòl + English","Kreyòl ak Anglè bò kote"],["fr","Français + English","Français, avec l'anglais à côté"],["es","Español + English","Español, con el inglés al lado"],["en","English","English only"]].map(([v,a,b])=>`<button type="button" class="choice" data-act="obLang" data-v="${v}"><b>${a}</b><span class="muted small">${b}</span></button>`).join("")}</div>
+   <div class="choices">${[["both","Kreyòl + English","Kreyòl ak Anglè bò kote"],["fr","Français + English","Français, avec l'anglais à côté"],["es","Español + English","Español, con el inglés al lado"]].concat(PT_READY?[["pt","Português + English","Português, com o inglês ao lado"]]:[],[["en","English","English only"]]).map(([v,a,b])=>`<button type="button" class="choice" data-act="obLang" data-v="${v}"><b>${a}</b><span class="muted small">${b}</span></button>`).join("")}</div>
 `;
   if(st===1)return `${dots}<button type="button" class="back bk" data-act="obStep" data-v="0">${esc(U("back"))}</button><section><h1>${esc(U("obExam"))}</h1><p class="muted">${esc(U("obExamSub"))}</p></section>
    <div class="choices">${Object.keys(TR).map(t=>TR[t].soon?`<div class="choice soon" aria-disabled="true"><span class="code">${CODE(TR[t])}</span><span><b>${LO(TR[t].name)}</b><span class="pill lock">${esc(U("soon"))}</span></span></div>`:`<button type="button" class="choice" data-act="obExam" data-v="${t}"><span class="code">${CODE(TR[t])}</span><span><b>${LO(TR[t].name)}</b></span></button>`).join("")}</div>`;
@@ -1221,7 +1226,7 @@ const views={
    ${err}<button type="button" class="btn full" data-act="codeIn" ${busy?"disabled":""}>${esc(U("confirmCode"))}</button>
    <div class="row" style="justify-content:space-between;margin-top:10px"><button type="button" class="back" data-act="codeAgain" ${busy?"disabled":""}>${esc(U("resend"))}</button><button type="button" class="back" data-act="otherEmail">${esc(U("otherEmail"))}</button></div>`
   :`<button type="button" class="btn ghost full" data-act="google" ${busy?"disabled":""}>${esc(U("google"))}</button>
-   <div class="or"><span>${W({en:"or",ht:"oswa",fr:"ou",es:"o"})}</span></div>
+   <div class="or"><span>${W({en:"or",ht:"oswa",fr:"ou",es:"o",pt:"ou"})}</span></div>
    <label class="eyebrow" for="em">${esc(U("email"))}</label><input id="em" class="search" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(V.em||"")}" ${busy?"disabled":""}>
    ${err}<button type="button" class="btn full" data-act="emailIn" ${busy?"disabled":""}>${esc(U("sendCode"))}</button>`}
   <p class="small muted">${esc(U("authWhy"))} <a href="privacy.html">${esc(U("privacy"))}</a></p>${Acct.demo()?`<p class="small muted">${esc(U("authDemo"))}</p>`:""}`;
@@ -1315,7 +1320,7 @@ Object.assign(views,{
  },
 
  sources(){
-  const lic=W({en:"License / use",ht:"Lisans / itilizasyon",fr:"Licence / utilisation",es:"Licencia / uso"});
+  const lic=W({en:"License / use",ht:"Lisans / itilizasyon",fr:"Licence / utilisation",es:"Licencia / uso",pt:"Licença / uso"});
   return `<button type="button" class="back bk" data-act="nav" data-v="account">${esc(U("back"))}</button>
   <section><h1>${esc(U("sourcesTitle"))}</h1><p class="muted">${esc(U("sourcesSub"))}</p></section>
   <div class="list">${Object.keys(SRC).map(id=>`<div class="gl"><b><a href="${SRC[id].url}" target="_blank" rel="noopener">${esc(SRC[id].name)}</a></b><span class="small muted">${lic}: ${esc(SRC[id].lic)}</span><span class="tag">${id}</span></div>`).join("")}</div>

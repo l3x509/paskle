@@ -42,6 +42,7 @@ C = {
             "Exámenes de práctica y guías de estudio gratis en criollo, francés, español, portugués e inglés. El inglés está al lado de cada pregunta, para que también aprenda las palabras del examen real."),
  "cta_start": ("Start practicing free", "Kòmanse pratike gratis", "Commencer gratuitement", "Empezar a practicar gratis"),
  "cta_continue": ("Continue studying", "Kontinye etidye", "Continuer à étudier", "Seguir estudiando"),
+ "play": ("Get it on Google Play", "Jwenn li sou Google Play", "Disponible sur Google Play", "Disponible en Google Play"),
  "cta_android": ("Get the Android app", "Pran aplikasyon Android lan", "Obtenir l'application Android", "Obtener la aplicación Android"),
  "hero_note": ("No sign-up needed · Works offline · No ads", "Pa bezwen kreye kont · Mache san entènèt · Pa gen piblisite", "Sans inscription · Fonctionne hors ligne · Sans publicité", "Sin registrarse · Funciona sin conexión · Sin anuncios"),
  "shot_alt": ("Paskle on a phone", "Paskle sou yon telefòn", "Paskle sur un téléphone", "Paskle en un teléfono"),
@@ -123,6 +124,7 @@ C_PT = {
  "hero_p": "Simulados e guias de estudo gratuitos em crioulo haitiano, francês, espanhol, português e inglês. O inglês fica ao lado de cada pergunta, para você aprender também as palavras da prova real.",
  "cta_start": "Comece a praticar grátis",
  "cta_continue": "Continuar estudando",
+ "play": "Disponível no Google Play",
  "cta_android": "Baixar o app para Android",
  "hero_note": "Sem cadastro · Funciona offline · Sem anúncios",
  "shot_alt": "Paskle em um celular",
@@ -282,6 +284,7 @@ def share_icon():
 def footer(d):
     return f'''<footer class="foot"><div class="wrap">
 <p class="indep" {T(d,"indep")}</p>
+<p class="playrow"><a class="btn ghost" href="{PLAY}" rel="noopener" {T(d,"play")}</a></p>
 <nav><a href="careers" {T(d,"nav_careers")}</a><a href="privacy.html" {T(d,"privacy")}</a><a href="terms.html" {T(d,"terms")}</a><a href="delete-account.html" {T(d,"delete")}</a><a href="mailto:support@paskleapp.com" {T(d,"contact")}</a></nav>
 <p class="copy">© {datetime.date.today().year} Paskle</p>
 </div></footer>
@@ -371,7 +374,7 @@ def exam_page(t, D, d):
 <p class="eyebrow" {T(d,"ex_eyebrow")}</p>
 <h1 {T(d,t+".name")}</h1>
 <p class="lead" {T(d,"ex_p",n=x["questions"])}</p>
-<div class="row"><a class="btn big" data-app="{t}" href="/app?exam={t}" {T(d,"ex_start",code=d["en"][t+".abbr"])}</a><button type="button" class="btn ghost big icon" data-share="{t}">{share_icon()}<span {T(d,"ex_share")}</span></button></div>
+<div class="row"><a class="btn big" data-app="{t}" href="/app?exam={t}" {T(d,"ex_start",code=d["en"][t+".abbr"])}</a><a class="btn ghost big" href="{PLAY}" rel="noopener" {T(d,"cta_android")}</a><button type="button" class="btn ghost big icon" data-share="{t}">{share_icon()}<span {T(d,"ex_share")}</span></button></div>
 <p class="note" {T(d,"hero_note")}</p>
 </div>
 {phone(SHOTS[t], d)}

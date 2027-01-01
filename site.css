@@ -243,12 +243,12 @@ sup.ref a:hover{color:var(--fg);text-decoration:underline}
 .mapcols.picked .mnode.far{opacity:1;outline:3px dashed var(--brass);outline-offset:2px}
 
 /* filter rows sit on tinted panels: blue for where you start / what to show, teal-blue for the field */
-.filters[data-map],.filters[data-filters],.filters.fields{padding:10px 12px;border-radius:16px;border:1px solid}
-.filters[data-map],.filters[data-filters]{background:#E6EEFC;border-color:#C3D4F4}
-.filters.fields{background:#DFF2F8;border-color:#B4DDEB;margin-top:8px}
+.filters[data-map],.filters[data-filters],.filters.fields{padding:10px 12px;border-radius:16px}
+.filters[data-map],.filters[data-filters]{background:#E6EEFC}
+.filters.fields{background:#DFF2F8;margin-top:8px}
 @media (prefers-color-scheme:dark){
-  .filters[data-map],.filters[data-filters]{background:#18284C;border-color:#2C4377}
-  .filters.fields{background:#0F3042;border-color:#1F5670}
+  .filters[data-map],.filters[data-filters]{background:#18284C}
+  .filters.fields{background:#0F3042}
 }
 .mapcols section[hidden]{display:none}
 

@@ -504,7 +504,7 @@ def careers_body(C, X):
 <section class="band alt" id="jobs"><div class="wrap">
 <h2>{X.e("All jobs")}</h2>
 <p class="muted">{X.e('"Median" means half of the people in that job in Massachusetts earn more and half earn less. New workers usually start lower.')}</p>
-<div class="filters" data-filters role="group" aria-label="{X.e("Filter jobs")}">{chips}</div>
+<div class="filters" data-filters role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{chips}</div>
 {field_chips(C, X, "data-field")}
 {class_key(X)}
 <p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}"></p>

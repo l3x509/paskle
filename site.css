@@ -242,15 +242,14 @@ sup.ref a:hover{color:var(--fg);text-decoration:underline}
 .maplegend .lg.dashed{border-style:dashed}
 .mapcols.picked .mnode.far{opacity:1;outline:3px dashed var(--brass);outline-offset:2px}
 
-/* two rows of chips, two shades of blue: where you start, then the field */
-[data-pick],[data-filter]{--c-bg:#E6EEFC;--c-line:#A9C1EE;--c-ink:#1A3F86;--c-on:#2452B3}
-[data-mfield],[data-field]{--c-bg:#E1F3F9;--c-line:#93CDE2;--c-ink:#0B4F6C;--c-on:#0E6F93}
+/* filter rows sit on tinted panels: blue for where you start / what to show, teal-blue for the field */
+.filters[data-map],.filters[data-filters],.filters.fields{padding:10px 12px;border-radius:16px;border:1px solid}
+.filters[data-map],.filters[data-filters]{background:#E6EEFC;border-color:#C3D4F4}
+.filters.fields{background:#DFF2F8;border-color:#B4DDEB;margin-top:8px}
 @media (prefers-color-scheme:dark){
-  [data-pick],[data-filter]{--c-bg:#1B2C55;--c-line:#3F5FA8;--c-ink:#C9D8FA;--c-on:#3B6FD8}
-  [data-mfield],[data-field]{--c-bg:#10344A;--c-line:#2E7FA3;--c-ink:#BFE6F5;--c-on:#136F93}
+  .filters[data-map],.filters[data-filters]{background:#18284C;border-color:#2C4377}
+  .filters.fields{background:#0F3042;border-color:#1F5670}
 }
-.fchip[data-pick],.fchip[data-filter],.fchip[data-mfield],.fchip[data-field]{background:var(--c-bg);border-color:var(--c-line);color:var(--c-ink)}
-.fchip[data-pick][aria-pressed="true"],.fchip[data-filter][aria-pressed="true"],.fchip[data-mfield][aria-pressed="true"],.fchip[data-field][aria-pressed="true"]{background:var(--c-on);border-color:var(--c-on);color:#fff}
 .mapcols section[hidden]{display:none}
 
 /* footer */

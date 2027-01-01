@@ -52,6 +52,24 @@
     document.querySelectorAll("[data-ennote]").forEach(function (el) { el.hidden = L === "en"; });
   }
 
+  // Sources sit in a folded box; a citation link (or arriving with #src-3 in the address) opens it.
+  function openSource(hash) {
+    if (!hash || hash.indexOf("#src-") !== 0) return;
+    var el = document.getElementById(hash.slice(1));
+    var box = el && el.closest("details");
+    if (box && !box.open) box.open = true;
+    if (el) el.scrollIntoView({ block: "center" });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#src-"]');
+    if (!a) return;
+    e.preventDefault();
+    var h = a.getAttribute("href");
+    try { history.replaceState(null, "", h); } catch (err) {}
+    openSource(h);
+  });
+  openSource(location.hash);
+
   function toast(msg) {
     var el = document.getElementById("toast");
     if (!el) return;

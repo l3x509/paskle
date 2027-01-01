@@ -157,6 +157,24 @@ sup.ref a:hover{color:var(--fg);text-decoration:underline}
 .callout{background:var(--band);border-radius:16px;padding:18px 20px;margin:28px 0}
 .callout p:last-child{margin:0}
 .checked{color:var(--muted);font-size:.95rem}
+.srcbox{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.srcbox summary{cursor:pointer;padding:14px 18px;font-weight:800;list-style-position:inside}
+.srcbox[open] summary{border-bottom:1px solid var(--line)}
+.srcbox > p,.srcbox .srcs{margin:14px 18px}
+.srcbox .srcs{padding-left:1.4em}
+.duties li,.steps li{margin-bottom:.4em}
+.steps{padding-left:1.4em}
+.steps li::marker{font-weight:800;color:var(--brass-text)}
+.pathcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px}
+.joblist{list-style:none;padding:0;margin:.4em 0 0}
+.joblist li{padding:8px 0;border-bottom:1px solid var(--line)}
+.joblist a{font-weight:700}
+.joblist.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:24px}
+.tablewrap.fit{display:inline-block;max-width:100%}
+.paytable.mini{min-width:0;width:auto}
+.paytable.mini th{font-weight:600}
+.role h3 a{text-decoration:none}
+.role h3 a:hover{text-decoration:underline}
 @media (max-width:420px){.glance dl{grid-template-columns:1fr}.glance dd{margin-bottom:6px}}
 
 /* footer */

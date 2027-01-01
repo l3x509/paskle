@@ -1,228 +1,1551 @@
 {
-  "about": "Career map data for paskleapp.com/careers and the career articles. 'official' marks a primary source: a government agency, a law, or the organization that runs the program. Every number and rule here must point to sources in 'sources'. Pay figures must match in at least two sources. tools/make_careers.py checks this and builds the pages. When you re-check a fact, update 'checked' on its sources.",
-  "as_of": "2027-01-01",
-  "wage_release": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025, Massachusetts",
-
-  "sources": {
-    "abn_cna": {"t": "Nursing assistants salary in Massachusetts (BLS May 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/nursing-assistants-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_cna": {"t": "Best nursing assistant programs in Massachusetts (BLS OEWS May 2025 quick facts)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trade-school/massachusetts/best-certified-nursing-assistant-programs/", "kind": "wage", "checked": "2027-01-01"},
-    "onet_hha": {"t": "Home health and personal care aides: local wages, Massachusetts", "pub": "O*NET OnLine (U.S. Department of Labor)", "url": "https://www.onetonline.org/link/localwages/31-1122.00?st=MA", "kind": "wage", "official": true, "checked": "2027-01-01"},
-    "wd_hha": {"t": "Home health and personal care aides in Massachusetts (BLS May 2025)", "pub": "WageDex", "url": "https://wagedex.com/jobs/home-health-and-personal-care-aides/massachusetts", "kind": "wage", "checked": "2027-01-01"},
-    "onet_truck": {"t": "Heavy and tractor-trailer truck drivers: local wages, Massachusetts", "pub": "O*NET OnLine (U.S. Department of Labor)", "url": "https://www.onetonline.org/link/localwages/53-3032.00?st=MA", "kind": "wage", "official": true, "checked": "2027-01-01"},
-    "tcp_truck": {"t": "CDL truck driver salary in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trades/truck-driver/massachusetts/salary/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_phleb": {"t": "Phlebotomists salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/phlebotomists-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_phleb": {"t": "Best phlebotomy programs in Massachusetts (BLS OEWS May 2025 quick facts)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trade-school/massachusetts/best-phlebotomy-programs/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_lpn": {"t": "Licensed practical nurses salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/licensed-practical-and-licensed-vocational-nurses-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_lpn": {"t": "How to become a licensed practical nurse in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trades/nursing-lpn/massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_rn": {"t": "Registered nurses salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/registered-nurses-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_rn": {"t": "How to become a registered nurse in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trades/registered-nurse/massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_rad": {"t": "Radiologic technologists and technicians salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/radiologic-technologists-and-technicians-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_rad": {"t": "Best radiology technician programs in Massachusetts (BLS OEWS May 2025 quick facts)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trade-school/massachusetts/best-radiology-technician-programs/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_mri": {"t": "MRI technologists salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/magnetic-resonance-imaging-technologists-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_mri": {"t": "MRI technology programs in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/programs/online-mri-technologist-programs/massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_sono": {"t": "Best sonography programs in Massachusetts (BLS OEWS May 2025 quick facts)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trade-school/massachusetts/best-sonography-and-ultrasound-programs/", "kind": "wage", "checked": "2027-01-01"},
-    "frc_sono": {"t": "Sonographer salary by state (BLS May 2025)", "pub": "FedRateCalc", "url": "https://fedratecalc.com/sonographer-salary/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_cv": {"t": "Cardiovascular technologists and technicians salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/cardiovascular-technologists-and-technicians-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "trt_cv": {"t": "Cardiovascular technologists and technicians salary by state (BLS May 2025)", "pub": "TheRightTrader", "url": "https://therighttrader.com/salaries/cardiovascular-technologists-and-technicians", "kind": "wage", "checked": "2027-01-01"},
-    "abn_rt": {"t": "Respiratory therapists salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/respiratory-therapists-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_rt": {"t": "Respiratory therapist salary in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trades/respiratory-therapist/massachusetts/salary/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_dh": {"t": "Dental hygienists salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/dental-hygienists-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_dh": {"t": "Dental hygiene programs in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/programs/online-dental-hygiene-programs/massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_surg": {"t": "Surgical technologists salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/surgical-technologists-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_surg": {"t": "Best surgical tech programs in Massachusetts (BLS OEWS May 2025 quick facts)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trade-school/massachusetts/best-surgical-tech-programs/", "kind": "wage", "checked": "2027-01-01"},
-    "abn_plumb": {"t": "Plumbers, pipefitters and steamfitters salary in Massachusetts (BLS 2025 data)", "pub": "AmericaByNumbers", "url": "https://americabynumbers.com/salary/plumbers-pipefitters-and-steamfitters-salary-in-massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-    "tcp_plumb": {"t": "Pipefitter salary in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trades/pipefitter/massachusetts/salary/", "kind": "wage", "checked": "2027-01-01"},
-    "onet_elec": {"t": "Electricians: local wages, Massachusetts", "pub": "O*NET OnLine (U.S. Department of Labor)", "url": "https://www.onetonline.org/link/localwages/47-2111.00?st=MA", "kind": "wage", "official": true, "checked": "2027-01-01"},
-    "tcp_elec": {"t": "How to become an electrician in Massachusetts (BLS OEWS May 2025)", "pub": "TradeCareerPath", "url": "https://tradecareerpath.com/trades/electrician/massachusetts/", "kind": "wage", "checked": "2027-01-01"},
-
-    "ooh_lpn": {"t": "Occupational Outlook Handbook: Licensed practical and licensed vocational nurses", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_rn": {"t": "Occupational Outlook Handbook: Registered nurses", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_rad": {"t": "Occupational Outlook Handbook: Radiologic and MRI technologists", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/radiologic-technologists.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_sono": {"t": "Occupational Outlook Handbook: Diagnostic medical sonographers", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/diagnostic-medical-sonographers.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_cv": {"t": "Occupational Outlook Handbook: Cardiovascular technologists and technicians", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/cardiovascular-technologists-and-technicians.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_rt": {"t": "Occupational Outlook Handbook: Respiratory therapists", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/respiratory-therapists.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_dh": {"t": "Occupational Outlook Handbook: Dental hygienists", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/dental-hygienists.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_surg": {"t": "Occupational Outlook Handbook: Surgical assistants and technologists", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/surgical-technologists.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_phleb": {"t": "Occupational Outlook Handbook: Phlebotomists", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/healthcare/phlebotomists.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_plumb": {"t": "Occupational Outlook Handbook: Plumbers, pipefitters and steamfitters", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ooh_elec": {"t": "Occupational Outlook Handbook: Electricians", "pub": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm", "kind": "rules", "official": true, "checked": "2027-01-01"},
-
-    "cfr_na": {"t": "42 CFR 483.35: nurse aide training and competency", "pub": "Legal Information Institute (U.S. federal rule)", "url": "https://www.law.cornell.edu/cfr/text/42/483.35", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "cfr_hha": {"t": "42 CFR 484.80: home health aide training", "pub": "Legal Information Institute (U.S. federal rule)", "url": "https://www.law.cornell.edu/cfr/text/42/484.80", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_nurse_exam": {"t": "Apply for a nursing license by exam", "pub": "Massachusetts Board of Registration in Nursing", "url": "https://www.mass.gov/how-to/apply-for-a-nursing-license-by-exam", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_nurse_app": {"t": "Application for initial nurse licensure by examination", "pub": "Massachusetts Board of Registration in Nursing", "url": "https://www.mass.gov/files/Application-for-Initial-Nurse-Licensure-by-Examination.pdf", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_nurse_req": {"t": "Educational requirements for licensure (lists the 244 CMR 8.00 requirements)", "pub": "Massachusetts Board of Registration in Nursing", "url": "https://www.mass.gov/doc/educational-requirements-for-licensure-applicants-educated-in-an-out-of-state-nursing-program-docx/download", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_nurse_programs": {"t": "Board-approved prelicensure nursing programs (with NCLEX pass rates)", "pub": "Massachusetts Board of Registration in Nursing", "url": "https://www.mass.gov/info-details/about-board-approved-prelicensure-nursing-programs", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_rt": {"t": "Apply for a radiologic technologist license", "pub": "Massachusetts DPH, Division of Radiation Control", "url": "https://www.mass.gov/how-to/apply-for-radiologic-technologist-or-limited-scope-of-practice-in-radiography-license", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_rt_reg": {"t": "105 CMR 125.000: Licensing of radiologic technologists", "pub": "Massachusetts Department of Public Health", "url": "https://www.mass.gov/regulations/105-CMR-12500-licensing-of-radiologic-technologists", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_resp": {"t": "Apply for a respiratory therapist license", "pub": "Massachusetts Board of Respiratory Care", "url": "https://www.mass.gov/how-to/apply-for-a-respiratory-therapist-license", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_dh": {"t": "234 CMR 4.07: dental hygienist licensure by examination", "pub": "Massachusetts Board of Registration in Dentistry (via Legal Information Institute)", "url": "https://www.law.cornell.edu/regulations/massachusetts/234-CMR-4-07", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_dh_apply": {"t": "Apply for a dental hygienist license", "pub": "Massachusetts Board of Registration in Dentistry", "url": "https://www.mass.gov/how-to/apply-for-a-dental-hygienist-license", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_surg": {"t": "M.G.L. chapter 111, section 235: surgical technologists", "pub": "Massachusetts General Court", "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section235", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_surg_act": {"t": "Chapter 371 of the Acts of 2012: An act regulating surgical technology", "pub": "Massachusetts General Court", "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2012/Chapter371", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_elec": {"t": "Apply for an individual electrical or systems license", "pub": "Massachusetts Board of State Examiners of Electricians", "url": "https://www.mass.gov/how-to/apply-for-an-individual-electrical-or-systems-license", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_plumb": {"t": "Journeyman plumber examination application", "pub": "Massachusetts Board of State Examiners of Plumbers and Gas Fitters", "url": "https://www.mass.gov/doc/journeyman-plumber-examination-application/download", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_plumb_app": {"t": "Apply for an apprentice plumber license", "pub": "Massachusetts Board of State Examiners of Plumbers and Gas Fitters", "url": "https://www.mass.gov/how-to/apply-for-an-apprentice-plumber-license", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_clp": {"t": "Apply for a commercial learner's permit (CLP)", "pub": "Massachusetts RMV", "url": "https://www.mass.gov/how-to/apply-for-a-commercial-learners-permit-clp", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_clp_news": {"t": "RMV offering commercial learner's permit exams in Spanish and Portuguese", "pub": "Massachusetts RMV", "url": "https://www.mass.gov/news/rmv-offering-commercial-learners-permit-exams-in-spanish-portuguese", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_eldt": {"t": "Entry-Level Driver Training (ELDT)", "pub": "Massachusetts RMV", "url": "https://www.mass.gov/guides/entry-level-driver-training-eldt", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "ma_cdl": {"t": "Commercial driver's license (CDL)", "pub": "Massachusetts RMV", "url": "https://www.mass.gov/service-details/commercial-drivers-license-cdl", "kind": "rules", "official": true, "checked": "2027-01-01"},
-    "masseducate": {"t": "Learn about free community college in Massachusetts", "pub": "Commonwealth of Massachusetts", "url": "https://www.mass.gov/masseducate", "kind": "money", "official": true, "checked": "2027-01-01"},
-    "masseducate_dhe": {"t": "Free community college: MassEducate and MassReconnect", "pub": "Massachusetts Department of Higher Education", "url": "https://www.mass.edu/masseducate", "kind": "money", "official": true, "checked": "2027-01-01"},
-    "qcc_free": {"t": "Free community college at QCC: who qualifies", "pub": "Quinsigamond Community College", "url": "https://qcc.edu/node/3916", "kind": "money", "checked": "2027-01-01"},
-    "clp": {"t": "Massachusetts Career Ladder Program: program information", "pub": "Social Finance (program run with the Massachusetts Executive Office of Health and Human Services)", "url": "https://socialfinance.org/?p=14250", "kind": "money", "official": true, "checked": "2027-01-01"},
-    "clp_faq": {"t": "Career Ladder Program participant FAQs (March 2026)", "pub": "Social Finance", "url": "https://socialfinance.org/wp-content/uploads/2026/02/Participant-FAQs_vMarch-2026-1.pdf", "kind": "money", "official": true, "checked": "2027-01-01"}
+ "about": "Career map data for paskleapp.com/careers and the career articles. 'official' marks a primary source: a government agency, a law, or the organization that runs the program. Every number and rule here must point to sources in 'sources'. Pay figures must match in at least two sources. tools/make_careers.py checks this and builds the pages. When you re-check a fact, update 'checked' on its sources.",
+ "as_of": "2027-01-01",
+ "wage_release": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025, Massachusetts",
+ "sources": {
+  "abn_cna": {
+   "t": "Nursing assistants salary in Massachusetts (BLS May 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/nursing-assistants-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
   },
-
-  "roles": {
-    "hha": {
-      "name": "Home health aide (HHA)", "soc": "31-1120", "tier": "start", "practice": "hha",
-      "pay": {"median": 40910, "p10": 36960, "p25": 39650, "src": ["onet_hha", "wd_hha"]},
-      "needs": "At least 75 hours of training, including supervised practical training, then a competency check (federal rule for Medicare-certified agencies).",
-      "needs_src": ["cfr_hha"]
+  "tcp_cna": {
+   "t": "Best nursing assistant programs in Massachusetts (BLS OEWS May 2025 quick facts)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trade-school/massachusetts/best-certified-nursing-assistant-programs/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "onet_hha": {
+   "t": "Home health and personal care aides: local wages, Massachusetts",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/31-1122.00?st=MA",
+   "kind": "wage",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "wd_hha": {
+   "t": "Home health and personal care aides in Massachusetts (BLS May 2025)",
+   "pub": "WageDex",
+   "url": "https://wagedex.com/jobs/home-health-and-personal-care-aides/massachusetts",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "onet_truck": {
+   "t": "Heavy and tractor-trailer truck drivers: local wages, Massachusetts",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/53-3032.00?st=MA",
+   "kind": "wage",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "tcp_truck": {
+   "t": "CDL truck driver salary in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trades/truck-driver/massachusetts/salary/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_phleb": {
+   "t": "Phlebotomists salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/phlebotomists-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_phleb": {
+   "t": "Best phlebotomy programs in Massachusetts (BLS OEWS May 2025 quick facts)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trade-school/massachusetts/best-phlebotomy-programs/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_lpn": {
+   "t": "Licensed practical nurses salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/licensed-practical-and-licensed-vocational-nurses-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_lpn": {
+   "t": "How to become a licensed practical nurse in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trades/nursing-lpn/massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_rn": {
+   "t": "Registered nurses salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/registered-nurses-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_rn": {
+   "t": "How to become a registered nurse in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trades/registered-nurse/massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_rad": {
+   "t": "Radiologic technologists and technicians salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/radiologic-technologists-and-technicians-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_rad": {
+   "t": "Best radiology technician programs in Massachusetts (BLS OEWS May 2025 quick facts)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trade-school/massachusetts/best-radiology-technician-programs/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_mri": {
+   "t": "MRI technologists salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/magnetic-resonance-imaging-technologists-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_mri": {
+   "t": "MRI technology programs in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/programs/online-mri-technologist-programs/massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_sono": {
+   "t": "Best sonography programs in Massachusetts (BLS OEWS May 2025 quick facts)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trade-school/massachusetts/best-sonography-and-ultrasound-programs/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "frc_sono": {
+   "t": "Sonographer salary by state (BLS May 2025)",
+   "pub": "FedRateCalc",
+   "url": "https://fedratecalc.com/sonographer-salary/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_cv": {
+   "t": "Cardiovascular technologists and technicians salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/cardiovascular-technologists-and-technicians-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "trt_cv": {
+   "t": "Cardiovascular technologists and technicians salary by state (BLS May 2025)",
+   "pub": "TheRightTrader",
+   "url": "https://therighttrader.com/salaries/cardiovascular-technologists-and-technicians",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_rt": {
+   "t": "Respiratory therapists salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/respiratory-therapists-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_rt": {
+   "t": "Respiratory therapist salary in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trades/respiratory-therapist/massachusetts/salary/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_dh": {
+   "t": "Dental hygienists salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/dental-hygienists-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_dh": {
+   "t": "Dental hygiene programs in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/programs/online-dental-hygiene-programs/massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_surg": {
+   "t": "Surgical technologists salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/surgical-technologists-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_surg": {
+   "t": "Best surgical tech programs in Massachusetts (BLS OEWS May 2025 quick facts)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trade-school/massachusetts/best-surgical-tech-programs/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "abn_plumb": {
+   "t": "Plumbers, pipefitters and steamfitters salary in Massachusetts (BLS 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/plumbers-pipefitters-and-steamfitters-salary-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "tcp_plumb": {
+   "t": "Pipefitter salary in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trades/pipefitter/massachusetts/salary/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "onet_elec": {
+   "t": "Electricians: local wages, Massachusetts",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/47-2111.00?st=MA",
+   "kind": "wage",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "tcp_elec": {
+   "t": "How to become an electrician in Massachusetts (BLS OEWS May 2025)",
+   "pub": "TradeCareerPath",
+   "url": "https://tradecareerpath.com/trades/electrician/massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "ooh_lpn": {
+   "t": "Occupational Outlook Handbook: Licensed practical and licensed vocational nurses",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_rn": {
+   "t": "Occupational Outlook Handbook: Registered nurses",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_rad": {
+   "t": "Occupational Outlook Handbook: Radiologic and MRI technologists",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/radiologic-technologists.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_sono": {
+   "t": "Occupational Outlook Handbook: Diagnostic medical sonographers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/diagnostic-medical-sonographers.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_cv": {
+   "t": "Occupational Outlook Handbook: Cardiovascular technologists and technicians",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/cardiovascular-technologists-and-technicians.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_rt": {
+   "t": "Occupational Outlook Handbook: Respiratory therapists",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/respiratory-therapists.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_dh": {
+   "t": "Occupational Outlook Handbook: Dental hygienists",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/dental-hygienists.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_surg": {
+   "t": "Occupational Outlook Handbook: Surgical assistants and technologists",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/surgical-technologists.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_phleb": {
+   "t": "Occupational Outlook Handbook: Phlebotomists",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/phlebotomists.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_plumb": {
+   "t": "Occupational Outlook Handbook: Plumbers, pipefitters and steamfitters",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_elec": {
+   "t": "Occupational Outlook Handbook: Electricians",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "cfr_na": {
+   "t": "42 CFR 483.35: nurse aide training and competency",
+   "pub": "Legal Information Institute (U.S. federal rule)",
+   "url": "https://www.law.cornell.edu/cfr/text/42/483.35",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "cfr_hha": {
+   "t": "42 CFR 484.80: home health aide training",
+   "pub": "Legal Information Institute (U.S. federal rule)",
+   "url": "https://www.law.cornell.edu/cfr/text/42/484.80",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_nurse_exam": {
+   "t": "Apply for a nursing license by exam",
+   "pub": "Massachusetts Board of Registration in Nursing",
+   "url": "https://www.mass.gov/how-to/apply-for-a-nursing-license-by-exam",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_nurse_app": {
+   "t": "Application for initial nurse licensure by examination",
+   "pub": "Massachusetts Board of Registration in Nursing",
+   "url": "https://www.mass.gov/files/Application-for-Initial-Nurse-Licensure-by-Examination.pdf",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_nurse_req": {
+   "t": "Educational requirements for licensure (lists the 244 CMR 8.00 requirements)",
+   "pub": "Massachusetts Board of Registration in Nursing",
+   "url": "https://www.mass.gov/doc/educational-requirements-for-licensure-applicants-educated-in-an-out-of-state-nursing-program-docx/download",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_nurse_programs": {
+   "t": "Board-approved prelicensure nursing programs (with NCLEX pass rates)",
+   "pub": "Massachusetts Board of Registration in Nursing",
+   "url": "https://www.mass.gov/info-details/about-board-approved-prelicensure-nursing-programs",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_rt": {
+   "t": "Apply for a radiologic technologist license",
+   "pub": "Massachusetts DPH, Division of Radiation Control",
+   "url": "https://www.mass.gov/how-to/apply-for-radiologic-technologist-or-limited-scope-of-practice-in-radiography-license",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_rt_reg": {
+   "t": "105 CMR 125.000: Licensing of radiologic technologists",
+   "pub": "Massachusetts Department of Public Health",
+   "url": "https://www.mass.gov/regulations/105-CMR-12500-licensing-of-radiologic-technologists",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_resp": {
+   "t": "Apply for a respiratory therapist license",
+   "pub": "Massachusetts Board of Respiratory Care",
+   "url": "https://www.mass.gov/how-to/apply-for-a-respiratory-therapist-license",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_dh": {
+   "t": "234 CMR 4.07: dental hygienist licensure by examination",
+   "pub": "Massachusetts Board of Registration in Dentistry (via Legal Information Institute)",
+   "url": "https://www.law.cornell.edu/regulations/massachusetts/234-CMR-4-07",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_dh_apply": {
+   "t": "Apply for a dental hygienist license",
+   "pub": "Massachusetts Board of Registration in Dentistry",
+   "url": "https://www.mass.gov/how-to/apply-for-a-dental-hygienist-license",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_surg": {
+   "t": "M.G.L. chapter 111, section 235: surgical technologists",
+   "pub": "Massachusetts General Court",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section235",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_surg_act": {
+   "t": "Chapter 371 of the Acts of 2012: An act regulating surgical technology",
+   "pub": "Massachusetts General Court",
+   "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2012/Chapter371",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_elec": {
+   "t": "Apply for an individual electrical or systems license",
+   "pub": "Massachusetts Board of State Examiners of Electricians",
+   "url": "https://www.mass.gov/how-to/apply-for-an-individual-electrical-or-systems-license",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_plumb": {
+   "t": "Journeyman plumber examination application",
+   "pub": "Massachusetts Board of State Examiners of Plumbers and Gas Fitters",
+   "url": "https://www.mass.gov/doc/journeyman-plumber-examination-application/download",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_plumb_app": {
+   "t": "Apply for an apprentice plumber license",
+   "pub": "Massachusetts Board of State Examiners of Plumbers and Gas Fitters",
+   "url": "https://www.mass.gov/how-to/apply-for-an-apprentice-plumber-license",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_clp": {
+   "t": "Apply for a commercial learner's permit (CLP)",
+   "pub": "Massachusetts RMV",
+   "url": "https://www.mass.gov/how-to/apply-for-a-commercial-learners-permit-clp",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_clp_news": {
+   "t": "RMV offering commercial learner's permit exams in Spanish and Portuguese",
+   "pub": "Massachusetts RMV",
+   "url": "https://www.mass.gov/news/rmv-offering-commercial-learners-permit-exams-in-spanish-portuguese",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_eldt": {
+   "t": "Entry-Level Driver Training (ELDT)",
+   "pub": "Massachusetts RMV",
+   "url": "https://www.mass.gov/guides/entry-level-driver-training-eldt",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_cdl": {
+   "t": "Commercial driver's license (CDL)",
+   "pub": "Massachusetts RMV",
+   "url": "https://www.mass.gov/service-details/commercial-drivers-license-cdl",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "masseducate": {
+   "t": "Learn about free community college in Massachusetts",
+   "pub": "Commonwealth of Massachusetts",
+   "url": "https://www.mass.gov/masseducate",
+   "kind": "money",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "masseducate_dhe": {
+   "t": "Free community college: MassEducate and MassReconnect",
+   "pub": "Massachusetts Department of Higher Education",
+   "url": "https://www.mass.edu/masseducate",
+   "kind": "money",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "qcc_free": {
+   "t": "Free community college at QCC: who qualifies",
+   "pub": "Quinsigamond Community College",
+   "url": "https://qcc.edu/node/3916",
+   "kind": "money",
+   "checked": "2027-01-01"
+  },
+  "clp": {
+   "t": "Massachusetts Career Ladder Program: program information",
+   "pub": "Social Finance (program run with the Massachusetts Executive Office of Health and Human Services)",
+   "url": "https://socialfinance.org/?p=14250",
+   "kind": "money",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "clp_faq": {
+   "t": "Career Ladder Program participant FAQs (March 2026)",
+   "pub": "Social Finance",
+   "url": "https://socialfinance.org/wp-content/uploads/2026/02/Participant-FAQs_vMarch-2026-1.pdf",
+   "kind": "money",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_cna": {
+   "t": "Occupational Outlook Handbook: Nursing assistants and orderlies",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/nursing-assistants.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_hha": {
+   "t": "Occupational Outlook Handbook: Home health and personal care aides",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ooh_truck": {
+   "t": "Occupational Outlook Handbook: Heavy and tractor-trailer truck drivers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_cna": {
+   "t": "Learn how to become a certified nurse aide in Massachusetts",
+   "pub": "Massachusetts Department of Public Health",
+   "url": "https://www.mass.gov/info-details/learn-how-to-become-a-certified-nurse-aide-in-massachusetts",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "ma_nar": {
+   "t": "Nurse Aide Registry Program",
+   "pub": "Massachusetts Department of Public Health",
+   "url": "https://www.mass.gov/orgs/nurse-aide-registry-program",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  },
+  "cfr_natp": {
+   "t": "42 CFR 483.152: requirements for nurse aide training programs",
+   "pub": "Legal Information Institute (U.S. federal rule)",
+   "url": "https://www.law.cornell.edu/cfr/text/42/483.152",
+   "kind": "rules",
+   "official": true,
+   "checked": "2027-01-01"
+  }
+ },
+ "roles": {
+  "hha": {
+   "name": "Home health aide (HHA)",
+   "soc": "31-1120",
+   "tier": "start",
+   "practice": "hha",
+   "pay": {
+    "median": 40910,
+    "p10": 36960,
+    "p25": 39650,
+    "src": [
+     "onet_hha",
+     "wd_hha"
+    ]
+   },
+   "needs": "At least 75 hours of training, including supervised practical training, then a competency check (federal rule for Medicare-certified agencies).",
+   "needs_src": [
+    "cfr_hha"
+   ],
+   "slug": "home-health-aide",
+   "short": "home health aide",
+   "group": "nursing",
+   "what": "Home health aides help older adults and people with disabilities or chronic illnesses with daily living, and keep an eye on their condition. Under a nurse's direction, they may give medication or check vital signs.",
+   "duties": [
+    "Help clients with personal tasks such as bathing and dressing",
+    "Do housekeeping such as laundry, dishes and vacuuming",
+    "Help organize a client's schedule and appointments"
+   ],
+   "where": "Many work in clients' homes; others work in group homes, care communities or day programs. Most work full time, though part-time work is common and schedules vary.",
+   "about_src": [
+    "ooh_hha"
+   ],
+   "steps": [
+    {
+     "text": "Complete at least 75 hours of home health aide training, including at least 16 hours of supervised practical training, if you'll work for a Medicare-certified agency.",
+     "src": [
+      "cfr_hha"
+     ]
     },
-    "cna": {
-      "name": "Certified nursing assistant (CNA)", "soc": "31-1131", "tier": "start", "practice": "cna",
-      "pay": {"median": 46680, "p10": 39380, "p25": 44340, "src": ["abn_cna", "tcp_cna"]},
-      "needs": "A state-approved nurse aide training program and a competency exam.",
-      "needs_src": ["cfr_na"]
-    },
-    "truck": {
-      "name": "Truck driver (CDL)", "soc": "53-3032", "tier": "start",
-      "pay": {"median": 63030, "p10": 47080, "p25": 56320, "src": ["onet_truck", "tcp_truck"]},
-      "needs": "An active Massachusetts Class D license, a commercial learner's permit (age 18 for Massachusetts-only driving, 21 for driving between states), Entry-Level Driver Training from a registered provider (for a first Class A or B license), then the CDL road test.",
-      "needs_src": ["ma_clp", "ma_clp_news", "ma_eldt"]
-    },
-    "phleb": {
-      "name": "Phlebotomist", "soc": "31-9097", "tier": "step",
-      "pay": {"median": 50170, "p10": 42950, "src": ["abn_phleb", "tcp_phleb"]},
-      "edu": "Certificate", "edu_src": ["ooh_phleb"],
-      "needs": "Usually a phlebotomy certificate program. Employers may prefer professional certification.",
-      "needs_src": ["ooh_phleb"]
-    },
-    "lpn": {
-      "name": "Licensed practical nurse (LPN)", "soc": "29-2061", "tier": "dest",
-      "pay": {"median": 80220, "p10": 61690, "src": ["abn_lpn", "tcp_lpn"]},
-      "edu": "Certificate or diploma", "edu_src": ["ooh_lpn"],
-      "time": "About 1 year", "time_src": ["ooh_lpn"],
-      "needs": "Graduate from a practical nursing program approved by the Massachusetts Board of Registration in Nursing, then pass the NCLEX-PN.",
-      "needs_src": ["ma_nurse_app", "ma_nurse_programs"]
-    },
-    "rn": {
-      "name": "Registered nurse (RN)", "soc": "29-1141", "tier": "dest",
-      "pay": {"median": 104550, "p10": 80310, "p25": 87460, "src": ["abn_rn", "tcp_rn"]},
-      "edu": "Bachelor's degree is typical; an associate's degree or a nursing diploma also qualifies", "edu_src": ["ooh_rn"],
-      "needs": "Graduate from a Board-approved RN program, then pass the NCLEX-RN.",
-      "needs_src": ["ma_nurse_app", "ma_nurse_programs"]
-    },
-    "rad": {
-      "name": "Radiologic (X-ray) technologist", "soc": "29-2034", "tier": "dest",
-      "pay": {"median": 103620, "p10": 75350, "p25": 83200, "src": ["abn_rad", "tcp_rad"]},
-      "edu": "Associate's degree", "edu_src": ["ooh_rad"],
-      "needs": "A Massachusetts radiologic technologist license from the Division of Radiation Control, which requires current certification from a recognized board such as the ARRT.",
-      "needs_src": ["ma_rt", "ma_rt_reg"]
-    },
-    "mri": {
-      "name": "MRI technologist", "soc": "29-2035", "tier": "dest",
-      "pay": {"median": 110600, "p10": 62360, "p25": 99320, "src": ["abn_mri", "tcp_mri"]},
-      "edu": "Associate's degree, usually plus several years of related work", "edu_src": ["ooh_rad"],
-      "needs": "Many MRI technologists start as radiologic technologists and specialize later.",
-      "needs_src": ["ooh_rad"]
-    },
-    "sono": {
-      "name": "Diagnostic medical sonographer (ultrasound)", "soc": "29-2032", "tier": "dest",
-      "pay": {"median": 107480, "p10": 89190, "src": ["tcp_sono", "frc_sono"]},
-      "edu": "Associate's degree (some enter with a certificate)", "edu_src": ["ooh_sono"],
-      "needs": "An accredited sonography program. Some jobs require a license or certification.",
-      "needs_src": ["ooh_sono"]
-    },
-    "cv": {
-      "name": "Cardiovascular technologist", "soc": "29-2031", "tier": "dest",
-      "pay": {"median": 105580, "p10": 47690, "src": ["abn_cv", "trt_cv"]},
-      "edu": "Associate's degree (some enter with a certificate)", "edu_src": ["ooh_cv"],
-      "needs": "A cardiovascular technology program with clinical training. Some jobs require a license or certification.",
-      "needs_src": ["ooh_cv"]
-    },
-    "rt": {
-      "name": "Respiratory therapist", "soc": "29-1126", "tier": "dest",
-      "pay": {"median": 102170, "p10": 80330, "p25": 86120, "src": ["abn_rt", "tcp_rt"]},
-      "edu": "Associate's degree", "edu_src": ["ooh_rt"],
-      "needs": "A Massachusetts license from the Board of Respiratory Care, which requires passing the NBRC credentialing exam.",
-      "needs_src": ["ma_resp", "ooh_rt"]
-    },
-    "dh": {
-      "name": "Dental hygienist", "soc": "29-1292", "tier": "dest",
-      "pay": {"median": 100640, "p10": 93510, "p25": 98150, "src": ["abn_dh", "tcp_dh"]},
-      "edu": "Associate's degree", "edu_src": ["ooh_dh"],
-      "time": "Programs usually take 3 years", "time_src": ["ooh_dh"],
-      "needs": "Graduate from a CODA-accredited dental hygiene program, pass the required exams, including a clinical exam and the Massachusetts dental ethics and jurisprudence exam, then apply to the Board of Registration in Dentistry.",
-      "needs_src": ["ma_dh", "ma_dh_apply"]
-    },
-    "plumb": {
-      "name": "Plumber", "soc": "47-2152", "tier": "dest",
-      "pay": {"median": 93880, "p10": 52010, "p25": 61860, "src": ["abn_plumb", "tcp_plumb"]},
-      "edu": "High school diploma, then a paid apprenticeship", "edu_src": ["ooh_plumb"],
-      "time": "Apprenticeships usually take 4 to 5 years", "time_src": ["ooh_plumb"],
-      "needs": "A Massachusetts apprentice plumber license, 550 hours of tiered classroom education, supervised work, then the journeyman exam.",
-      "needs_src": ["ma_plumb_app", "ma_plumb"]
-    },
-    "surg": {
-      "name": "Surgical technologist", "soc": "29-2055", "tier": "dest",
-      "pay": {"median": 80870, "p10": 60350, "p25": 68830, "src": ["abn_surg", "tcp_surg"]},
-      "edu": "Certificate or associate's degree from an accredited program", "edu_src": ["ooh_surg"],
-      "needs": "Massachusetts surgical facilities must employ certified surgical technologists; new graduates have 12 months after graduating to get certified.",
-      "needs_src": ["ma_surg", "ma_surg_act"]
-    },
-    "elec": {
-      "name": "Electrician", "soc": "47-2111", "tier": "dest", "near": true,
-      "pay": {"median": 79420, "p10": 46990, "p25": 57860, "p75": 100480, "src": ["onet_elec", "tcp_elec"]},
-      "edu": "High school diploma, then a paid apprenticeship", "edu_src": ["ooh_elec"],
-      "time": "At least 4 years of supervised work", "time_src": ["ma_elec"],
-      "needs": "For a Massachusetts journeyman license: 600 hours of Board-approved education, 8,000 hours of work over at least 4 years under a licensed journeyman, and the exam.",
-      "needs_src": ["ma_elec"]
+    {
+     "text": "Pass a competency evaluation covering the skills you'll use with clients.",
+     "src": [
+      "cfr_hha"
+     ]
     }
+   ],
+   "next": [
+    "cna",
+    "lpn"
+   ]
   },
-
-  "tracks": [
+  "cna": {
+   "name": "Certified nursing assistant (CNA)",
+   "soc": "31-1131",
+   "tier": "start",
+   "practice": "cna",
+   "pay": {
+    "median": 46680,
+    "p10": 39380,
+    "p25": 44340,
+    "src": [
+     "abn_cna",
+     "tcp_cna"
+    ]
+   },
+   "needs": "A state-approved nurse aide training program and a competency exam.",
+   "needs_src": [
+    "cfr_na"
+   ],
+   "slug": "certified-nursing-assistant",
+   "short": "CNA",
+   "group": "nursing",
+   "what": "Nursing assistants give basic care and help patients with everyday activities like eating and bathing. They work on a care team under licensed nurses.",
+   "duties": [
+    "Clean and bathe patients",
+    "Help patients use the toilet and get dressed",
+    "Turn, reposition and move patients between beds and wheelchairs",
+    "Listen to patients' health concerns, record them and tell the nurse"
+   ],
+   "where": "Most work in nursing and residential care facilities and in hospitals. The job is physically active, and you may need to help lift or move patients.",
+   "about_src": [
+    "ooh_cna"
+   ],
+   "steps": [
     {
-      "id": "cna", "title": "If you are a CNA", "start": "cna",
-      "steps": [
-        {"to": "lpn", "how": "Practical nursing program (about a year), then the NCLEX-PN. The Career Ladder Program can pay you while you study.", "src": ["ooh_lpn", "ma_nurse_app", "clp"]},
-        {"to": "rn", "how": "From LPN or straight from CNA: a Board-approved RN program, then the NCLEX-RN.", "src": ["ooh_rn", "ma_nurse_app"]}
-      ],
-      "branches": ["phleb", "surg", "rad", "sono", "cv", "rt", "dh"],
-      "branch_note": "Health programs that don't need a nursing license first. For most of them, BLS lists no related work experience to get in, so your CNA years are a plus, not a must.",
-      "branch_src": ["ooh_surg", "ooh_rad", "ooh_sono", "ooh_cv", "ooh_rt", "ooh_dh"]
+     "text": "Finish a nurse aide training program approved by the Massachusetts Department of Public Health. Federal rules require at least 75 hours of training, including at least 16 hours of supervised hands-on practice.",
+     "src": [
+      "ma_cna",
+      "cfr_natp"
+     ]
     },
     {
-      "id": "hha", "title": "If you are a home health aide", "start": "hha",
-      "steps": [
-        {"to": "cna", "how": "A state-approved nurse aide program and competency exam. Then every CNA path opens up.", "src": ["cfr_na"]},
-        {"to": "lpn", "how": "Home health aides can also join the Career Ladder Program to become LPNs.", "src": ["clp_faq"]}
-      ],
-      "branches": [],
-      "branch_note": "", "branch_src": []
+     "text": "Pass the Massachusetts Nurse Aide Competency Evaluation. Since December 2024 it is offered in English, Spanish, Chinese and Haitian Creole.",
+     "src": [
+      "ma_cna"
+     ]
     },
     {
-      "id": "permit", "title": "If you are getting your driver's permit", "start": "truck",
-      "pre": [
-        {"label": "Learner's permit", "note": "The first step to any driving job.", "practice": "permit"},
-        {"label": "Class D driver's license", "note": "Needed before you can apply for a commercial learner's permit."}
-      ],
-      "pre_src": ["ma_clp_news"],
-      "steps": [],
-      "branches": ["elec", "plumb"],
-      "branch_note": "Trades that start with a high school diploma and a paid apprenticeship, so you earn while you train.",
-      "branch_src": ["ooh_elec", "ooh_plumb"]
+     "text": "Get listed on the Massachusetts Nurse Aide Registry, which employers use to check that you're certified.",
+     "src": [
+      "ma_nar",
+      "ma_cna"
+     ]
     }
-  ],
-
-  "figures": {
-    "clp_weekly": {"value": "$440", "src": ["clp_faq", "clp"]}
+   ],
+   "next": [
+    "lpn",
+    "rn",
+    "phleb",
+    "surg"
+   ]
   },
-
-  "money": [
-    {"name": "MassEducate (free community college)", "text": "Tuition and fees are covered at all 15 Massachusetts community colleges for residents who don't have a bachelor's degree. You must have lived in Massachusetts for at least a year and meet the citizenship or eligible-status rules.", "src": ["masseducate", "masseducate_dhe", "qcc_free"]},
-    {"name": "Massachusetts Career Ladder Program", "text": "For CNAs and other direct care workers, including home health aides, who are accepted into an approved LPN program. You work about 20 hours a week and get $440 a week (before tax) for the roughly 10 months of the program, then return to your employer as a full-time LPN.", "src": ["clp", "clp_faq"]}
-  ]
+  "truck": {
+   "name": "Truck driver (CDL)",
+   "soc": "53-3032",
+   "tier": "start",
+   "pay": {
+    "median": 63030,
+    "p10": 47080,
+    "p25": 56320,
+    "src": [
+     "onet_truck",
+     "tcp_truck"
+    ]
+   },
+   "needs": "An active Massachusetts Class D license, a commercial learner's permit (age 18 for Massachusetts-only driving, 21 for driving between states), Entry-Level Driver Training from a registered provider (for a first Class A or B license), then the CDL road test.",
+   "needs_src": [
+    "ma_clp",
+    "ma_clp_news",
+    "ma_eldt"
+   ],
+   "slug": "truck-driver-cdl",
+   "short": "CDL truck driver",
+   "group": "driving",
+   "what": "Heavy and tractor-trailer truck drivers move goods from one place to another. Many tractor-trailer drivers are long-haul drivers.",
+   "duties": [
+    "Drive heavy trucks and tractor-trailers to deliver goods",
+    "Follow federal hours-of-service limits: no more than 14 hours on duty in a row, with up to 11 hours of driving, then at least 10 hours off"
+   ],
+   "where": "Long-haul drivers can be away from home for days or weeks and spend much of that time alone. Driving for many hours is tiring, and some drivers load and unload cargo.",
+   "about_src": [
+    "ooh_truck"
+   ],
+   "steps": [
+    {
+     "text": "Hold an active Massachusetts passenger (Class D) driver's license. If you're just starting, pass your learner's permit test first.",
+     "src": [
+      "ma_clp_news"
+     ]
+    },
+    {
+     "text": "Get a commercial learner's permit (CLP). You must be 18 to drive only inside Massachusetts and 21 to drive between states. The RMV also offers the CLP exams in Spanish and Portuguese.",
+     "src": [
+      "ma_clp",
+      "ma_clp_news"
+     ]
+    },
+    {
+     "text": "For your first Class A or B license, finish Entry-Level Driver Training with a registered provider.",
+     "src": [
+      "ma_eldt"
+     ]
+    },
+    {
+     "text": "Pass the CDL road test.",
+     "src": [
+      "ma_cdl"
+     ]
+    }
+   ],
+   "next": [],
+   "seo": "CDL truck driver"
+  },
+  "phleb": {
+   "name": "Phlebotomist",
+   "soc": "31-9097",
+   "tier": "step",
+   "pay": {
+    "median": 50170,
+    "p10": 42950,
+    "src": [
+     "abn_phleb",
+     "tcp_phleb"
+    ]
+   },
+   "edu": "Certificate",
+   "edu_src": [
+    "ooh_phleb"
+   ],
+   "needs": "Usually a phlebotomy certificate program. Employers may prefer professional certification.",
+   "needs_src": [
+    "ooh_phleb"
+   ],
+   "slug": "phlebotomist",
+   "short": "phlebotomist",
+   "group": "health",
+   "what": "Phlebotomists draw blood for tests, research or donations, and help people who feel anxious before a draw or react badly after one.",
+   "duties": [
+    "Draw blood from patients or blood donors",
+    "Explain the process to help nervous patients relax",
+    "Verify each patient's or donor's identity",
+    "Label the blood for testing or processing"
+   ],
+   "where": "Hospitals, medical and diagnostic laboratories, blood donor centers and doctors' offices.",
+   "about_src": [
+    "ooh_phleb"
+   ],
+   "steps": [
+    {
+     "text": "Complete a phlebotomy certificate program.",
+     "src": [
+      "ooh_phleb"
+     ]
+    },
+    {
+     "text": "Consider a professional certification. Employers may prefer it.",
+     "src": [
+      "ooh_phleb"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "lpn": {
+   "name": "Licensed practical nurse (LPN)",
+   "soc": "29-2061",
+   "tier": "dest",
+   "pay": {
+    "median": 80220,
+    "p10": 61690,
+    "src": [
+     "abn_lpn",
+     "tcp_lpn"
+    ]
+   },
+   "edu": "Certificate or diploma",
+   "edu_src": [
+    "ooh_lpn"
+   ],
+   "time": "About 1 year",
+   "time_src": [
+    "ooh_lpn"
+   ],
+   "needs": "Graduate from a practical nursing program approved by the Massachusetts Board of Registration in Nursing, then pass the NCLEX-PN.",
+   "needs_src": [
+    "ma_nurse_app",
+    "ma_nurse_programs"
+   ],
+   "slug": "licensed-practical-nurse",
+   "short": "LPN",
+   "group": "nursing",
+   "what": "Licensed practical nurses give basic medical care to people who are sick, injured, recovering or living with a disability.",
+   "duties": [
+    "Check blood pressure, temperature and other vital signs",
+    "Give basic care and comfort, such as changing bandages and helping with bathing or dressing",
+    "Talk with patients about their care and listen to their concerns"
+   ],
+   "where": "Nursing and residential care facilities, hospitals, doctors' offices and private homes. Most work full time, and those in home health travel to patients.",
+   "about_src": [
+    "ooh_lpn"
+   ],
+   "steps": [
+    {
+     "text": "Finish a practical nursing program approved by the Massachusetts Board of Registration in Nursing. Programs typically take about a year.",
+     "src": [
+      "ma_nurse_programs",
+      "ooh_lpn"
+     ]
+    },
+    {
+     "text": "Pass the NCLEX-PN exam.",
+     "src": [
+      "ma_nurse_app"
+     ]
+    },
+    {
+     "text": "Apply for your license through the Board. Applicants must also meet the state's good moral character standard.",
+     "src": [
+      "ma_nurse_exam",
+      "ma_nurse_req"
+     ]
+    }
+   ],
+   "guide": "cna-to-lpn-massachusetts",
+   "next": [
+    "rn"
+   ]
+  },
+  "rn": {
+   "name": "Registered nurse (RN)",
+   "soc": "29-1141",
+   "tier": "dest",
+   "pay": {
+    "median": 104550,
+    "p10": 80310,
+    "p25": 87460,
+    "src": [
+     "abn_rn",
+     "tcp_rn"
+    ]
+   },
+   "edu": "Bachelor's degree is typical; an associate's degree or a nursing diploma also qualifies",
+   "edu_src": [
+    "ooh_rn"
+   ],
+   "needs": "Graduate from a Board-approved RN program, then pass the NCLEX-RN.",
+   "needs_src": [
+    "ma_nurse_app",
+    "ma_nurse_programs"
+   ],
+   "slug": "registered-nurse",
+   "short": "RN",
+   "group": "nursing",
+   "what": "Registered nurses provide and coordinate patient care, teach patients and the public about health conditions, and support patients and their families.",
+   "duties": [
+    "Assess patients' conditions",
+    "Record medical histories and symptoms",
+    "Observe patients and record what they see",
+    "Give medicines and treatments",
+    "Set up or contribute to patients' care plans"
+   ],
+   "where": "Hospitals, doctors' offices, home health services and nursing care facilities, as well as outpatient clinics and schools.",
+   "about_src": [
+    "ooh_rn"
+   ],
+   "steps": [
+    {
+     "text": "Finish a registered nursing program approved by the Massachusetts Board of Registration in Nursing: a bachelor's degree (BSN), an associate's degree (ADN) or a nursing diploma.",
+     "src": [
+      "ma_nurse_programs",
+      "ooh_rn"
+     ]
+    },
+    {
+     "text": "Pass the NCLEX-RN exam.",
+     "src": [
+      "ma_nurse_app"
+     ]
+    },
+    {
+     "text": "Apply for your license through the Board.",
+     "src": [
+      "ma_nurse_exam"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "rad": {
+   "name": "Radiologic (X-ray) technologist",
+   "soc": "29-2034",
+   "tier": "dest",
+   "pay": {
+    "median": 103620,
+    "p10": 75350,
+    "p25": 83200,
+    "src": [
+     "abn_rad",
+     "tcp_rad"
+    ]
+   },
+   "edu": "Associate's degree",
+   "edu_src": [
+    "ooh_rad"
+   ],
+   "needs": "A Massachusetts radiologic technologist license from the Division of Radiation Control, which requires current certification from a recognized board such as the ARRT.",
+   "needs_src": [
+    "ma_rt",
+    "ma_rt_reg"
+   ],
+   "slug": "radiologic-technologist",
+   "short": "radiologic technologist",
+   "group": "imaging",
+   "what": "Radiologic technologists, also called radiographers, perform X-rays and other diagnostic imaging exams.",
+   "duties": [
+    "Adjust and maintain imaging equipment",
+    "Follow doctors' orders on which part of the body to image",
+    "Operate the computerized equipment that takes the images",
+    "Work with doctors to decide whether more images are needed",
+    "Keep detailed patient records"
+   ],
+   "where": "Healthcare facilities; more than half of radiologic and MRI technologists work in hospitals, and most work full time.",
+   "about_src": [
+    "ooh_rad"
+   ],
+   "steps": [
+    {
+     "text": "Complete an accredited radiography program, usually an associate's degree.",
+     "src": [
+      "ooh_rad"
+     ]
+    },
+    {
+     "text": "Earn certification from a board Massachusetts recognizes, such as the ARRT.",
+     "src": [
+      "ma_rt_reg"
+     ]
+    },
+    {
+     "text": "Apply for a radiologic technologist license from the Massachusetts Division of Radiation Control.",
+     "src": [
+      "ma_rt"
+     ]
+    }
+   ],
+   "next": [
+    "mri"
+   ]
+  },
+  "mri": {
+   "name": "MRI technologist",
+   "soc": "29-2035",
+   "tier": "dest",
+   "pay": {
+    "median": 110600,
+    "p10": 62360,
+    "p25": 99320,
+    "src": [
+     "abn_mri",
+     "tcp_mri"
+    ]
+   },
+   "edu": "Associate's degree, usually plus several years of related work",
+   "edu_src": [
+    "ooh_rad"
+   ],
+   "needs": "Many MRI technologists start as radiologic technologists and specialize later.",
+   "needs_src": [
+    "ooh_rad"
+   ],
+   "slug": "mri-technologist",
+   "short": "MRI technologist",
+   "group": "imaging",
+   "what": "MRI technologists operate magnetic resonance imaging scanners to create images doctors use to diagnose patients.",
+   "duties": [
+    "Operate MRI scanners to create diagnostic images",
+    "Adjust and maintain imaging equipment",
+    "Work with doctors to decide whether more images are needed",
+    "Keep detailed patient records"
+   ],
+   "where": "Healthcare facilities, with more than half of radiologic and MRI technologists working in hospitals.",
+   "about_src": [
+    "ooh_rad"
+   ],
+   "steps": [
+    {
+     "text": "Many MRI technologists start as radiologic technologists and move into MRI later.",
+     "src": [
+      "ooh_rad"
+     ]
+    },
+    {
+     "text": "Expect to need an associate's degree and usually several years of related work experience.",
+     "src": [
+      "ooh_rad"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "sono": {
+   "name": "Diagnostic medical sonographer (ultrasound)",
+   "soc": "29-2032",
+   "tier": "dest",
+   "pay": {
+    "median": 107480,
+    "p10": 89190,
+    "src": [
+     "tcp_sono",
+     "frc_sono"
+    ]
+   },
+   "edu": "Associate's degree (some enter with a certificate)",
+   "edu_src": [
+    "ooh_sono"
+   ],
+   "needs": "An accredited sonography program. Some jobs require a license or certification.",
+   "needs_src": [
+    "ooh_sono"
+   ],
+   "slug": "diagnostic-medical-sonographer",
+   "short": "sonographer",
+   "group": "imaging",
+   "what": "Diagnostic medical sonographers, also called ultrasound technicians, use sound waves to create images of the inside of the body for doctors to review.",
+   "duties": [
+    "Explain the procedure to patients and answer their questions",
+    "Prepare exam rooms and maintain imaging equipment",
+    "Position patients for imaging",
+    "Operate equipment to get diagnostic images"
+   ],
+   "where": "Hospitals, doctors' offices and other healthcare settings. Most work full time.",
+   "about_src": [
+    "ooh_sono"
+   ],
+   "steps": [
+    {
+     "text": "Complete an accredited sonography program, usually an associate's degree; some people enter with a certificate.",
+     "src": [
+      "ooh_sono"
+     ]
+    },
+    {
+     "text": "Check what your target employers require. Some jobs require a license or certification.",
+     "src": [
+      "ooh_sono"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "cv": {
+   "name": "Cardiovascular technologist",
+   "soc": "29-2031",
+   "tier": "dest",
+   "pay": {
+    "median": 105580,
+    "p10": 47690,
+    "src": [
+     "abn_cv",
+     "trt_cv"
+    ]
+   },
+   "edu": "Associate's degree (some enter with a certificate)",
+   "edu_src": [
+    "ooh_cv"
+   ],
+   "needs": "A cardiovascular technology program with clinical training. Some jobs require a license or certification.",
+   "needs_src": [
+    "ooh_cv"
+   ],
+   "slug": "cardiovascular-technologist",
+   "short": "cardiovascular technologist",
+   "group": "imaging",
+   "what": "Cardiovascular technologists run tests on the heart and blood vessels and help doctors diagnose and treat heart problems.",
+   "duties": [
+    "Prepare patients by explaining the test and answering questions",
+    "Prepare exam rooms and maintain test equipment",
+    "Position patients and operate equipment to run tests",
+    "Check results for quality and summarize findings for doctors",
+    "Keep patients' records up to date"
+   ],
+   "where": "Most work in hospitals (about three in four nationwide); others work in doctors' offices and outpatient centers.",
+   "about_src": [
+    "ooh_cv"
+   ],
+   "steps": [
+    {
+     "text": "Complete a cardiovascular technology program with clinical training, usually an associate's degree; some people enter with a certificate.",
+     "src": [
+      "ooh_cv"
+     ]
+    },
+    {
+     "text": "Check what your target employers require. Some jobs require a license or certification.",
+     "src": [
+      "ooh_cv"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "rt": {
+   "name": "Respiratory therapist",
+   "soc": "29-1126",
+   "tier": "dest",
+   "pay": {
+    "median": 102170,
+    "p10": 80330,
+    "p25": 86120,
+    "src": [
+     "abn_rt",
+     "tcp_rt"
+    ]
+   },
+   "edu": "Associate's degree",
+   "edu_src": [
+    "ooh_rt"
+   ],
+   "needs": "A Massachusetts license from the Board of Respiratory Care, which requires passing the NBRC credentialing exam.",
+   "needs_src": [
+    "ma_resp",
+    "ooh_rt"
+   ],
+   "slug": "respiratory-therapist",
+   "short": "respiratory therapist",
+   "group": "health",
+   "what": "Respiratory therapists care for people who have trouble breathing, for example because of asthma or other lung conditions.",
+   "duties": [
+    "Interview and examine patients with breathing or heart and lung problems",
+    "Work with doctors on treatment plans",
+    "Run diagnostic tests",
+    "Treat patients with a variety of methods"
+   ],
+   "where": "Mostly full time. Because many work in hospitals that never close, shifts can include nights, weekends and holidays.",
+   "about_src": [
+    "ooh_rt"
+   ],
+   "steps": [
+    {
+     "text": "Complete an accredited respiratory therapy program, usually an associate's degree.",
+     "src": [
+      "ooh_rt"
+     ]
+    },
+    {
+     "text": "Pass the NBRC credentialing exam.",
+     "src": [
+      "ma_resp"
+     ]
+    },
+    {
+     "text": "Apply for a license from the Massachusetts Board of Respiratory Care.",
+     "src": [
+      "ma_resp"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "dh": {
+   "name": "Dental hygienist",
+   "soc": "29-1292",
+   "tier": "dest",
+   "pay": {
+    "median": 100640,
+    "p10": 93510,
+    "p25": 98150,
+    "src": [
+     "abn_dh",
+     "tcp_dh"
+    ]
+   },
+   "edu": "Associate's degree",
+   "edu_src": [
+    "ooh_dh"
+   ],
+   "time": "Programs usually take 3 years",
+   "time_src": [
+    "ooh_dh"
+   ],
+   "needs": "Graduate from a CODA-accredited dental hygiene program, pass the required exams, including a clinical exam and the Massachusetts dental ethics and jurisprudence exam, then apply to the Board of Registration in Dentistry.",
+   "needs_src": [
+    "ma_dh",
+    "ma_dh_apply"
+   ],
+   "slug": "dental-hygienist",
+   "short": "dental hygienist",
+   "group": "health",
+   "what": "Dental hygienists check patients for signs of mouth diseases such as gingivitis, give preventive care, and teach patients how to care for their teeth.",
+   "duties": [
+    "Remove tartar, stains and plaque from teeth",
+    "Apply sealants and fluoride",
+    "Take dental X-rays",
+    "Check patients' oral health and report to the dentist",
+    "Record care and treatment plans"
+   ],
+   "where": "Nearly all work in dentists' offices, and many work part time.",
+   "about_src": [
+    "ooh_dh"
+   ],
+   "steps": [
+    {
+     "text": "Complete a CODA-accredited dental hygiene program. Programs usually take 3 years.",
+     "src": [
+      "ma_dh",
+      "ooh_dh"
+     ]
+    },
+    {
+     "text": "Pass the required exams, including a clinical exam and the Massachusetts dental ethics and jurisprudence exam.",
+     "src": [
+      "ma_dh"
+     ]
+    },
+    {
+     "text": "Apply for your license through the Board of Registration in Dentistry.",
+     "src": [
+      "ma_dh_apply"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "plumb": {
+   "name": "Plumber",
+   "soc": "47-2152",
+   "tier": "dest",
+   "pay": {
+    "median": 93880,
+    "p10": 52010,
+    "p25": 61860,
+    "src": [
+     "abn_plumb",
+     "tcp_plumb"
+    ]
+   },
+   "edu": "High school diploma, then a paid apprenticeship",
+   "edu_src": [
+    "ooh_plumb"
+   ],
+   "time": "Apprenticeships usually take 4 to 5 years",
+   "time_src": [
+    "ooh_plumb"
+   ],
+   "needs": "A Massachusetts apprentice plumber license, 550 hours of tiered classroom education, supervised work, then the journeyman exam.",
+   "needs_src": [
+    "ma_plumb_app",
+    "ma_plumb"
+   ],
+   "slug": "plumber",
+   "short": "plumber",
+   "group": "trades",
+   "what": "Plumbers install and repair the pipes and fixtures that carry water, gas and waste in homes, businesses and factories.",
+   "duties": [
+    "Work out the materials and equipment a job needs",
+    "Install pipes and fixtures",
+    "Inspect and test pipe systems",
+    "Find and fix problems",
+    "Maintain and repair plumbing systems"
+   ],
+   "where": "Homes, businesses and job sites. Plumbers are often on call for emergencies, so evening and weekend work is common.",
+   "about_src": [
+    "ooh_plumb"
+   ],
+   "steps": [
+    {
+     "text": "Get a Massachusetts apprentice plumber license.",
+     "src": [
+      "ma_plumb_app"
+     ]
+    },
+    {
+     "text": "Work as an apprentice, usually for 4 to 5 years, while completing 550 hours of tiered classroom education.",
+     "src": [
+      "ooh_plumb",
+      "ma_plumb"
+     ]
+    },
+    {
+     "text": "Pass the journeyman plumber exam.",
+     "src": [
+      "ma_plumb"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "surg": {
+   "name": "Surgical technologist",
+   "soc": "29-2055",
+   "tier": "dest",
+   "pay": {
+    "median": 80870,
+    "p10": 60350,
+    "p25": 68830,
+    "src": [
+     "abn_surg",
+     "tcp_surg"
+    ]
+   },
+   "edu": "Certificate or associate's degree from an accredited program",
+   "edu_src": [
+    "ooh_surg"
+   ],
+   "needs": "Massachusetts surgical facilities must employ certified surgical technologists; new graduates have 12 months after graduating to get certified.",
+   "needs_src": [
+    "ma_surg",
+    "ma_surg_act"
+   ],
+   "slug": "surgical-technologist",
+   "short": "surgical technologist",
+   "group": "health",
+   "what": "Surgical technologists, also called operating room technicians, prepare operating rooms, arrange equipment and help surgeons during operations.",
+   "duties": [
+    "Sterilize equipment and make sure supplies are ready",
+    "Prepare patients for surgery, for example by cleaning the incision site",
+    "Pass instruments and sterile supplies to surgeons during operations"
+   ],
+   "where": "Most work in hospitals and spend much of the day on their feet.",
+   "about_src": [
+    "ooh_surg"
+   ],
+   "steps": [
+    {
+     "text": "Complete an accredited surgical technology program: a certificate or an associate's degree.",
+     "src": [
+      "ooh_surg"
+     ]
+    },
+    {
+     "text": "Get certified. Massachusetts surgical facilities must employ certified surgical technologists, and new graduates have 12 months after graduating to get certified.",
+     "src": [
+      "ma_surg",
+      "ma_surg_act"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "elec": {
+   "name": "Electrician",
+   "soc": "47-2111",
+   "tier": "dest",
+   "near": true,
+   "pay": {
+    "median": 79420,
+    "p10": 46990,
+    "p25": 57860,
+    "p75": 100480,
+    "src": [
+     "onet_elec",
+     "tcp_elec"
+    ]
+   },
+   "edu": "High school diploma, then a paid apprenticeship",
+   "edu_src": [
+    "ooh_elec"
+   ],
+   "time": "At least 4 years of supervised work",
+   "time_src": [
+    "ma_elec"
+   ],
+   "needs": "For a Massachusetts journeyman license: 600 hours of Board-approved education, 8,000 hours of work over at least 4 years under a licensed journeyman, and the exam.",
+   "needs_src": [
+    "ma_elec"
+   ],
+   "slug": "electrician",
+   "short": "electrician",
+   "group": "trades",
+   "what": "Electricians install, maintain and repair power, lighting, communications and control systems in homes, businesses and factories.",
+   "duties": [
+    "Read blueprints and technical diagrams",
+    "Install and maintain wiring, control and lighting systems",
+    "Inspect parts such as transformers and circuit breakers",
+    "Find electrical problems with testing devices",
+    "Repair or replace wiring and equipment, following the electrical code"
+   ],
+   "where": "Homes, businesses, factories and construction sites.",
+   "about_src": [
+    "ooh_elec"
+   ],
+   "steps": [
+    {
+     "text": "Start an apprenticeship after high school. You earn while you train.",
+     "src": [
+      "ooh_elec"
+     ]
+    },
+    {
+     "text": "For a Massachusetts journeyman license, complete 600 hours of Board-approved education and 8,000 hours of work over at least 4 years under a licensed journeyman.",
+     "src": [
+      "ma_elec"
+     ]
+    },
+    {
+     "text": "Pass the journeyman electrician exam.",
+     "src": [
+      "ma_elec"
+     ]
+    }
+   ],
+   "next": []
+  }
+ },
+ "tracks": [
+  {
+   "id": "cna",
+   "title": "If you are a CNA",
+   "start": "cna",
+   "steps": [
+    {
+     "to": "lpn",
+     "how": "Practical nursing program (about a year), then the NCLEX-PN. The Career Ladder Program can pay you while you study.",
+     "src": [
+      "ooh_lpn",
+      "ma_nurse_app",
+      "clp"
+     ]
+    },
+    {
+     "to": "rn",
+     "how": "From LPN or straight from CNA: a Board-approved RN program, then the NCLEX-RN.",
+     "src": [
+      "ooh_rn",
+      "ma_nurse_app"
+     ]
+    }
+   ],
+   "branches": [
+    "phleb",
+    "surg",
+    "rad",
+    "sono",
+    "cv",
+    "rt",
+    "dh"
+   ],
+   "branch_note": "Health programs that don't need a nursing license first. For most of them, BLS lists no related work experience to get in, so your CNA years are a plus, not a must.",
+   "branch_src": [
+    "ooh_surg",
+    "ooh_rad",
+    "ooh_sono",
+    "ooh_cv",
+    "ooh_rt",
+    "ooh_dh"
+   ]
+  },
+  {
+   "id": "hha",
+   "title": "If you are a home health aide",
+   "start": "hha",
+   "steps": [
+    {
+     "to": "cna",
+     "how": "A state-approved nurse aide program and competency exam. Then every CNA path opens up.",
+     "src": [
+      "cfr_na"
+     ]
+    },
+    {
+     "to": "lpn",
+     "how": "Home health aides can also join the Career Ladder Program to become LPNs.",
+     "src": [
+      "clp_faq"
+     ]
+    }
+   ],
+   "branches": [],
+   "branch_note": "",
+   "branch_src": []
+  },
+  {
+   "id": "permit",
+   "title": "If you are getting your driver's permit",
+   "start": "truck",
+   "pre": [
+    {
+     "label": "Learner's permit",
+     "note": "The first step to any driving job.",
+     "practice": "permit"
+    },
+    {
+     "label": "Class D driver's license",
+     "note": "Needed before you can apply for a commercial learner's permit."
+    }
+   ],
+   "pre_src": [
+    "ma_clp_news"
+   ],
+   "steps": [],
+   "branches": [
+    "elec",
+    "plumb"
+   ],
+   "branch_note": "Trades that start with a high school diploma and a paid apprenticeship, so you earn while you train.",
+   "branch_src": [
+    "ooh_elec",
+    "ooh_plumb"
+   ]
+  }
+ ],
+ "figures": {
+  "clp_weekly": {
+   "value": "$440",
+   "src": [
+    "clp_faq",
+    "clp"
+   ]
+  }
+ },
+ "money": [
+  {
+   "name": "MassEducate (free community college)",
+   "text": "Tuition and fees are covered at all 15 Massachusetts community colleges for residents who don't have a bachelor's degree. You must have lived in Massachusetts for at least a year and meet the citizenship or eligible-status rules.",
+   "src": [
+    "masseducate",
+    "masseducate_dhe",
+    "qcc_free"
+   ]
+  },
+  {
+   "name": "Massachusetts Career Ladder Program",
+   "text": "For CNAs and other direct care workers, including home health aides, who are accepted into an approved LPN program. You work about 20 hours a week and get $440 a week (before tax) for the roughly 10 months of the program, then return to your employer as a full-time LPN.",
+   "src": [
+    "clp",
+    "clp_faq"
+   ]
+  }
+ ],
+ "groups": {
+  "nursing": "Nursing and direct care",
+  "imaging": "Medical imaging",
+  "health": "Other health careers",
+  "trades": "Skilled trades",
+  "driving": "Driving"
+ }
 }

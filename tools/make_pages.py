@@ -8,7 +8,7 @@ from the app (tools/site-data.js), so the pages never drift from it.
 
 Run after changing the copy below or the app's exams:  python3 tools/make_pages.py
 Shared styles live in site.css (edit it directly)."""
-import hashlib, html, json, os, subprocess, sys
+import datetime, hashlib, html, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://paskleapp.com/"
@@ -210,7 +210,7 @@ def footer(d):
     return f'''<footer class="foot"><div class="wrap">
 <p class="indep" {T(d,"indep")}</p>
 <nav><a href="careers" {T(d,"nav_careers")}</a><a href="privacy.html" {T(d,"privacy")}</a><a href="terms.html" {T(d,"terms")}</a><a href="delete-account.html" {T(d,"delete")}</a><a href="mailto:support@paskleapp.com" {T(d,"contact")}</a></nav>
-<p class="copy">© 2026 Lexcellent Solutions LLC</p>
+<p class="copy">© {datetime.date.today().year} Lexcellent Solutions LLC</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v={VER}"></script>

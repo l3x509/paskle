@@ -8,6 +8,11 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # /careers is the career map and /cna-to-lpn-massachusetts is a guide.
 RewriteRule ^(app|permit|cna|hha|careers|cna-to-lpn-massachusetts)/$ /$1 [R=301,L]
 RewriteRule ^(app|permit|cna|hha|careers|cna-to-lpn-massachusetts)$ $1.html [L]
+# One guide per job: /careers/registered-nurse is served from career-pages/registered-nurse.html.
+RewriteRule ^careers/([a-z0-9-]+)/$ /careers/$1 [R=301,L]
+RewriteRule ^careers/([a-z0-9-]+)$ career-pages/$1.html [L]
+RewriteCond %{THE_REQUEST} \s/career-pages/([a-z0-9-]+)\.html[\s?]
+RewriteRule ^ /careers/%1 [R=301,L]
 # Typed /index.html goes to / (the condition stops a loop with the server's own index lookup)
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ / [R=301,L]
@@ -17,9 +22,9 @@ RedirectMatch 404 ^/(content|tools|android-app|supabase|site-src|__pycache__)(/.
 RedirectMatch 404 ^/(README\.md|\.gitignore)$
 RedirectMatch 404 /\.git(/.*)?$
 
-# Always check for a new app page and service worker, so updates reach people quickly.
+# Always check for new pages and a new service worker, so updates reach people quickly.
 <IfModule mod_headers.c>
-  <FilesMatch "^(index|app|permit|cna|hha|careers|cna-to-lpn-massachusetts)\.html$|^(sw\.js|manifest\.webmanifest)$">
+  <FilesMatch "\.html$|^(sw\.js|manifest\.webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

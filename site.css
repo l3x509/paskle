@@ -221,6 +221,26 @@ sup.ref a:hover{color:var(--fg);text-decoration:underline}
 @media (max-width:820px){.mapcols{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.mnode{transition:none}}
 
+.mnode .tag,.jobcard .tag{align-self:flex-start;width:max-content}
+.fchip.small{min-height:36px;font-size:.88rem;padding:4px 12px}
+.filters.fields{margin-top:6px}
+.cls{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px;margin:4px 0 2px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:max-content;max-width:100%}
+.cls-A{background:#E7F6EE;border-color:#A6DDBE;color:#0B5A33}
+.cls-B{background:#E8F0FD;border-color:#B3CCF5;color:#173E8C}
+.cls-C{background:#FFF3DC;border-color:#F2CF86;color:#6B4600}
+.cls-D{background:#F1E9FB;border-color:#CDB4EE;color:#4B237F}
+.cls-E{background:#FDEBEA;border-color:#F3B6B1;color:#7D1F17}
+.clskey{margin:10px 0 4px;font-size:.95rem}
+.clskey summary{cursor:pointer;font-weight:800}
+.clskey ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.ltype{font-size:.75rem;font-weight:800;border-radius:6px;padding:1px 7px;border:1px solid var(--line)}
+.lt-next{border-color:var(--brass)}
+.lt-school{border-style:dashed}
+.maplegend{font-size:.92rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 0}
+.maplegend .lg{display:inline-block;width:26px;height:14px;border-radius:5px;border:3px solid var(--brass);vertical-align:middle}
+.maplegend .lg.dashed{border-style:dashed}
+.mapcols.picked .mnode.far{opacity:1;outline:3px dashed var(--brass);outline-offset:2px}
+
 /* footer */
 .foot{background:var(--navy);color:var(--on-navy-2);padding:36px 0;font-size:.95rem}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0}

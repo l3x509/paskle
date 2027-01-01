@@ -550,6 +550,203 @@
    "kind": "rules",
    "official": true,
    "checked": "2027-01-01"
+  },
+  "bls_et": {
+   "t": "Table 5.4: Education and training assignments by detailed occupation, 2025",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/emp/tables/education-and-training-by-occupation.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "onet_sono": {
+   "t": "Diagnostic medical sonographers: local wages, Massachusetts",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/29-2032.00?g=Go&st=MA",
+   "kind": "wage",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "onet_ptech": {
+   "t": "Pharmacy technicians: local wages, Massachusetts",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/29-2052.00?st=MA",
+   "kind": "wage",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "onet_it": {
+   "t": "Computer user support specialists: summary and reported job titles",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/summary/15-1232.00",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "abn_ma_all": {
+   "t": "Hourly wages in Massachusetts: all occupations (BLS May 2025 data)",
+   "pub": "AmericaByNumbers",
+   "url": "https://americabynumbers.com/salary/hourly-wages-in-massachusetts/",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "wdx_ma": {
+   "t": "Massachusetts salaries: all occupations (BLS OEWS May 2025)",
+   "pub": "WageDex",
+   "url": "https://wagedex.com/states/massachusetts",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "wdx_para": {
+   "t": "Paramedic salary, including Massachusetts (BLS OEWS May 2025)",
+   "pub": "WageDex",
+   "url": "https://wagedex.com/jobs/paramedics",
+   "kind": "wage",
+   "checked": "2027-01-01"
+  },
+  "ooh_ptech": {
+   "t": "Occupational Outlook Handbook: Pharmacy technicians",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/pharmacy-technicians.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_emt": {
+   "t": "Occupational Outlook Handbook: EMTs and paramedics",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/emts-and-paramedics.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_ma": {
+   "t": "Occupational Outlook Handbook: Medical assistants",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/medical-assistants.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_da": {
+   "t": "Occupational Outlook Handbook: Dental assistants",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/dental-assistants.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_it": {
+   "t": "Occupational Outlook Handbook: Computer support specialists",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_hvac": {
+   "t": "Occupational Outlook Handbook: Heating, air conditioning, and refrigeration mechanics and installers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_mach": {
+   "t": "Occupational Outlook Handbook: Machinists and tool and die makers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/production/machinists-and-tool-and-die-makers.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_claims": {
+   "t": "Occupational Outlook Handbook: Claims adjusters, appraisers, examiners, and investigators",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/business-and-financial/claims-adjusters-appraisers-examiners-and-investigators.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_teller": {
+   "t": "Occupational Outlook Handbook: Tellers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_ptech": {
+   "t": "Apply for a pharmacy technician license",
+   "pub": "Massachusetts Board of Registration in Pharmacy",
+   "url": "https://www.mass.gov/how-to/apply-for-a-pharmacy-technician-license",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_ptech_trainee": {
+   "t": "Apply for a pharmacy technician in training license",
+   "pub": "Massachusetts Board of Registration in Pharmacy",
+   "url": "https://www.mass.gov/how-to/apply-for-pharmacy-technician-in-training-license",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_ems": {
+   "t": "Initial training requirements for EMS personnel",
+   "pub": "Massachusetts Department of Public Health, Office of Emergency Medical Services",
+   "url": "https://mass.gov/info-details/learn-about-initial-training-requirements-for-ems-personnel",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_da": {
+   "t": "Apply for a dental assistant license",
+   "pub": "Massachusetts Board of Registration in Dentistry",
+   "url": "https://www.mass.gov/how-to/apply-for-a-dental-assistant-license",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_da_memo": {
+   "t": "Memo of clarification: dental assistant letter of intent",
+   "pub": "Massachusetts Board of Registration in Dentistry",
+   "url": "https://www.mass.gov/news/memo-of-clarification-dental-assistant-letter-of-intent",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_refrig": {
+   "t": "Apply for a refrigeration technician license",
+   "pub": "Massachusetts Division of Occupational Licensure",
+   "url": "https://www.mass.gov/how-to/apply-for-a-refrigeration-technician-license",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_refrig_app": {
+   "t": "Apply for an apprentice refrigeration license",
+   "pub": "Massachusetts Division of Occupational Licensure",
+   "url": "https://www.mass.gov/service-details/refrigeration-apprentice",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_pia": {
+   "t": "Public insurance adjuster: individual and corporate license",
+   "pub": "Massachusetts Division of Insurance",
+   "url": "https://www.mass.gov/info-details/public-insurance-adjuster-individual-corporate",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "massreconnect": {
+   "t": "Free community college: MassReconnect and MassEducate",
+   "pub": "Massachusetts Department of Higher Education",
+   "url": "https://www.mass.edu/osfa/programs/massreconnect.asp",
+   "kind": "money",
+   "checked": "2027-01-01",
+   "official": true
   }
  },
  "roles": {
@@ -565,7 +762,9 @@
     "src": [
      "onet_hha",
      "wd_hha"
-    ]
+    ],
+    "p75": 43740,
+    "p90": 46700
    },
    "needs": "At least 75 hours of training, including supervised practical training, then a competency check (federal rule for Medicare-certified agencies).",
    "needs_src": [
@@ -601,7 +800,26 @@
    "next": [
     "cna",
     "lpn"
-   ]
+   ],
+   "class": {
+    "id": "B",
+    "why": "At least 75 hours of training comes first if you'll work for a Medicare-certified agency.",
+    "src": [
+     "cfr_hha"
+    ]
+   },
+   "next_type": {
+    "cna": "next",
+    "lpn": "next"
+   },
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Short-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "cna": {
    "name": "Certified nursing assistant (CNA)",
@@ -615,7 +833,9 @@
     "src": [
      "abn_cna",
      "tcp_cna"
-    ]
+    ],
+    "p75": 49800,
+    "p90": 57880
    },
    "needs": "A state-approved nurse aide training program and a competency exam.",
    "needs_src": [
@@ -662,7 +882,21 @@
     "rn",
     "phleb",
     "surg"
-   ]
+   ],
+   "next_type": {
+    "lpn": "next",
+    "rn": "next",
+    "phleb": "school",
+    "surg": "school"
+   },
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "truck": {
    "name": "Truck driver (CDL)",
@@ -675,7 +909,9 @@
     "src": [
      "onet_truck",
      "tcp_truck"
-    ]
+    ],
+    "p75": 72150,
+    "p90": 78480
    },
    "needs": "An active Massachusetts Class D license, a commercial learner's permit (age 18 for Massachusetts-only driving, 21 for driving between states), Entry-Level Driver Training from a registered provider (for a first Class A or B license), then the CDL road test.",
    "needs_src": [
@@ -723,7 +959,15 @@
     }
    ],
    "next": [],
-   "seo": "CDL truck driver"
+   "seo": "CDL truck driver",
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "Short-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "phleb": {
    "name": "Phlebotomist",
@@ -735,7 +979,10 @@
     "src": [
      "abn_phleb",
      "tcp_phleb"
-    ]
+    ],
+    "p25": 47260,
+    "p75": 57960,
+    "p90": 62350
    },
    "edu": "Certificate",
    "edu_src": [
@@ -773,7 +1020,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "lpn": {
    "name": "Licensed practical nurse (LPN)",
@@ -785,7 +1040,10 @@
     "src": [
      "abn_lpn",
      "tcp_lpn"
-    ]
+    ],
+    "p25": 72610,
+    "p75": 84570,
+    "p90": 93980
    },
    "edu": "Certificate or diploma",
    "edu_src": [
@@ -838,7 +1096,18 @@
    "guide": "cna-to-lpn-massachusetts",
    "next": [
     "rn"
-   ]
+   ],
+   "next_type": {
+    "rn": "next"
+   },
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "rn": {
    "name": "Registered nurse (RN)",
@@ -851,7 +1120,9 @@
     "src": [
      "abn_rn",
      "tcp_rn"
-    ]
+    ],
+    "p75": 136110,
+    "p90": 174510
    },
    "edu": "Bachelor's degree is typical; an associate's degree or a nursing diploma also qualifies",
    "edu_src": [
@@ -898,7 +1169,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Bachelor's degree",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "rad": {
    "name": "Radiologic (X-ray) technologist",
@@ -911,7 +1190,9 @@
     "src": [
      "abn_rad",
      "tcp_rad"
-    ]
+    ],
+    "p75": 122900,
+    "p90": 131940
    },
    "edu": "Associate's degree",
    "edu_src": [
@@ -959,7 +1240,18 @@
    ],
    "next": [
     "mri"
-   ]
+   ],
+   "next_type": {
+    "mri": "specialty"
+   },
+   "bls": {
+    "edu": "Associate's degree",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "mri": {
    "name": "MRI technologist",
@@ -972,7 +1264,9 @@
     "src": [
      "abn_mri",
      "tcp_mri"
-    ]
+    ],
+    "p75": 132870,
+    "p90": 146880
    },
    "edu": "Associate's degree, usually plus several years of related work",
    "edu_src": [
@@ -1010,7 +1304,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Associate's degree",
+    "exp": "Less than 5 years",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "sono": {
    "name": "Diagnostic medical sonographer (ultrasound)",
@@ -1020,9 +1322,13 @@
     "median": 107480,
     "p10": 89190,
     "src": [
+     "onet_sono",
      "tcp_sono",
      "frc_sono"
-    ]
+    ],
+    "p25": 102170,
+    "p75": 127650,
+    "p90": 133480
    },
    "edu": "Associate's degree (some enter with a certificate)",
    "edu_src": [
@@ -1060,7 +1366,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Associate's degree",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "cv": {
    "name": "Cardiovascular technologist",
@@ -1072,7 +1386,10 @@
     "src": [
      "abn_cv",
      "trt_cv"
-    ]
+    ],
+    "p25": 63270,
+    "p75": 127300,
+    "p90": 134390
    },
    "edu": "Associate's degree (some enter with a certificate)",
    "edu_src": [
@@ -1111,7 +1428,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Associate's degree",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "rt": {
    "name": "Respiratory therapist",
@@ -1124,7 +1449,9 @@
     "src": [
      "abn_rt",
      "tcp_rt"
-    ]
+    ],
+    "p75": 107930,
+    "p90": 123930
    },
    "edu": "Associate's degree",
    "edu_src": [
@@ -1169,7 +1496,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Associate's degree",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "dh": {
    "name": "Dental hygienist",
@@ -1182,7 +1517,9 @@
     "src": [
      "abn_dh",
      "tcp_dh"
-    ]
+    ],
+    "p75": 106220,
+    "p90": 117380
    },
    "edu": "Associate's degree",
    "edu_src": [
@@ -1233,7 +1570,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Associate's degree",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "plumb": {
    "name": "Plumber",
@@ -1246,7 +1591,9 @@
     "src": [
      "abn_plumb",
      "tcp_plumb"
-    ]
+    ],
+    "p75": 108430,
+    "p90": 135080
    },
    "edu": "High school diploma, then a paid apprenticeship",
    "edu_src": [
@@ -1297,7 +1644,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Apprenticeship",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "surg": {
    "name": "Surgical technologist",
@@ -1310,7 +1665,9 @@
     "src": [
      "abn_surg",
      "tcp_surg"
-    ]
+    ],
+    "p75": 98300,
+    "p90": 109550
    },
    "edu": "Certificate or associate's degree from an accredited program",
    "edu_src": [
@@ -1349,7 +1706,15 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
   },
   "elec": {
    "name": "Electrician",
@@ -1364,7 +1729,8 @@
     "src": [
      "onet_elec",
      "tcp_elec"
-    ]
+    ],
+    "p90": 128210
    },
    "edu": "High school diploma, then a paid apprenticeship",
    "edu_src": [
@@ -1413,7 +1779,713 @@
      ]
     }
    ],
-   "next": []
+   "next": [],
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Apprenticeship",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "ptech": {
+   "name": "Pharmacy technician",
+   "soc": "29-2052",
+   "tier": "start",
+   "pay": {
+    "median": 46470,
+    "p10": 37980,
+    "p25": 39050,
+    "p75": 59580,
+    "p90": 71070,
+    "src": [
+     "onet_ptech",
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "High school diploma or equivalent, then on-the-job training",
+   "edu_src": [
+    "ooh_ptech",
+    "bls_et"
+   ],
+   "needs": "A Massachusetts pharmacy technician license, from age 18. From age 16 you can train in a pharmacy with a trainee license.",
+   "needs_src": [
+    "ma_ptech",
+    "ma_ptech_trainee"
+   ],
+   "slug": "pharmacy-technician",
+   "short": "pharmacy technician",
+   "group": "health",
+   "what": "Pharmacy technicians help pharmacists fill prescriptions. They measure, package and label medication, keep track of stock, and help customers at the counter.",
+   "duties": [
+    "Collect the information needed to fill a prescription",
+    "Measure amounts of medication for prescriptions",
+    "Package and label prescriptions",
+    "Enter patient and prescription information into the computer",
+    "Accept payment and process insurance claims"
+   ],
+   "where": "Pharmacies, including those in drug, general merchandise and grocery stores. Most work full time, but part-time work is common, and pharmacies open at all hours may need nights or weekends.",
+   "about_src": [
+    "ooh_ptech"
+   ],
+   "steps": [
+    {
+     "text": "Finish high school or get an equivalent diploma.",
+     "src": [
+      "ooh_ptech"
+     ]
+    },
+    {
+     "text": "To train in a Massachusetts pharmacy, get a pharmacy technician in training license. You must be at least 16.",
+     "src": [
+      "ma_ptech_trainee"
+     ]
+    },
+    {
+     "text": "Train on the job or in a certificate program. Training usually lasts less than a year.",
+     "src": [
+      "ooh_ptech"
+     ]
+    },
+    {
+     "text": "Apply for a Massachusetts pharmacy technician license once you are 18. You need it even if you are nationally certified.",
+     "src": [
+      "ma_ptech"
+     ]
+    }
+   ],
+   "next": [],
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Moderate-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "emt": {
+   "name": "Emergency medical technician (EMT)",
+   "soc": "29-2042",
+   "tier": "start",
+   "seo": "EMT",
+   "pay": {
+    "median": 50230,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "Postsecondary nondegree award: an EMT course, usually under a year",
+   "edu_src": [
+    "ooh_emt",
+    "bls_et"
+   ],
+   "needs": "Massachusetts EMT certification: be at least 18, finish a course at a state-accredited training institution, and pass the NREMT exams.",
+   "needs_src": [
+    "ma_ems"
+   ],
+   "slug": "emt",
+   "short": "EMT",
+   "group": "health",
+   "what": "EMTs answer emergency calls, check a person's condition, give first aid or life support care, and take patients safely to the hospital.",
+   "duties": [
+    "Respond to calls for medical help, such as car accidents",
+    "Assess a patient's condition and decide what treatment is needed",
+    "Give first aid or life support care",
+    "Prepare patients and transport them safely to a hospital",
+    "Report what they saw and did to doctors and nurses"
+   ],
+   "where": "Most work full time, and some work more than 40 hours a week, including nights, weekends, holidays and 12- to 24-hour shifts. It is physical work: EMTs and paramedics have one of the highest injury rates of any job.",
+   "about_src": [
+    "ooh_emt"
+   ],
+   "steps": [
+    {
+     "text": "Get a high school diploma or equivalent and CPR and basic life support certification, which EMT programs usually require.",
+     "src": [
+      "ooh_emt"
+     ]
+    },
+    {
+     "text": "Complete an EMT-Basic course at a training institution accredited by the Massachusetts Department of Public Health. EMT-Basic programs usually take less than a year.",
+     "src": [
+      "ma_ems",
+      "ooh_emt"
+     ]
+    },
+    {
+     "text": "Pass the NREMT exams: a Massachusetts practical exam and the national computer-based exam.",
+     "src": [
+      "ma_ems"
+     ]
+    },
+    {
+     "text": "Apply for Massachusetts EMT certification. You must be at least 18.",
+     "src": [
+      "ma_ems"
+     ]
+    }
+   ],
+   "next": [
+    "para"
+   ],
+   "next_type": {
+    "para": "next"
+   },
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "para": {
+   "name": "Paramedic",
+   "soc": "29-2043",
+   "tier": "step",
+   "pay": {
+    "median": 66340,
+    "src": [
+     "wdx_para",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "Postsecondary nondegree award, plus work experience as an EMT",
+   "edu_src": [
+    "ooh_emt",
+    "bls_et"
+   ],
+   "needs": "Massachusetts paramedic certification: EMT certification first, then a CAAHEP-accredited paramedic program with clinical and field internships.",
+   "needs_src": [
+    "ma_ems"
+   ],
+   "slug": "paramedic",
+   "short": "paramedic",
+   "group": "health",
+   "what": "Paramedics give more advanced emergency care than EMTs. They can give a wider range of medications, including through an IV, manage patients' airways, and read EKGs.",
+   "duties": [
+    "Respond to emergency calls and assess patients",
+    "Give medications, including through an IV",
+    "Manage patients' airways",
+    "Read EKGs and other equipment",
+    "Transport patients safely to a hospital"
+   ],
+   "where": "Most work full time, and some work more than 40 hours a week, including nights, weekends, holidays and 12- to 24-hour shifts. It is physical work: EMTs and paramedics have one of the highest injury rates of any job.",
+   "about_src": [
+    "ooh_emt"
+   ],
+   "steps": [
+    {
+     "text": "Become a certified EMT and get work experience. Paramedics typically need EMT experience before a paramedic program.",
+     "src": [
+      "ooh_emt",
+      "ma_ems"
+     ]
+    },
+    {
+     "text": "Complete a paramedic program accredited by CAAHEP (or seeking accreditation), with classes, lab skills, and clinical and field internships.",
+     "src": [
+      "ma_ems"
+     ]
+    },
+    {
+     "text": "Apply for Massachusetts paramedic certification through the Department of Public Health.",
+     "src": [
+      "ma_ems"
+     ]
+    }
+   ],
+   "next": [],
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "Less than 5 years",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "medasst": {
+   "name": "Medical assistant",
+   "soc": "31-9092",
+   "tier": "start",
+   "pay": {
+    "median": 49460,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "Certificate or diploma program (about 1 to 2 years)",
+   "edu_src": [
+    "ooh_ma",
+    "bls_et"
+   ],
+   "needs": "Usually a medical assisting program. Most states don't require certification, but employers may prefer or require it.",
+   "needs_src": [
+    "ooh_ma"
+   ],
+   "slug": "medical-assistant",
+   "short": "medical assistant",
+   "group": "health",
+   "what": "Medical assistants do both patient care and office work. They take patient histories and vital signs, help with exams, and schedule appointments.",
+   "duties": [
+    "Record patient history and personal information",
+    "Measure vital signs, such as blood pressure and weight",
+    "Help doctors with patient exams",
+    "Collect and prepare blood and other samples for lab tests",
+    "Schedule patient appointments"
+   ],
+   "where": "Doctors' offices, hospitals, outpatient clinics and other healthcare facilities. Most work full time; some work evenings, weekends or holidays where the facility is open around the clock.",
+   "about_src": [
+    "ooh_ma"
+   ],
+   "steps": [
+    {
+     "text": "Complete a medical assisting program. Programs take about 1 to 2 years.",
+     "src": [
+      "ooh_ma"
+     ]
+    },
+    {
+     "text": "Or start with a high school diploma and learn on the job, as some medical assistants do.",
+     "src": [
+      "ooh_ma"
+     ]
+    },
+    {
+     "text": "Consider a professional certification. Employers may prefer or require it.",
+     "src": [
+      "ooh_ma"
+     ]
+    }
+   ],
+   "next": [],
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "dentasst": {
+   "name": "Dental assistant",
+   "soc": "31-9091",
+   "tier": "start",
+   "pay": {
+    "median": 57980,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "Certificate or diploma program (many take about a year), or on-the-job training",
+   "edu_src": [
+    "ooh_da",
+    "bls_et"
+   ],
+   "needs": "A Massachusetts dental assistant license from the Board of Registration in Dentistry before you start practicing.",
+   "needs_src": [
+    "ma_da",
+    "ma_da_memo"
+   ],
+   "slug": "dental-assistant",
+   "short": "dental assistant",
+   "group": "health",
+   "what": "Dental assistants care for patients in the dental chair, prepare and sterilize instruments, hand tools to the dentist, process x-rays and keep records.",
+   "duties": [
+    "Prepare patients and the work area for treatment",
+    "Sterilize dental instruments",
+    "Hand instruments to the dentist during procedures",
+    "Process x-rays and do lab tasks under the dentist's direction",
+    "Keep treatment records and schedule appointments"
+   ],
+   "where": "Almost all dental assistants work in dentists' offices. Most work full time.",
+   "about_src": [
+    "ooh_da"
+   ],
+   "steps": [
+    {
+     "text": "Complete a dental assisting program (many take about a year), or learn the job through on-the-job training.",
+     "src": [
+      "ooh_da"
+     ]
+    },
+    {
+     "text": "Apply to the Massachusetts Board of Registration in Dentistry for a dental assistant license. All dental assistants need one before they start practicing.",
+     "src": [
+      "ma_da",
+      "ma_da_memo"
+     ]
+    },
+    {
+     "text": "Pass the Board's dental assistant ethics and jurisprudence exam, part of the license application.",
+     "src": [
+      "ma_da"
+     ]
+    }
+   ],
+   "next": [],
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "None",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "itsupport": {
+   "name": "Computer support specialist (help desk)",
+   "soc": "15-1232",
+   "tier": "start",
+   "seo": "help desk technician",
+   "pay": {
+    "median": 75070,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "Some college courses, no degree",
+   "edu_src": [
+    "ooh_it",
+    "bls_et"
+   ],
+   "needs": "Usually some college courses, though some people start with a high school diploma plus IT certifications.",
+   "needs_src": [
+    "ooh_it"
+   ],
+   "titles": [
+    "Help desk technician",
+    "Desktop support technician",
+    "IT support specialist",
+    "Technical support specialist"
+   ],
+   "titles_src": [
+    "onet_it"
+   ],
+   "slug": "computer-support-specialist",
+   "short": "computer support specialist",
+   "group": "it",
+   "what": "Computer support specialists help people fix computer problems in person, by phone or online. They find the cause, guide users through the fix, and set up or repair equipment.",
+   "duties": [
+    "Find the cause of a user's computer problem",
+    "Write down how users describe their problems",
+    "Guide users through the steps to fix them",
+    "Set up or repair computers and related devices",
+    "Install new hardware or software and train users on it"
+   ],
+   "where": "Most work full time, and some work nights or weekends because support may run around the clock. Some can work from home; others work on site or travel to clients.",
+   "about_src": [
+    "ooh_it"
+   ],
+   "steps": [
+    {
+     "text": "Take some college courses in IT, or earn IT certifications. Some people are hired with a high school diploma plus certifications.",
+     "src": [
+      "ooh_it"
+     ]
+    },
+    {
+     "text": "Learn the employer's systems through on-the-job training after you are hired.",
+     "src": [
+      "bls_et"
+     ]
+    },
+    {
+     "text": "Get certified in the products your employer uses. Some companies require it.",
+     "src": [
+      "ooh_it"
+     ]
+    }
+   ],
+   "note": "Employment of computer support specialists is projected to fall 3% nationwide from 2025 to 2035, but about 48,700 openings are still expected each year.",
+   "note_src": [
+    "ooh_it"
+   ],
+   "next": [],
+   "bls": {
+    "edu": "Some college, no degree",
+    "exp": "None",
+    "ojt": "Moderate-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "hvac": {
+   "name": "HVAC technician",
+   "soc": "49-9021",
+   "tier": "start",
+   "pay": {
+    "median": 77300,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "Certificate or associate's program (6 months to 2 years), or an apprenticeship",
+   "edu_src": [
+    "ooh_hvac",
+    "bls_et"
+   ],
+   "needs": "EPA certification to handle refrigerants. In Massachusetts, a refrigeration license for work on systems of 10 tons or more.",
+   "needs_src": [
+    "ooh_hvac",
+    "ma_refrig_app"
+   ],
+   "slug": "hvac-technician",
+   "short": "HVAC technician",
+   "group": "trades",
+   "what": "HVAC technicians install, maintain and repair the heating, air conditioning and refrigeration systems that control the temperature and air quality in buildings.",
+   "duties": [
+    "Install, maintain and repair HVAC and refrigeration systems",
+    "Install electrical parts and wiring",
+    "Inspect and test systems and parts",
+    "Repair or replace worn or broken parts",
+    "Keep records of the work done"
+   ],
+   "where": "Most work full time, and schedules may include evenings or weekends. The work can be in cramped spaces, outdoors or in extreme temperatures, and HVAC technicians have one of the highest injury rates of any job.",
+   "about_src": [
+    "ooh_hvac"
+   ],
+   "steps": [
+    {
+     "text": "Complete an HVAC program (6 months to 2 years), or join an apprenticeship, which usually lasts several years.",
+     "src": [
+      "ooh_hvac"
+     ]
+    },
+    {
+     "text": "Pass the EPA exam for refrigerant handling. Nearly all HVAC technicians need this certification.",
+     "src": [
+      "ooh_hvac"
+     ]
+    },
+    {
+     "text": "For systems of 10 tons or more, get a Massachusetts refrigeration license: start as a licensed apprentice, then qualify for the technician license, which needs at least 450 hours of approved study and an exam.",
+     "src": [
+      "ma_refrig_app",
+      "ma_refrig"
+     ]
+    }
+   ],
+   "next": [],
+   "bls": {
+    "edu": "Postsecondary nondegree award",
+    "exp": "None",
+    "ojt": "Long-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "machinist": {
+   "name": "CNC machinist",
+   "soc": "51-4041",
+   "tier": "start",
+   "seo": "CNC machinist",
+   "pay": {
+    "median": 67270,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "High school diploma or equivalent, then long-term on-the-job training",
+   "edu_src": [
+    "ooh_mach",
+    "bls_et"
+   ],
+   "needs": "Usually a high school diploma, then on-the-job training or a paid apprenticeship.",
+   "needs_src": [
+    "ooh_mach"
+   ],
+   "slug": "cnc-machinist",
+   "short": "machinist",
+   "group": "manufacturing",
+   "what": "Machinists set up and run manual and computer-controlled (CNC) machine tools to make precision metal parts, working from blueprints and CAD files.",
+   "duties": [
+    "Read blueprints, sketches and CAD/CAM files",
+    "Set up and run manual and CNC machine tools",
+    "Line up and secure the cutting tools",
+    "Check that finished parts meet the specifications"
+   ],
+   "where": "Many work full time during regular business hours, but overtime, nights and weekends may be common. They wear protective gear such as safety glasses.",
+   "about_src": [
+    "ooh_mach"
+   ],
+   "steps": [
+    {
+     "text": "Finish high school or get an equivalent diploma.",
+     "src": [
+      "ooh_mach"
+     ]
+    },
+    {
+     "text": "Learn on the job, or join a paid apprenticeship that combines work with technical classes and usually lasts several years.",
+     "src": [
+      "ooh_mach"
+     ]
+    },
+    {
+     "text": "Optional: a certificate or 2-year program at a community college or technical school, or certifications in CNC operation or CAD/CAM.",
+     "src": [
+      "ooh_mach"
+     ]
+    }
+   ],
+   "next": [],
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Long-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "claims": {
+   "name": "Claims adjuster",
+   "soc": "13-1031",
+   "tier": "dest",
+   "pay": {
+    "median": 83740,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "High school diploma or equivalent, then long-term on-the-job training",
+   "edu_src": [
+    "ooh_claims",
+    "bls_et"
+   ],
+   "needs": "A high school diploma is typical for entry-level jobs; some employers want a degree or insurance experience. Licensing rules vary by state.",
+   "needs_src": [
+    "ooh_claims"
+   ],
+   "slug": "claims-adjuster",
+   "short": "claims adjuster",
+   "group": "office",
+   "what": "Claims adjusters look into insurance claims. They inspect the damage, decide whether the policy covers the loss, and work out how much the insurance company should pay.",
+   "duties": [
+    "Investigate, evaluate and settle insurance claims",
+    "Decide whether the policy covers the loss",
+    "Work out how much the company should pay",
+    "Make sure claims are not fraudulent",
+    "Inspect damaged property and gather photos and statements"
+   ],
+   "where": "Mostly offices, with visits outside to inspect damaged property. Most work full time, often with evening and weekend appointments.",
+   "about_src": [
+    "ooh_claims"
+   ],
+   "steps": [
+    {
+     "text": "Get a high school diploma or equivalent. Some employers want a bachelor's degree or insurance experience.",
+     "src": [
+      "ooh_claims"
+     ]
+    },
+    {
+     "text": "Start on small claims under an experienced adjuster, then take on larger, more complex claims as you gain experience.",
+     "src": [
+      "ooh_claims"
+     ]
+    },
+    {
+     "text": "Later, with at least two years of experience adjusting property losses, you can qualify for a Massachusetts public insurance adjuster license (age 21 or older, state exam).",
+     "src": [
+      "ma_pia"
+     ]
+    }
+   ],
+   "next": [],
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Long-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
+  },
+  "teller": {
+   "name": "Bank teller",
+   "soc": "43-3071",
+   "tier": "start",
+   "seo": "bank teller",
+   "pay": {
+    "median": 46900,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "edu": "High school diploma or equivalent, then short-term on-the-job training",
+   "edu_src": [
+    "ooh_teller",
+    "bls_et"
+   ],
+   "needs": "Usually a high school diploma, then on-the-job training.",
+   "needs_src": [
+    "ooh_teller"
+   ],
+   "slug": "bank-teller",
+   "short": "bank teller",
+   "group": "office",
+   "what": "Tellers handle routine transactions at banks and credit unions, such as cashing checks, taking deposits and collecting loan payments, and answer customers' questions about their accounts.",
+   "duties": [
+    "Count the cash in the drawer at the start of each shift",
+    "Accept checks, cash and other payments",
+    "Answer customers' questions about their accounts",
+    "Exchange dollars for foreign currency"
+   ],
+   "where": "Usually in bank or credit union branches. Most work full time; some schedules include evenings or weekends.",
+   "about_src": [
+    "ooh_teller"
+   ],
+   "steps": [
+    {
+     "text": "Get a high school diploma or equivalent.",
+     "src": [
+      "ooh_teller"
+     ]
+    },
+    {
+     "text": "Learn the job through on-the-job training after you are hired.",
+     "src": [
+      "ooh_teller"
+     ]
+    },
+    {
+     "text": "With experience, move up to head teller or a supervisory job, or into other jobs such as loan officer.",
+     "src": [
+      "ooh_teller"
+     ]
+    }
+   ],
+   "note": "Employment of tellers is projected to fall 13% nationwide from 2025 to 2035, though about 26,800 openings are still expected each year.",
+   "note_src": [
+    "ooh_teller"
+   ],
+   "next": [],
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Short-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   }
   }
  },
  "tracks": [
@@ -1429,7 +2501,8 @@
       "ooh_lpn",
       "ma_nurse_app",
       "clp"
-     ]
+     ],
+     "type": "next"
     },
     {
      "to": "rn",
@@ -1437,7 +2510,8 @@
      "src": [
       "ooh_rn",
       "ma_nurse_app"
-     ]
+     ],
+     "type": "next"
     }
    ],
    "branches": [
@@ -1457,7 +2531,8 @@
     "ooh_cv",
     "ooh_rt",
     "ooh_dh"
-   ]
+   ],
+   "branch_type": "school"
   },
   {
    "id": "hha",
@@ -1469,19 +2544,22 @@
      "how": "A state-approved nurse aide program and competency exam. Then every CNA path opens up.",
      "src": [
       "cfr_na"
-     ]
+     ],
+     "type": "next"
     },
     {
      "to": "lpn",
      "how": "Home health aides can also join the Career Ladder Program to become LPNs.",
      "src": [
       "clp_faq"
-     ]
+     ],
+     "type": "next"
     }
    ],
    "branches": [],
    "branch_note": "",
-   "branch_src": []
+   "branch_src": [],
+   "branch_type": "school"
   },
   {
    "id": "permit",
@@ -1510,7 +2588,8 @@
    "branch_src": [
     "ooh_elec",
     "ooh_plumb"
-   ]
+   ],
+   "branch_type": "school"
   }
  ],
  "figures": {
@@ -1525,11 +2604,12 @@
  },
  "money": [
   {
-   "name": "MassEducate (free community college)",
-   "text": "Tuition and fees are covered at all 15 Massachusetts community colleges for residents who don't have a bachelor's degree. You must have lived in Massachusetts for at least a year and meet the citizenship or eligible-status rules.",
+   "name": "MassEducate (free community college, which grew out of MassReconnect)",
+   "text": "Tuition and fees are covered at all 15 Massachusetts community colleges for residents of any age and income who don't have a bachelor's degree. You must have lived in Massachusetts for at least a year, meet the citizenship or eligible-status rules, take at least 6 credits a term and file the FAFSA or MASFA. Some students also get up to $1,200 for books and supplies.",
    "src": [
     "masseducate",
     "masseducate_dhe",
+    "massreconnect",
     "qcc_free"
    ]
   },
@@ -1547,6 +2627,9 @@
   "imaging": "Medical imaging",
   "health": "Other health careers",
   "trades": "Skilled trades",
-  "driving": "Driving"
+  "driving": "Driving",
+  "it": "Computers and IT",
+  "office": "Office and finance",
+  "manufacturing": "Manufacturing"
  }
 }

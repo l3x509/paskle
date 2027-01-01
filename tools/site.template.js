@@ -149,40 +149,62 @@
     var t = el.getAttribute("data-count") || "";
     el.textContent = t.replace("{n}", n).replace("{t}", extra && extra.t != null ? extra.t : "").replace("{start}", extra && extra.start || "");
   }
-  function filterJobs(v) {
+  function pressed(box, attr) {
+    var b = box && box.querySelector("[" + attr + "][aria-pressed=true]");
+    return b ? b.getAttribute(attr) : "";
+  }
+  function press(box, attr, v) {
+    if (box) box.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute(attr) === v ? "true" : "false"); });
+  }
+  function filterJobs(v, field) {
     var box = document.querySelector("[data-filters]");
     if (!box) return;
-    box.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === v ? "true" : "false"); });
+    var wrap = box.parentNode;
+    if (v != null) press(box, "data-filter", v); else v = pressed(box, "data-filter") || "all";
+    if (field != null) press(wrap, "data-field", field); else field = pressed(wrap, "data-field");
     var cards = document.querySelectorAll(".jobgrid:not(.fitlist) .jobcard"), n = 0;
     cards.forEach(function (c) {
-      var ok = v === "all" || (v === "practice" ? c.hasAttribute("data-practice") : c.dataset.kind === v);
+      var ok = v === "all" || (v === "practice" ? c.hasAttribute("data-practice") :
+               v === "nodegree" ? "ABC".indexOf(c.dataset.class) > -1 : c.dataset.kind === v);
+      if (field && c.dataset.group !== field) ok = false;
       c.hidden = !ok; if (ok) n++;
     });
     fill(document.querySelector("#jobs .fcount"), n, { t: cards.length });
   }
-  function pickMap(v) {
+  function pickMap(v, field) {
     var box = document.querySelector("[data-map]");
     if (!box) return;
-    box.querySelectorAll("[data-pick]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pick === v ? "true" : "false"); });
-    var cols = document.querySelector(".mapcols"), n = 0;
+    var wrap = box.parentNode, cols = wrap.querySelector(".mapcols"), out = wrap.querySelector(".fcount");
+    if (v != null) press(box, "data-pick", v); else v = pressed(box, "data-pick");
+    if (field != null) press(wrap, "data-mfield", field); else field = pressed(wrap, "data-mfield");
+    var n = 0, m = 0, has = function (s, x) { return (" " + (s || "") + " ").indexOf(" " + x + " ") > -1; };
     cols.classList.toggle("picked", !!v);
-    cols.querySelectorAll(".mnode").forEach(function (m) {
-      var hit = !!v && (" " + m.dataset.from + " ").indexOf(" " + v + " ") > -1;
-      m.classList.toggle("hit", hit);
-      m.classList.toggle("self", !!v && m.dataset.self === v);
-      if (hit) n++;
+    cols.querySelectorAll(".mnode").forEach(function (el) {
+      var shown = !field || el.dataset.group === field;
+      el.hidden = !shown;
+      var hit = !!v && has(el.dataset.near, v), far = !!v && !hit && has(el.dataset.far, v);
+      el.classList.toggle("hit", hit);
+      el.classList.toggle("far", far);
+      el.classList.toggle("self", !!v && el.dataset.self === v);
+      if (shown && hit) n++;
+      if (shown && far) m++;
     });
-    var out = box.parentNode.querySelector(".fcount"), names = {};
+    var names = {};
     try { names = JSON.parse(out.getAttribute("data-names") || "{}"); } catch (e) {}
     if (v === "fresh") out.textContent = (out.getAttribute("data-count-fresh") || "").replace("{n}", n);
-    else if (v) fill(out, n, { start: names[v] || v }); else out.textContent = "";
+    else if (v) out.textContent = (out.getAttribute("data-count") || "").replace("{start}", names[v] || v).replace("{n}", n).replace("{m}", m);
+    else out.textContent = "";
   }
-  function careersInit() { filterJobs("all"); pickMap(""); }
+  function careersInit() { filterJobs("all", ""); pickMap("", ""); }
   document.addEventListener("click", function (e) {
     var f = e.target.closest("[data-filter]");
-    if (f) { filterJobs(f.dataset.filter); return; }
+    if (f) { filterJobs(f.dataset.filter, null); return; }
+    var g = e.target.closest("[data-field]");
+    if (g) { filterJobs(null, g.dataset.field); return; }
     var p = e.target.closest("[data-pick]");
-    if (p) { pickMap(p.dataset.pick); count("map_pick", p.dataset.pick || "all"); }
+    if (p) { pickMap(p.dataset.pick, null); count("map_pick", p.dataset.pick || "all"); return; }
+    var h = e.target.closest("[data-mfield]");
+    if (h) { pickMap(null, h.dataset.mfield); }
   });
   document.addEventListener("change", function (e) {
     var fm = e.target.closest && e.target.closest("[data-finder]");

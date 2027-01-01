@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://paskleapp.com/"
 PLAY = "https://play.google.com/store/apps/details?id=app.lexcellent.paskle"
 EXAMS = ["permit", "cna", "hha"]          # pages, in this order
-SHOTS = {"home": "7-hha-ht", "permit": "6-question-ht", "cna": "5-cna-fr", "hha": "7-hha-ht"}   # brand/screens; retake with the app in Kreyòl mode
+SHOTS = {"home": "8-hha-en", "permit": "6-question-ht", "cna": "5-cna-fr", "hha": "7-hha-ht"}   # brand/screens; retake with the app in Kreyòl mode
 ABBR = {"permit": {"ht": "PÈMI", "en": "permit", "fr": "permis", "es": "permiso", "pt": "permissão"},
         "cna": {"ht": "CNA", "en": "CNA", "fr": "CNA", "es": "CNA", "pt": "CNA"},
         "hha": {"ht": "HHA", "en": "HHA", "fr": "HHA", "es": "HHA", "pt": "HHA"}}

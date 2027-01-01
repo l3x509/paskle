@@ -25,6 +25,24 @@ C = {
  "nav_exams": ("Exams", "Egzamen", "Examens", "Exámenes"),
  "nav_how": ("How it works", "Kijan li mache", "Comment ça marche", "Cómo funciona"),
  "nav_careers": ("Careers", "Karyè", "Carrières", "Carreras"),
+ "nav_app": ("Android app", "Aplikasyon Android", "Appli Android", "App Android"),
+ "lad_h": ("Where can your exam take you?", "Ki kote egzamen ou ka mennen w?", "Jusqu'où votre examen peut-il vous mener ?", "¿A dónde puede llevarle su examen?"),
+ "lad_p": ("Each exam can be the first step on a career ladder. Pay is the Massachusetts median (Bureau of Labor Statistics, May 2025); open a job for its sources.",
+           "Chak egzamen ka premye etap sou yon nechèl karyè. Salè a se medyàn Massachusetts (Bureau of Labor Statistics, me 2025); louvri yon travay pou w wè sous li yo.",
+           "Chaque examen peut être le premier échelon d'une carrière. Le salaire est la médiane du Massachusetts (Bureau of Labor Statistics, mai 2025) ; ouvrez un métier pour voir ses sources.",
+           "Cada examen puede ser el primer paso de una carrera. El pago es la mediana de Massachusetts (Bureau of Labor Statistics, mayo de 2025); abra un trabajo para ver sus fuentes."),
+ "lad_btn": ("Explore all 25 jobs on the career map", "Gade tout 25 travay yo sou kat karyè a", "Explorer les 25 métiers sur la carte des carrières", "Explore los 25 trabajos en el mapa de carreras"),
+ "lead_h": ("Where this exam can lead", "Kote egzamen sa a ka mennen w", "Où cet examen peut vous mener", "A dónde puede llevarle este examen"),
+ "lead_btn": ("See every job it can lead to", "Gade tout travay li ka mennen w", "Voir tous les métiers où il peut mener", "Ver todos los trabajos a los que puede llevarle"),
+ "lad_cna": ("CNA", "CNA", "CNA", "CNA"),
+ "lad_lpn": ("LPN", "LPN", "LPN", "LPN"),
+ "lad_rn": ("Registered nurse (RN)", "Enfimyè anrejistre (RN)", "Infirmier autorisé (RN)", "Enfermero registrado (RN)"),
+ "lad_hha": ("Home health aide", "Ed swen a domisil", "Aide à domicile", "Auxiliar de salud en el hogar"),
+ "lad_permit": ("Learner's permit", "Pèmi aprantisaj", "Permis d'apprenti", "Permiso de aprendiz"),
+ "lad_lic": ("Driver's license", "Lisans kondui", "Permis de conduire", "Licencia de conducir"),
+ "lad_lic_n": ("Class D license", "Lisans Klas D", "Permis de classe D", "Licencia clase D"),
+ "lad_permit_n": ("Practice on Paskle", "Pratike sou Paskle", "Entraînez-vous sur Paskle", "Practique en Paskle"),
+ "lad_truck": ("Truck driver (CDL)", "Chofè kamyon (CDL)", "Chauffeur poids lourd (CDL)", "Conductor de camión (CDL)"),
  "careers_h": ("Plan your next step", "Planifye pwochen etap ou", "Planifiez votre prochaine étape", "Planee su próximo paso"),
  "careers_p": ("See where a CNA, home health aide or driver's license can lead: jobs paying about $80,000 to $110,000 a year in Massachusetts, and what each one takes.",
                "Gade kote yon CNA, yon ed swen a domisil oswa yon lisans kondui ka mennen w: travay ki peye anviwon $80,000 rive $110,000 pa ane nan Massachusetts, ak sa chak travay mande.",
@@ -113,6 +131,21 @@ C_PT = {
  "nav_exams": "Provas",
  "nav_how": "Como funciona",
  "nav_careers": "Carreiras",
+ "nav_app": "App Android",
+ "lad_h": "Aonde sua prova pode levar você?",
+ "lad_p": "Cada prova pode ser o primeiro degrau de uma carreira. O salário é a mediana de Massachusetts (Bureau of Labor Statistics, maio de 2025); abra uma profissão para ver as fontes.",
+ "lad_btn": "Explore as 25 profissões no mapa de carreiras",
+ "lead_h": "Aonde esta prova pode levar você",
+ "lead_btn": "Ver todas as profissões a que ela pode levar",
+ "lad_cna": "CNA",
+ "lad_lpn": "LPN",
+ "lad_rn": "Enfermeiro registrado (RN)",
+ "lad_hha": "Auxiliar de saúde domiciliar",
+ "lad_permit": "Permissão de aprendiz",
+ "lad_lic": "Carteira de motorista",
+ "lad_lic_n": "Carteira classe D",
+ "lad_permit_n": "Pratique no Paskle",
+ "lad_truck": "Motorista de caminhão (CDL)",
  "careers_h": "Planeje seu próximo passo",
  "careers_p": "Veja aonde um CNA, um auxiliar de saúde domiciliar ou uma carteira de motorista podem levar você: empregos que pagam cerca de $80,000 a $110,000 por ano em Massachusetts, e o que cada um exige.",
  "careers_btn": "Ver o mapa de carreiras",
@@ -209,6 +242,14 @@ def build_dict(D):
         for i, l in enumerate(LANGS[:4]):
             d[l][k] = v[i]
         d["pt"][k] = C_PT[k]
+    R = json.load(open(os.path.join(ROOT, "content", "careers", "careers.json"), encoding="utf-8"))["roles"]
+    med = {"en": "median", "ht": "medyàn", "fr": "médiane", "es": "mediana", "pt": "mediana"}
+    for k in ("cna", "lpn", "rn", "hha", "truck"):
+        n = R[k]["pay"]["median"]
+        for l in LANGS:
+            m = "{:,}".format(n).replace(",", "\u202f") + "\u00a0$" if l == "fr" else "${:,}".format(n)
+            d[l]["pay." + k] = f"{m} {med[l]}"
+        d["en"]["slug." + k] = R[k]["slug"]
     for t, x in D.items():
         if t == "faq":
             continue
@@ -266,7 +307,7 @@ def header(d):
     opts = "".join(f'<option value="{c}">{n}</option>' for c, n in LANG_NAMES)
     return f'''<header class="top"><div class="wrap bar">
 <a class="logo" href="./"><img src="brand/paskle-logo-header.png" alt="Paskle" width="600" height="234"></a>
-<nav class="links"><a href="./#exams" {T(d,"nav_exams")}</a><a href="careers" {T(d,"nav_careers")}</a><a href="./#how" {T(d,"nav_how")}</a></nav>
+<nav class="links"><a href="./#exams" {T(d,"nav_exams")}</a><a href="careers" {T(d,"nav_careers")}</a><a href="{PLAY}" rel="noopener" {T(d,"nav_app")}</a></nav>
 <label class="lang"><span class="sr" {T(d,"lang_label")}</span><select id="lang" aria-label="Language">{opts}</select></label>
 <a class="btn small" data-app="" href="/app" {T(d,"open_app")}</a>
 </div></header>
@@ -275,6 +316,23 @@ def header(d):
 
 def phone(shot, d):
     return f'<div class="phone"><img src="brand/screens/{shot}.png" width="540" height="960" alt="{esc(d["en"]["shot_alt"])}" data-ta="shot_alt" loading="eager"></div>'
+
+
+LADDERS = {"cna": ["cna", "lpn", "rn"], "hha": ["hha", "cna", "lpn"], "permit": ["permit", "lic", "truck"]}
+FROM = {"cna": "cna", "hha": "hha", "permit": "license"}
+
+
+def ladder(t, d):
+    """A short career ladder that starts with an exam; pay and job links come from the career data."""
+    lis = []
+    for k in LADDERS[t]:
+        if k == "permit":
+            lis.append(f'<li><a href="permit"><b {T(d,"lad_permit")}</b><span {T(d,"lad_permit_n")}</span></a></li>')
+        elif k == "lic":
+            lis.append(f'<li><span class="nolink"><b {T(d,"lad_lic")}</b><span {T(d,"lad_lic_n")}</span></span></li>')
+        else:
+            lis.append(f'<li><a href="careers/{d["en"]["slug." + k]}"><b {T(d,"lad_" + k)}</b><span {T(d,"pay." + k)}</span></a></li>')
+    return f'<ol class="xladder">{"".join(lis)}</ol>'
 
 
 def share_icon():
@@ -334,6 +392,13 @@ def home(D, d):
 {soon}
 </div></div></section>
 
+<section class="band alt" id="careers"><div class="wrap">
+<h2 {T(d,"lad_h")}</h2>
+<p class="muted" {T(d,"lad_p")}</p>
+<div class="xladders">{"".join(ladder(t, d) for t in ("cna", "hha", "permit"))}</div>
+<div class="row"><a class="btn big" href="careers#explore" {T(d,"lad_btn")}</a><a class="btn ghost big" href="cna-to-lpn-massachusetts" {T(d,"article_btn")}</a></div>
+</div></section>
+
 <section class="band alt"><div class="wrap">
 <h2 {T(d,"features_h")}</h2>
 <div class="feats">{feats}</div>
@@ -345,10 +410,6 @@ def home(D, d):
 <div><h2 {T(d,"langs_h")}</h2><p {T(d,"langs_p")}</p><ul class="modes">{modes}</ul></div>
 </div></section>
 
-<section class="band alt"><div class="wrap sharebox">
-<div><h2 {T(d,"careers_h")}</h2><p {T(d,"careers_p")}</p></div>
-<div class="row"><a class="btn big" href="careers" {T(d,"careers_btn")}</a><a class="btn ghost big" href="cna-to-lpn-massachusetts" {T(d,"article_btn")}</a></div>
-</div></section>
 
 <section class="band"><div class="wrap sharebox">
 <div><h2 {T(d,"share_h")}</h2><p {T(d,"share_p")}</p></div>
@@ -385,7 +446,14 @@ def exam_page(t, D, d):
 <div><h2 {T(d,"inside_h")}</h2><ol class="chapters">{chs}</ol></div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band alt" id="careers"><div class="wrap">
+<h2 {T(d,"lead_h")}</h2>
+<p class="muted" {T(d,"lad_p")}</p>
+{ladder(t, d)}
+<div class="row"><a class="btn" href="careers?from={FROM[t]}#explore" {T(d,"lead_btn")}</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
 <h2 {T(d,"other_h")}</h2>
 <div class="others">{others}<a class="other" href="./"><span {T(d,"all_exams")}</span></a></div>
 </div></section>

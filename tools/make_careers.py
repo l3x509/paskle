@@ -330,7 +330,7 @@ def lower_name(r):
     return p if p[1:2].isupper() else p[0].lower() + p[1:]   # keep "MRI", lower "Registered"
 
 
-# ---------- shared pieces for /careers, /careers/start and /careers/map ----------
+# ---------- shared pieces for /careers ----------
 GROUP_ORDER = ["nursing", "imaging", "health", "trades", "it", "office", "manufacturing", "driving"]
 # How people get into a job, worked out from the BLS education and training fields (Table 5.4), or set by hand
 # with a source when a Massachusetts or federal rule changes the picture (home health aides need 75 hours of training first).
@@ -483,32 +483,90 @@ def hero(C, X, eyebrow, h1, lead):
 </div></section>'''
 
 
-# ---------- /careers: the hub ----------
-def careers_body(C, X):
-    R = C["roles"]
-    c = Cites(C["sources"], X)
-    cards = "".join(job_card(C, X, c, k) for k in by_group_then_pay(R))
-    filters = [("all", "All jobs"), ("entry", "Entry-level"), ("dest", "About $80,000 or more"), ("nodegree", "No college degree"), ("practice", "Practice free on Paskle")]
-    chips = "".join(f'<button type="button" class="fchip" data-filter="{v}" aria-pressed="{"true" if v == "all" else "false"}">{X.e(t)}</button>'
-                    for v, t in filters)
-    body = hero(C, X, "Careers · Massachusetts", "Careers in Massachusetts",
-                "Health care, skilled trades, IT, office, manufacturing and driving jobs: what each one pays, what the work is like, and the steps to get there. Every fact links to its source.") + f'''
+# ---------- /careers: one page to explore every job (map or list), start from where you are ----------
+def reach_attrs(C, rm, fresh, k):
+    """Which starts reach this job: near = by next steps alone, far = with a new program on the way."""
+    near = (from_attr(rm, k, ("near",)) + (" fresh" if k in fresh else "")).strip()
+    self_ = f' data-self="{k}"' if k in STARTS else ""
+    return f' data-key="{k}" data-near="{near}" data-far="{from_attr(rm, k, ("far",))}"{self_}'
 
-<section class="band"><div class="wrap">
-<div class="tools">
-<a class="tool" href="/careers/start"><span class="ti" aria-hidden="true">&#x2192;</span><span><b>{X.e("Find your path")}</b><span>{X.e("Tell us where you're starting and see your next steps, or answer 3 quick questions.")}</span></span></a>
-<a class="tool" href="/careers/map"><span class="ti" aria-hidden="true">&#x2197;</span><span><b>{X.e("Career map")}</b><span>{X.e("See how one job leads to the next, from CNA, home health aide or a driver's license.")}</span></span></a>
+
+def item_attrs(C, rm, fresh, k):
+    """Everything the page's script filters on: field, kind, entry class, practice, and reach."""
+    r = C["roles"][k]
+    return (f' data-group="{r["group"]}" data-kind="{"dest" if r["tier"] == "dest" else "entry"}" data-class="{entry_class(r)}"'
+            f'{" data-practice" if r.get("practice") else ""}' + reach_attrs(C, rm, fresh, k))
+
+
+def mnode(C, X, c, rm, fresh, k):
+    r = C["roles"][k]
+    pr = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
+    near = f' <span class="tag">{X.e("near $80k")}</span>' if r.get("near") else ""
+    ec = entry_class(r)
+    return (f'<li class="mnode"{item_attrs(C, rm, fresh, k)}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
+            f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small>{c.sup(r["pay"]["src"])}</span>'
+            f'<span class="cls cls-{ec}">{X.e(CLASSES[ec][0])}</span>{pr}</li>')
+
+
+def careers_body(C, X):
+    R, rm, fresh = C["roles"], reach(C), fresh_set(C)
+    c = Cites(C["sources"], X)
+    permit_track = next(t for t in C["tracks"] if t["id"] == "permit")
+    doors = [("cna", "I'm a CNA", "The nursing ladder and other health jobs"),
+             ("hha", "I'm a home health aide", "Your steps to CNA, LPN and beyond"),
+             ("license", "I have a driver's license", "Or I'm getting one: driving and the trades"),
+             ("fresh", "I'm starting fresh", "Jobs with no degree or experience needed")]
+    door_html = "".join(f'<button type="button" class="door" data-pick="{v}" aria-pressed="false"><b>{X.e(t)}</b><span>{X.e(s)}</span></button>'
+                        for v, t, s in doors)
+    names = {"cna": X("CNA"), "hha": X("Home health aide"), "license": X("Driver's license"), "fresh": X("Starting fresh")}
+    shows = [("all", "All jobs"), ("entry", "Entry-level"), ("dest", "About $80,000 or more"), ("nodegree", "No college degree"), ("practice", "Practice free on Paskle")]
+    show_chips = "".join(f'<button type="button" class="fchip small" data-filter="{v}" aria-pressed="{"true" if v == "all" else "false"}">{X.e(t)}</button>'
+                         for v, t in shows)
+    lic = (f'<li class="mnode" data-key="license" data-group="driving" data-kind="entry" data-class="A" data-practice data-near="fresh" data-far="" data-self="license">'
+           f'<span class="nm">{X.e("Driver\'s license")}</span>'
+           f'<span class="how">{X.e("Learner\'s permit, then a Class D license")}{c.sup(permit_track["pre_src"])}</span>'
+           f'{practice_link("permit", X.e("Practice free"))}</li>')
+    col1 = mnode(C, X, c, rm, fresh, "cna") + mnode(C, X, c, rm, fresh, "hha") + lic
+    mid = sorted([k for k, r in R.items() if r["tier"] != "dest" and k not in STARTS], key=lambda k: -R[k]["pay"]["median"])
+    dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
+    cards = "".join(job_card(C, X, c, k, extra=reach_attrs(C, rm, fresh, k)) for k in by_group_then_pay(R))
+    body = hero(C, X, "Careers · Massachusetts", "Careers in Massachusetts",
+                "25 jobs in health care, the trades, IT, office work, manufacturing and driving. Pick where you're starting to see where it can lead, what each job pays and what it takes. Every fact links to its source.") + f'''
+
+<section class="band" id="explore"><div class="wrap">
+<h2>{X.e("Where are you starting?")}</h2>
+<div class="doors" role="group" aria-label="{X.e("Start from")}">{door_html}</div>
+<p class="doorlinks"><button type="button" class="linkbtn" data-pick="" aria-pressed="true">{X.e("Show every job")}</button></p>
+
+<details class="finderbox" id="finder"><summary>{X.e("Find your best matches: 3 quick questions")}</summary>
+<p class="muted">{X.e("Nothing is saved or sent. Your answers stay on this page.")}</p>
+{finder_html(C, X, c)}
+</details>
+
+{field_chips(C, X, "data-field")}
+<div class="filters shows" role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{show_chips}</div>
+
+<div class="viewbar">
+<div class="seg" role="group" aria-label="{X.e("View")}"><button type="button" data-view="map" aria-pressed="true">{X.e("Map")}</button><button type="button" data-view="list" aria-pressed="false">{X.e("List")}</button></div>
+{class_key(X)}
 </div>
+<p class="maplegend"><span class="li"><span class="lg solid"></span> {X.e("Next step: builds straight on the job")}</span> <span class="li"><span class="lg dashed"></span> {X.e("Needs a new school program or apprenticeship")}</span></p>
+<p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}" data-count-start="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
+<p class="muted fnone" hidden>{X.e("No jobs match these filters. Try All fields or All jobs.")}</p>
+
+<div class="mapcols" data-view-pane="map">
+<section><h3 class="colh">{X.e("Where you can start")}</h3><ol class="mcol">{col1}</ol></section>
+<section><h3 class="colh">{X.e("Other first jobs")}</h3><ol class="mcol">{"".join(mnode(C, X, c, rm, fresh, k) for k in mid)}</ol></section>
+<section><h3 class="colh">{X.e("Jobs paying about $80,000 or more")}</h3><ol class="mcol">{"".join(mnode(C, X, c, rm, fresh, k) for k in dests)}</ol></section>
+</div>
+<ul class="jobgrid alljobs" data-view-pane="list" hidden>{cards}</ul>
+<p class="muted">{X.e('"Median" means half of the people in that job in Massachusetts earn more and half earn less. New workers usually start lower.')}</p>
 </div></section>
 
-<section class="band alt" id="jobs"><div class="wrap">
-<h2>{X.e("All jobs")}</h2>
-<p class="muted">{X.e('"Median" means half of the people in that job in Massachusetts earn more and half earn less. New workers usually start lower.')}</p>
-<div class="filters" data-filters role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{chips}</div>
-{field_chips(C, X, "data-field")}
-{class_key(X)}
-<p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}"></p>
-<ul class="jobgrid">{cards}</ul>
+<section class="band alt" id="ladders"><div class="wrap">
+<h2>{X.e("Step-by-step ladders")}</h2>
+<p class="muted">{X.e("The exact steps from CNA, home health aide or a driver's license, with what each move takes.")}</p>
+<div class="tracks">{tracks_html(C, X, c)}</div>
 </div></section>
 
 {money_band(C, X, c)}
@@ -518,14 +576,14 @@ def careers_body(C, X):
 
 
 def careers_page(C, d, XS):
-    title = "Careers in Massachusetts: pay, duties and how to get there | Paskle"
-    desc = ("25 careers in Massachusetts, from CNA, pharmacy technician and EMT to RN, HVAC technician, help desk, claims adjuster "
-            "and CNC machinist: pay, duties and the steps to each job, with sources.")
+    title = "Careers in Massachusetts: career map, pay and how to get there | Paskle"
+    desc = ("An interactive map of 25 careers in Massachusetts, from CNA, pharmacy technician and EMT to RN, HVAC technician, help desk "
+            "and claims adjuster. Pick where you're starting and see where it leads, with pay, duties and steps, all sourced.")
     ld = [breadcrumbs([("Paskle", ""), ("Careers", "careers")])]
     return page("careers", title, desc, {code: careers_body(C, XS[code]) for code in LANGS}, d, ld)
 
 
-# ---------- /careers/start: where are you starting? ----------
+# ---------- ladders and the 3-question finder (both on /careers) ----------
 def tracks_html(C, X, c):
     R = C["roles"]
 
@@ -589,107 +647,8 @@ def finder_html(C, X, c):
 <div class="fitres" aria-live="polite">
 <h3 class="fithead" hidden>{X.e("Your best matches")}</h3>
 <ol class="jobgrid fitlist">{items}</ol>
-<p class="muted fitnote" hidden>{X.e("These matches only use your answers and the facts on this site. Open a job to see its full steps, or see every job on the careers page.")} <a href="/careers#jobs">{X.e("All jobs")}</a></p>
+<p class="muted fitnote" hidden>{X.e("These matches only use your answers and the facts on this site. Open a job to see its full steps, or see every job on the careers page.")} <a href="/careers#explore">{X.e("All jobs")}</a></p>
 </div>'''
-
-
-def start_body(C, X):
-    c = Cites(C["sources"], X)
-    doors = [("#from-cna", "I'm a CNA", "See the nursing ladder and the health jobs a CNA can move into."),
-             ("#from-hha", "I'm a home health aide", "Your steps to CNA and LPN."),
-             ("#from-permit", "I'm getting my driver's license", "Driving and trade jobs that start with a license."),
-             ("#finder", "I'm starting fresh", "Answer 3 quick questions and see your best matches.")]
-    door_html = "".join(f'<a class="door" href="{h}"><b>{X.e(t)}</b><span>{X.e(s)}</span></a>' for h, t, s in doors)
-    body = hero(C, X, "Find your path", "Where are you starting?",
-                "Pick the one that fits you. You'll see real next steps, what each one pays in Massachusetts, and what it takes.") + f'''
-
-<section class="band"><div class="wrap">
-<div class="doors">{door_html}</div>
-<p class="more"><a href="/careers/map">{X.e("Prefer a picture? Open the career map")}</a></p>
-</div></section>
-
-<section class="band alt" id="ladders"><div class="wrap">
-<h2>{X.e("If you already have a start")}</h2>
-<p class="muted">{X.e('"Median" means half of the people in that job in Massachusetts earn more and half earn less.')}</p>
-<div class="tracks">{tracks_html(C, X, c)}</div>
-</div></section>
-
-<section class="band" id="finder"><div class="wrap narrow">
-<h2>{X.e("Starting fresh? 3 quick questions")}</h2>
-<p class="muted">{X.e("Nothing is saved or sent. Your answers stay on this page.")}</p>
-{finder_html(C, X, c)}
-</div></section>
-
-{money_band(C, X, c)}
-
-{check_band(C, X, c)}'''
-    return c.finish(body)
-
-
-def start_page(C, d, XS):
-    title = "Find your career path in Massachusetts: from CNA, home health aide or a driver's license | Paskle"
-    desc = ("Where are you starting? See the next steps from CNA, home health aide or a driver's license, or answer 3 quick questions "
-            "to find health, trades, IT, office and other jobs in Massachusetts that fit you.")
-    ld = [breadcrumbs([("Paskle", ""), ("Careers", "careers"), ("Find your path", "careers/start")])]
-    return absolute(page("careers/start", title, desc, {code: start_body(C, XS[code]) for code in LANGS}, d, ld))
-
-
-# ---------- /careers/map ----------
-def map_body(C, X):
-    R, rm, fresh = C["roles"], reach(C), fresh_set(C)
-    c = Cites(C["sources"], X)
-    permit_track = next(t for t in C["tracks"] if t["id"] == "permit")
-
-    def mnode(k):
-        r = R[k]
-        pr = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
-        start = f' data-self="{k}"' if k in STARTS else ""
-        near = f' <span class="tag">{X.e("near $80k")}</span>' if r.get("near") else ""
-        fr = " fresh" if k in fresh else ""
-        ec = entry_class(r)
-        return (f'<li class="mnode" data-group="{r["group"]}" data-near="{from_attr(rm, k, ("near",))}{fr}" data-far="{from_attr(rm, k, ("far",))}"{start}>'
-                f'<a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
-                f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small>{c.sup(r["pay"]["src"])}</span>'
-                f'<span class="cls cls-{ec}">{X.e(CLASSES[ec][0])}</span>{pr}</li>')
-
-    lic_name, lic_how = X.e("Driver's license"), X.e("Learner's permit, then a Class D license")
-    lic = (f'<li class="mnode" data-group="driving" data-near="fresh" data-far="" data-self="license"><span class="nm">{lic_name}</span>'
-           f'<span class="how">{lic_how}{c.sup(permit_track["pre_src"])}</span>'
-           f'{practice_link("permit", X.e("Practice free"))}</li>')
-    col1 = mnode("cna") + mnode("hha") + lic
-    mid = sorted([k for k, r in R.items() if r["tier"] != "dest" and k not in STARTS], key=lambda k: -R[k]["pay"]["median"])
-    dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
-    picks = [("cna", "CNA"), ("hha", "Home health aide"), ("license", "Driver's license"), ("fresh", "Starting fresh"), ("", "Show all")]
-    chips = "".join(f'<button type="button" class="fchip" data-pick="{v}" aria-pressed="{"true" if not v else "false"}">{X.e(t)}</button>'
-                    for v, t in picks)
-    names = {v: X(t) for v, t in picks if v}
-    body = hero(C, X, "Career map · Massachusetts", "How one job leads to the next",
-                "Pick where you're starting to light up every job it can lead to. Open any job for its steps, pay and sources.") + f'''
-
-<section class="band"><div class="wrap">
-<div class="filters" data-map role="group" aria-label="{X.e("Start from")}">
-<span class="flabel">{X.e("Start from:")}</span>{chips}</div>
-{field_chips(C, X, "data-mfield")}
-<p class="maplegend"><span class="li"><span class="lg solid"></span> {X.e("Next step: builds straight on the job")}</span> <span class="li"><span class="lg dashed"></span> {X.e("Needs a new school program or apprenticeship")}</span></p>
-<p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
-<div class="mapcols">
-<section><h2 class="colh">{X.e("Where you can start")}</h2><ol class="mcol">{col1}</ol></section>
-<section><h2 class="colh">{X.e("Other first jobs")}</h2><ol class="mcol">{"".join(mnode(k) for k in mid)}</ol></section>
-<section><h2 class="colh">{X.e("Jobs paying about $80,000 or more")}</h2><ol class="mcol">{"".join(mnode(k) for k in dests)}</ol></section>
-</div>
-<p class="more"><a href="/careers/start#ladders">{X.e("See the step-by-step ladders")}</a></p>
-</div></section>
-
-{check_band(C, X, c)}'''
-    return c.finish(body)
-
-
-def map_page(C, d, XS):
-    title = "Career map: how CNA, home health aide and a driver's license lead to $80k+ jobs in Massachusetts | Paskle"
-    desc = ("An interactive map of 25 careers in Massachusetts: pick CNA, home health aide, a driver's license or starting fresh "
-            "and see every job it can lead to, which ones need a new program, and median pay with sources.")
-    ld = [breadcrumbs([("Paskle", ""), ("Careers", "careers"), ("Career map", "careers/map")])]
-    return absolute(page("careers/map", title, desc, {code: map_body(C, XS[code]) for code in LANGS}, d, ld))
 
 
 # ---------- one page per job ----------
@@ -753,7 +712,7 @@ def role_body(C, k, X):
     more = [j for j in sorted(ORDER, key=lambda j: -R[j]["pay"]["median"])
             if j != k and j not in related and j not in came and j not in went and R[j]["tier"] == "dest"][:max(0, 6 - len(related))]
     related_html = (f'<h2>{X.e("Related careers")}</h2><ul class="joblist cols">{job_links(related + more)}</ul>'
-                    f'<p class="more"><a href="/careers/map">{X.e("See the full career map")}</a></p>')
+                    f'<p class="more"><a href="/careers?job={k}#explore">{X.e("See this job on the career map")}</a></p>')
 
     cta = ""
     if r.get("practice"):
@@ -784,6 +743,7 @@ def role_body(C, k, X):
 <h1>{esc(job_h1)}</h1>
 <p class="lead">{intro}</p>
 <p class="note">{X.e("Pay: Bureau of Labor Statistics, May 2025 · Facts checked {date}", date=X.date(C["as_of"]))}</p>
+<p class="maplink"><a href="/careers?job={k}#explore">{X.e("See this job on the career map")}</a></p>
 </div></section>
 <article class="band"><div class="wrap narrow prose">
 <div class="glance"><h2>{X.e("{job} at a glance", job=esc(X(plain)))}</h2><dl>{"".join(facts)}</dl></div>
@@ -897,7 +857,7 @@ def article_body(C, frag, X, title):
     if errs:
         fail(errs)
     body = f'''<section class="hero slim"><div class="wrap narrow">
-<p class="eyebrow"><a href="/careers">{X.e("Career map")}</a> · {X.e("Guide")}</p>
+<p class="eyebrow"><a href="/careers">{X.e("Careers")}</a> · {X.e("Guide")}</p>
 <h1>{X.e(title)}</h1>
 <p class="note">{X.e("Updated {date}", date=X.date(C["as_of"]))}</p>
 </div></section>
@@ -926,7 +886,7 @@ def update_sitemap(C):
     if anchor not in s:
         fail(["sitemap.xml: could not find the /careers entry to add job pages after"])
     add = "".join(f'\n  <url><loc>{mp.SITE}careers/{s}</loc><lastmod>{C["as_of"]}</lastmod></url>'
-                  for s in ["start", "map"] + [C["roles"][k]["slug"] for k in ORDER])
+                  for s in [C["roles"][k]["slug"] for k in ORDER])
     open(p, "w", encoding="utf-8").write(s.replace(anchor, anchor + add, 1))
 
 
@@ -940,8 +900,7 @@ def main():
     D = mp.load_data()
     d = mp.build_dict(D)
     out = {"careers.html": careers_page(C, d, XS),
-           os.path.join(ROLE_DIR, "start.html"): start_page(C, d, XS),
-           os.path.join(ROLE_DIR, "map.html"): map_page(C, d, XS)}
+}
     for slug, frag, title, desc in ARTICLES:
         out[slug + ".html"] = article_page(C, d, slug, frag, title, desc, XS)
     for k in ORDER:

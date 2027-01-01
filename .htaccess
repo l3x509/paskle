@@ -5,9 +5,11 @@ RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Clean addresses: /app is the web app; /permit, /cna and /hha are the exam pages people share;
-# /careers is the career map and /cna-to-lpn-massachusetts is a guide.
+# /careers is the careers page with the career map, and /cna-to-lpn-massachusetts is a guide.
 RewriteRule ^(app|permit|cna|hha|careers|cna-to-lpn-massachusetts)/$ /$1 [R=301,L]
 RewriteRule ^(app|permit|cna|hha|careers|cna-to-lpn-massachusetts)$ $1.html [L]
+# /careers/start and /careers/map were merged into /careers (January 2027).
+RewriteRule ^careers/(start|map)/?$ /careers#explore [R=301,NE,L]
 # One guide per job: /careers/registered-nurse is served from career-pages/registered-nurse.html.
 RewriteRule ^careers/([a-z0-9-]+)/$ /careers/$1 [R=301,L]
 RewriteRule ^careers/([a-z0-9-]+)$ career-pages/$1.html [L]

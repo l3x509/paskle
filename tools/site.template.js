@@ -149,65 +149,71 @@
     var t = el.getAttribute("data-count") || "";
     el.textContent = t.replace("{n}", n).replace("{t}", extra && extra.t != null ? extra.t : "").replace("{start}", extra && extra.start || "");
   }
-  function pressed(box, attr) {
-    var b = box && box.querySelector("[" + attr + "][aria-pressed=true]");
-    return b ? b.getAttribute(attr) : "";
-  }
-  function press(box, attr, v) {
-    if (box) box.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute(attr) === v ? "true" : "false"); });
-  }
-  function filterJobs(v, field) {
-    var box = document.querySelector("[data-filters]");
-    if (!box) return;
-    var wrap = box.parentNode;
-    if (v != null) press(box, "data-filter", v); else v = pressed(box, "data-filter") || "all";
-    if (field != null) press(wrap, "data-field", field); else field = pressed(wrap, "data-field");
-    var cards = document.querySelectorAll(".jobgrid:not(.fitlist) .jobcard"), n = 0;
-    cards.forEach(function (c) {
-      var ok = v === "all" || (v === "practice" ? c.hasAttribute("data-practice") :
-               v === "nodegree" ? "ABC".indexOf(c.dataset.class) > -1 : c.dataset.kind === v);
-      if (field && c.dataset.group !== field) ok = false;
-      c.hidden = !ok; if (ok) n++;
+  // /careers: one state drives the doors, the filters, the map and the list, and survives a language switch.
+  var CS = { pick: "", field: "", show: "all", view: "map", job: "" };
+  (function () {
+    var f = q.get("from"), g = q.get("field"), v = q.get("view"), j = q.get("job");
+    if (/^(cna|hha|license|fresh)$/.test(f || "")) CS.pick = f;
+    if (/^[a-z]+$/.test(g || "")) CS.field = g;
+    if (v === "list") CS.view = "list";
+    if (/^[a-z]+$/.test(j || "")) CS.job = j;
+  })();
+  function press(attr, v) {
+    document.querySelectorAll("[" + attr + "]").forEach(function (b) {
+      if (b.closest(".finder")) return;
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === v ? "true" : "false");
     });
-    fill(document.querySelector("#jobs .fcount"), n, { t: cards.length });
   }
-  function pickMap(v, field) {
-    var box = document.querySelector("[data-map]");
-    if (!box) return;
-    var wrap = box.parentNode, cols = wrap.querySelector(".mapcols"), out = wrap.querySelector(".fcount");
-    if (v != null) press(box, "data-pick", v); else v = pressed(box, "data-pick");
-    if (field != null) press(wrap, "data-mfield", field); else field = pressed(wrap, "data-mfield");
-    var n = 0, m = 0, has = function (s, x) { return (" " + (s || "") + " ").indexOf(" " + x + " ") > -1; };
-    cols.classList.toggle("picked", !!v);
-    cols.querySelectorAll(".mnode").forEach(function (el) {
-      var shown = !field || el.dataset.group === field;
-      el.hidden = !shown;
-      var hit = !!v && has(el.dataset.near, v), far = !!v && !hit && has(el.dataset.far, v);
-      el.classList.toggle("hit", hit);
-      el.classList.toggle("far", far);
-      el.classList.toggle("self", !!v && el.dataset.self === v);
-      if (shown && hit) n++;
-      if (shown && far) m++;
+  function has(s, x) { return (" " + (s || "") + " ").indexOf(" " + x + " ") > -1; }
+  function careersInit() {
+    var ex = document.getElementById("explore");
+    if (!ex || !ex.querySelector("[data-view-pane]")) return;
+    press("data-pick", CS.pick); press("data-field", CS.field); press("data-filter", CS.show); press("data-view", CS.view);
+    var v = CS.pick, n = 0, m = 0, shown = 0, total = 0;
+    var mapPane = ex.querySelector('[data-view-pane="map"]'), listPane = ex.querySelector('[data-view-pane="list"]');
+    mapPane.hidden = CS.view !== "map"; listPane.hidden = CS.view !== "list";
+    ex.querySelector(".maplegend").hidden = !v || CS.view !== "map";
+    [mapPane, listPane].forEach(function (pane) { pane.classList.toggle("picked", !!v); });
+    var seen = {};
+    ex.querySelectorAll('[data-view-pane] .mnode, [data-view-pane] .jobcard').forEach(function (el) {
+      var inList = !!el.closest('[data-view-pane="list"]'), k = el.dataset.key, d = el.dataset;
+      var ok = (!CS.field || d.group === CS.field) &&
+               (CS.show === "all" || (CS.show === "practice" ? el.hasAttribute("data-practice") :
+                CS.show === "nodegree" ? "ABC".indexOf(d.class) > -1 : d.kind === CS.show));
+      var hit = !!v && has(d.near, v), far = !!v && !hit && has(d.far, v), self = !!v && d.self === v;
+      // The list keeps only the jobs a chosen start leads to; the map keeps every job and dims the rest.
+      if (inList && v && !hit && !far && !self) ok = false;
+      el.hidden = !ok;
+      el.classList.toggle("hit", hit); el.classList.toggle("far", far); el.classList.toggle("self", self);
+      el.classList.toggle("focus", !!CS.job && k === CS.job);
+      if (inList === (CS.view === "list") && k !== "license" && !seen[k]) {
+        seen[k] = 1; total++;
+        if (ok) { shown++; if (hit) n++; if (far) m++; }
+      }
     });
-    cols.querySelectorAll("section").forEach(function (sec) {
-      sec.hidden = !sec.querySelector(".mnode:not([hidden])");
-    });
-    var names = {};
+    mapPane.querySelectorAll("section").forEach(function (sec) { sec.hidden = !sec.querySelector(".mnode:not([hidden])"); });
+    var out = ex.querySelector(".fcount"), names = {};
     try { names = JSON.parse(out.getAttribute("data-names") || "{}"); } catch (e) {}
     if (v === "fresh") out.textContent = (out.getAttribute("data-count-fresh") || "").replace("{n}", n);
-    else if (v) out.textContent = (out.getAttribute("data-count") || "").replace("{start}", names[v] || v).replace("{n}", n).replace("{m}", m);
-    else out.textContent = "";
+    else if (v) out.textContent = (out.getAttribute("data-count-start") || "").replace("{start}", names[v] || v).replace("{n}", n).replace("{m}", m);
+    else out.textContent = (out.getAttribute("data-count") || "").replace("{n}", shown).replace("{t}", total);
+    ex.querySelector(".fnone").hidden = shown > 0;
   }
-  function careersInit() { filterJobs("all", ""); pickMap("", ""); }
   document.addEventListener("click", function (e) {
-    var f = e.target.closest("[data-filter]");
-    if (f) { filterJobs(f.dataset.filter, null); return; }
-    var g = e.target.closest("[data-field]");
-    if (g) { filterJobs(null, g.dataset.field); return; }
-    var p = e.target.closest("[data-pick]");
-    if (p) { pickMap(p.dataset.pick, ""); count("map_pick", p.dataset.pick || "all"); return; }
-    var h = e.target.closest("[data-mfield]");
-    if (h) { pickMap(null, h.dataset.mfield); }
+    var b = e.target.closest("[data-pick],[data-field],[data-filter],[data-view],[data-open-finder]");
+    if (!b || b.closest(".finder")) return;
+    if (b.hasAttribute("data-open-finder")) { var fb = document.getElementById("finder"); if (fb) fb.open = true; return; }
+    if (b.hasAttribute("data-pick")) {
+      CS.pick = b.dataset.pick; CS.field = ""; CS.show = "all"; CS.job = "";
+      count("map_pick", CS.pick || "all");
+    } else if (b.hasAttribute("data-field")) CS.field = b.dataset.field;
+    else if (b.hasAttribute("data-filter")) CS.show = b.dataset.filter;
+    else if (b.hasAttribute("data-view")) { CS.view = b.dataset.view; count("careers_view", CS.view); }
+    careersInit();
+    if (b.classList.contains("door")) {
+      var fc = document.querySelector("#explore .fcount");
+      if (fc && fc.getBoundingClientRect().top > innerHeight * 0.8) fc.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   });
   document.addEventListener("change", function (e) {
     var fm = e.target.closest && e.target.closest("[data-finder]");
@@ -251,6 +257,10 @@
   apply();
   careersInit();
   openSource(location.hash);
+  if (CS.job) {
+    var fj = document.querySelector('[data-view-pane="map"] .mnode.focus');
+    if (fj) setTimeout(function () { fj.scrollIntoView({ block: "center" }); }, 60);
+  }
   // Clean the address after reading a shared link's language.
   if (q.has("lang")) { q.delete("lang"); try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {} }
 

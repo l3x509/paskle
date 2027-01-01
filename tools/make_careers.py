@@ -148,10 +148,68 @@ def check(C):
     return errs
 
 
+# ---------- languages ----------
+LANGS = ["en", "ht", "fr", "es"]
+TR_DIR = os.path.join(ROOT, "content", "careers", "tr")
+MONTHS = {
+    "en": "January February March April May June July August September October November December".split(),
+    "ht": "janvye fevriye mas avril me jen jiyè out septanm oktòb novanm desanm".split(),
+    "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+}
+
+
+class Lang:
+    """Text for one language. English is the key; ht/fr/es come from content/careers/tr/<lang>.json.
+    A missing translation is recorded, and the build stops with the list (see main)."""
+    missing = {}
+
+    def __init__(self, code, table):
+        self.code, self.table = code, table
+
+    def __call__(self, s, **kw):
+        if self.code == "en":
+            out = s
+        else:
+            out = self.table.get(s)
+            if out is None:
+                Lang.missing.setdefault(self.code, set()).add(s)
+                out = s
+        return out.format(**kw) if kw else out
+
+    def e(self, s, **kw):
+        """Translated and HTML-escaped (placeholders are filled after escaping, so pass escaped values)."""
+        return esc(self(s)).format(**kw) if kw else esc(self(s))
+
+    def money(self, n):
+        if self.code == "fr":
+            return "{:,}".format(n).replace(",", "\u202f") + "\u00a0$"
+        return "${:,}".format(n)
+
+    def date(self, iso):
+        d = datetime.date.fromisoformat(iso)
+        m = MONTHS[self.code][d.month - 1]
+        if self.code == "en":
+            return f"{m} {d.day}, {d.year}"
+        if self.code == "fr":
+            return f"{'1er' if d.day == 1 else d.day} {m} {d.year}"
+        if self.code == "ht":
+            return f"{'1ye' if d.day == 1 else d.day} {m} {d.year}"
+        return f"{d.day} de {m} de {d.year}"
+
+
+def load_langs():
+    out = {"en": Lang("en", {})}
+    for code in LANGS[1:]:
+        p = os.path.join(TR_DIR, code + ".json")
+        out[code] = Lang(code, json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {})
+    return out
+
+
 class Cites:
     """Numbers sources in the order a page first cites them."""
-    def __init__(self, S):
-        self.S, self.order = S, []
+    def __init__(self, S, X):
+        self.S, self.X, self.order = S, X, []
 
     def n(self, k):
         if k not in self.order:
@@ -178,29 +236,24 @@ class Cites:
         self.order = [self.order[old - 1] for old in seen]
         html = re.sub(r'href="#src-(\d+)"( title="[^"]*")?>\d+<',
                       lambda m: f'href="#src-{new[int(m.group(1))]}"{m.group(2) or ""}>{new[int(m.group(1))]}<', html)
-        # a citation like [4,3] now reads [3,4]
-        def sort_sup(m):
-            links = re.findall(r'<a href="#src-(\d+)"[^>]*>\d+</a>', m.group(1))
-            parts = dict(zip(links, re.findall(r'<a href="#src-\d+"[^>]*>\d+</a>', m.group(1))))
+
+        def sort_sup(m):  # a citation like [4,3] now reads [3,4]
+            parts = dict(zip(re.findall(r'<a href="#src-(\d+)"', m.group(1)), re.findall(r'<a href="#src-\d+"[^>]*>\d+</a>', m.group(1))))
             return '<sup class="ref">[' + ",".join(parts[n] for n in sorted(parts, key=int)) + "]</sup>"
         html = re.sub(r'<sup class="ref">\[(.*?)\]</sup>', sort_sup, html)
         return html.replace("<!--SOURCES-->", self._box(), 1)
 
     def _box(self):
         """All sources, folded away until someone opens the box or clicks a citation."""
-        lead = self.lead
+        X = self.X
         items = []
         for i, k in enumerate(self.order, 1):
             s = self.S[k]
-            items.append(f'<li id="src-{i}"><a href="{esc(s["url"])}" rel="noopener">{esc(s["t"])}</a> <span class="pub">{esc(s["pub"])}. Checked {fmt_date(s["checked"])}.</span></li>')
-        lead = f"<p>{lead}</p>" if lead else ""
-        return (f'<details class="srcbox" id="sources"><summary>Sources ({len(items)})</summary>'
+            items.append(f'<li id="src-{i}"><a href="{esc(s["url"])}" rel="noopener">{esc(s["t"])}</a> '
+                         f'<span class="pub">{esc(s["pub"])}. {X.e("Checked {date}.", date=X.date(s["checked"]))}</span></li>')
+        lead = f"<p>{self.lead}</p>" if self.lead else ""
+        return (f'<details class="srcbox" id="sources"><summary>{X.e("Sources ({n})", n=len(items))}</summary>'
                 f'{lead}<ol class="srcs">{"".join(items)}</ol></details>')
-
-
-def fmt_date(iso):
-    d = datetime.date.fromisoformat(iso)
-    return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
 
 
 def absolute(html):
@@ -209,11 +262,14 @@ def absolute(html):
     return re.sub(r'(href|src)="(?!https?:|/|#|mailto:|data:)([^"]*)"', r'\1="/\2"', html)
 
 
-def page(slug, title, desc, body, d, ld=None):
+def page(slug, title, desc, bodies, d, ld=None):
+    """English goes in <main>, where search engines read it. The other languages ride along in <template>s,
+    and site.js swaps one in when someone picks that language."""
     head = mp.head(slug, title, desc, mp.SITE + slug)
     if ld:
         head = head.replace("</head>", "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld) + "</head>", 1)
-    return head + mp.header(d) + "<main>\n" + body + "\n</main>\n" + mp.footer(d)
+    tpls = "".join(f'<template data-lang="{code}">\n{bodies[code]}\n</template>\n' for code in LANGS[1:])
+    return head + mp.header(d) + '<main data-swap>\n' + bodies["en"] + "\n</main>\n" + tpls + mp.footer(d)
 
 
 def breadcrumbs(items):
@@ -222,329 +278,352 @@ def breadcrumbs(items):
                                 for i, (n, u) in enumerate(items, 1)]}
 
 
-def ennote(d):
-    return f'<p class="ennote" data-ennote hidden {mp.T(d,"en_only")}</p>'
-
-
 def url(r):
     return "/careers/" + r["slug"]
 
 
-def practice_link(code, label="Practice free", cls="mini"):
+def practice_link(code, label, cls="mini"):
     return f' <a class="{cls}" data-app="{code}" href="/app?exam={code}">{label}</a>'
 
 
 CHECK_NOTE = ("Pay comes from the Bureau of Labor Statistics' May 2025 survey for Massachusetts, and we only publish a figure "
               "when two separate sources show the same number. Duties, education and licensing rules come from the Bureau of "
-              "Labor Statistics and Massachusetts agencies and laws. Spot a mistake? Email "
-              '<a href="mailto:support@paskleapp.com">support@paskleapp.com</a>.')
+              "Labor Statistics and Massachusetts agencies and laws. Spot a mistake? Email {email}.")
+EMAIL = '<a href="mailto:support@paskleapp.com">support@paskleapp.com</a>'
 
 
-# ---------- the career map ----------
-def careers_page(C, d):
-    S, R = C["sources"], C["roles"]
-    c = Cites(S)
-    dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
-
-    def pay(k, what="median"):
-        return money(R[k]["pay"][what])
-
-    def node(k, cls="node"):
-        r = R[k]
-        practice = practice_link(r["practice"]) if r.get("practice") else ""
-        return (f'<li class="{cls}"><a class="nm" href="{url(r)}">{esc(r["name"])}</a>'
-                f'<span class="pay">{pay(k)} <small>median</small></span>{c.sup(r["pay"]["src"])}{practice}</li>')
-
-    tracks = []
-    for t in C["tracks"]:
-        lis = []
-        for p in t.get("pre", []):
-            pr = practice_link(p["practice"]) if p.get("practice") else ""
-            if lis:
-                lis.append('<li class="step short" aria-hidden="true"></li>')
-            lis.append(f'<li class="node pre"><span class="nm">{esc(p["label"])}</span><span class="how">{esc(p["note"])}</span>{pr}</li>')
-        if t.get("pre"):
-            lis[-1] = lis[-1].replace("</li>", c.sup(t["pre_src"]) + "</li>")
-            lis.append(f'<li class="step"><span class="how">{esc(R[t["start"]]["needs"])}{c.sup(R[t["start"]]["needs_src"])}</span></li>')
-            lis.append(node(t["start"]))
-        else:
-            lis.append(node(t["start"], "node start"))
-        for st in t["steps"]:
-            lis.append(f'<li class="step"><span class="how">{esc(st["how"])}{c.sup(st["src"])}</span></li>')
-            lis.append(node(st["to"], "node goal" if R[st["to"]]["tier"] == "dest" else "node"))
-        br = ""
-        if t["branches"]:
-            chips = "".join(f'<a class="chip" href="{url(R[b])}">{esc(R[b]["name"])} <b>{pay(b)}</b></a>'
-                            for b in sorted(t["branches"], key=lambda b: -R[b]["pay"]["median"]))
-            br = f'<div class="branches"><p>{esc(t["branch_note"])}{c.sup(t["branch_src"])}</p><div class="chips">{chips}</div></div>'
-        tracks.append(f'<article class="track" id="from-{t["id"]}"><h3>{esc(t["title"])}</h3><ol class="ladder">{"".join(lis)}</ol>{br}</article>')
-
-    rows = []
-    for k in dests:
-        r = R[k]
-        near = ' <span class="tag">near $80k</span>' if r.get("near") else ""
-        rows.append(f'<tr><th scope="row"><a href="{url(r)}">{esc(r["name"])}</a>{near}</th><td class="num">{pay(k)}</td>'
-                    f'<td class="num">{pay(k, "p10")}</td><td>{esc(r["edu"])}</td></tr>')
-    table = ('<div class="tablewrap"><table class="paytable"><caption>Massachusetts pay, May 2025. Open a job for its full guide and sources.</caption>'
-             '<thead><tr><th scope="col">Job</th><th scope="col">Median pay</th><th scope="col">Lowest-paid 10% earn under</th><th scope="col">Typical education to start</th></tr></thead>'
-             f'<tbody>{"".join(rows)}</tbody></table></div>')
-
-    cards = []
-    for k in dests + ["phleb", "truck", "cna", "hha"]:
-        r = R[k]
-        p = r["pay"]
-        line = f'Median {money(p["median"])} · lowest-paid 10% under {money(p["p10"])}'
-        if "p75" in p:
-            line += f' · top quarter over {money(p["p75"])}'
-        dl = [f'<dt>Pay in Massachusetts</dt><dd>{line}{c.sup(p["src"])}</dd>']
-        if r.get("edu"):
-            dl.append(f'<dt>Typical education</dt><dd>{esc(r["edu"])}{c.sup(r["edu_src"])}</dd>')
-        if r.get("time"):
-            dl.append(f'<dt>How long</dt><dd>{esc(r["time"])}{c.sup(r["time_src"])}</dd>')
-        dl.append(f'<dt>What it takes</dt><dd>{esc(r["needs"])}{c.sup(r["needs_src"])}</dd>')
-        cards.append(f'<article class="role" id="{k}"><h3><a href="{url(r)}">{esc(r["name"])}</a></h3><dl>{"".join(dl)}</dl>'
-                     f'<p><a class="btn small ghost" href="{url(r)}">Full guide: duties, steps and pay</a></p></article>')
-
-    money_cards = "".join(f'<div class="feat"><h3>{esc(m["name"])}</h3><p>{esc(m["text"])}{c.sup(m["src"])}</p></div>' for m in C["money"])
-    as_of = fmt_date(C["as_of"])
-    body = f'''<section class="hero slim"><div class="wrap">
-<p class="eyebrow">Career map · Massachusetts</p>
-<h1>Where a CNA, home health aide or driver's license can take you</h1>
-<p class="lead">Real next steps toward jobs that pay about $80,000 to $110,000 a year in Massachusetts, and what each one takes. Every number links to its source.</p>
-<p class="note">Pay: Bureau of Labor Statistics, May 2025 · Facts checked {as_of}</p>
-{ennote(d)}
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>Start where you are</h2>
-<p class="muted">"Median" means half of the people in that job in Massachusetts earn more and half earn less.</p>
-<div class="tracks">{"".join(tracks)}</div>
-</div></section>
-
-<section class="band alt" id="jobs"><div class="wrap">
-<h2>Jobs paying about $80,000 or more</h2>
-<p class="muted">Sorted by median pay. New workers usually start lower, closer to the lowest-paid 10%.</p>
-{table}
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>What each job takes</h2>
-<div class="roles">{"".join(cards)}</div>
-</div></section>
-
-<section class="band alt" id="money"><div class="wrap">
-<h2>Help paying for training</h2>
-<div class="feats">{money_cards}</div>
-<p class="more"><a href="/cna-to-lpn-massachusetts">Read the step-by-step guide: CNA to LPN in Massachusetts</a></p>
-</div></section>
-
-<section class="band" id="how-we-check"><div class="wrap narrow">
-<h2>How we check these facts</h2>
-<p>{CHECK_NOTE} We re-check every source at least once a year.</p>
-<p class="muted">Paskle is an independent study tool. This map is general information, not career, legal or financial advice. Confirm details with schools and licensing boards before you enroll.</p>
-{c.box()}
-</div></section>'''
-    title = "Career map: CNA, HHA and driver's permit to $80k+ jobs in Massachusetts | Paskle"
-    desc = "Where a CNA, home health aide or driver's license can lead in Massachusetts: LPN, RN, respiratory therapist, X-ray and MRI tech, dental hygienist, plumber and more, with pay and requirements from official sources."
-    ld = [breadcrumbs([("Paskle", ""), ("Career map", "careers")])]
-    return page("careers", title, desc, c.finish(body), d, ld)
-
-
-# ---------- one page per job ----------
 def an(word):
     """'an' before a vowel sound: an LPN, an RN, an MRI technologist, an electrician."""
     return "an" if word[0].lower() in "aeiou" or word.split()[0] in ("LPN", "RN", "MRI") else "a"
 
 
-def role_page(C, d, k):
+def plain_name(r):
+    return re.sub(r" \([^)]*\)", "", r["name"])            # "Radiologic (X-ray) technologist" -> "Radiologic technologist"
+
+
+def lower_name(r):
+    p = plain_name(r)
+    return p if p[1:2].isupper() else p[0].lower() + p[1:]   # keep "MRI", lower "Registered"
+
+
+# ---------- the career map ----------
+def careers_body(C, X):
+    S, R = C["sources"], C["roles"]
+    c = Cites(S, X)
+    dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
+
+    def pay(k, what="median"):
+        return X.money(R[k]["pay"][what])
+
+    def node(k, cls="node"):
+        r = R[k]
+        practice = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
+        return (f'<li class="{cls}"><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>'
+                f'<span class="pay">{pay(k)} <small>{X.e("median")}</small></span>{c.sup(r["pay"]["src"])}{practice}</li>')
+
+    tracks = []
+    for t in C["tracks"]:
+        lis = []
+        for p in t.get("pre", []):
+            pr = practice_link(p["practice"], X.e("Practice free")) if p.get("practice") else ""
+            if lis:
+                lis.append('<li class="step short" aria-hidden="true"></li>')
+            lis.append(f'<li class="node pre"><span class="nm">{X.e(p["label"])}</span><span class="how">{X.e(p["note"])}</span>{pr}</li>')
+        if t.get("pre"):
+            lis[-1] = lis[-1].replace("</li>", c.sup(t["pre_src"]) + "</li>")
+            lis.append(f'<li class="step"><span class="how">{X.e(R[t["start"]]["needs"])}{c.sup(R[t["start"]]["needs_src"])}</span></li>')
+            lis.append(node(t["start"]))
+        else:
+            lis.append(node(t["start"], "node start"))
+        for st in t["steps"]:
+            lis.append(f'<li class="step"><span class="how">{X.e(st["how"])}{c.sup(st["src"])}</span></li>')
+            lis.append(node(st["to"], "node goal" if R[st["to"]]["tier"] == "dest" else "node"))
+        br = ""
+        if t["branches"]:
+            chips = "".join(f'<a class="chip" href="{url(R[b])}">{X.e(R[b]["name"])} <b>{pay(b)}</b></a>'
+                            for b in sorted(t["branches"], key=lambda b: -R[b]["pay"]["median"]))
+            br = f'<div class="branches"><p>{X.e(t["branch_note"])}{c.sup(t["branch_src"])}</p><div class="chips">{chips}</div></div>'
+        tracks.append(f'<article class="track" id="from-{t["id"]}"><h3>{X.e(t["title"])}</h3><ol class="ladder">{"".join(lis)}</ol>{br}</article>')
+
+    rows = []
+    for k in dests:
+        r = R[k]
+        near = f' <span class="tag">{X.e("near $80k")}</span>' if r.get("near") else ""
+        rows.append(f'<tr><th scope="row"><a href="{url(r)}">{X.e(r["name"])}</a>{near}</th><td class="num">{pay(k)}</td>'
+                    f'<td class="num">{pay(k, "p10")}</td><td>{X.e(r["edu"])}</td></tr>')
+    heads = "".join(f'<th scope="col">{X.e(h)}</th>' for h in ("Job", "Median pay", "Lowest-paid 10% earn under", "Typical education to start"))
+    table = (f'<div class="tablewrap"><table class="paytable"><caption>{X.e("Massachusetts pay, May 2025. Open a job for its full guide and sources.")}</caption>'
+             f'<thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+    cards = []
+    for k in dests + ["phleb", "truck", "cna", "hha"]:
+        r = R[k]
+        p = r["pay"]
+        line = X.e("Median {m} · lowest-paid 10% under {p10}", m=X.money(p["median"]), p10=X.money(p["p10"]))
+        if "p75" in p:
+            line += X.e(" · top quarter over {p75}", p75=X.money(p["p75"]))
+        dl = [f'<dt>{X.e("Pay in Massachusetts")}</dt><dd>{line}{c.sup(p["src"])}</dd>']
+        if r.get("edu"):
+            dl.append(f'<dt>{X.e("Typical education")}</dt><dd>{X.e(r["edu"])}{c.sup(r["edu_src"])}</dd>')
+        if r.get("time"):
+            dl.append(f'<dt>{X.e("How long")}</dt><dd>{X.e(r["time"])}{c.sup(r["time_src"])}</dd>')
+        dl.append(f'<dt>{X.e("What it takes")}</dt><dd>{X.e(r["needs"])}{c.sup(r["needs_src"])}</dd>')
+        cards.append(f'<article class="role" id="{k}"><h3><a href="{url(r)}">{X.e(r["name"])}</a></h3><dl>{"".join(dl)}</dl>'
+                     f'<p><a class="btn small ghost" href="{url(r)}">{X.e("Full guide: duties, steps and pay")}</a></p></article>')
+
+    money_cards = "".join(f'<div class="feat"><h3>{X.e(m["name"])}</h3><p>{X.e(m["text"])}{c.sup(m["src"])}</p></div>' for m in C["money"])
+    body = f'''<section class="hero slim"><div class="wrap">
+<p class="eyebrow">{X.e("Career map · Massachusetts")}</p>
+<h1>{X.e("Where a CNA, home health aide or driver's license can take you")}</h1>
+<p class="lead">{X.e("Real next steps toward jobs that pay about $80,000 to $110,000 a year in Massachusetts, and what each one takes. Every number links to its source.")}</p>
+<p class="note">{X.e("Pay: Bureau of Labor Statistics, May 2025 · Facts checked {date}", date=X.date(C["as_of"]))}</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>{X.e("Start where you are")}</h2>
+<p class="muted">{X.e('"Median" means half of the people in that job in Massachusetts earn more and half earn less.')}</p>
+<div class="tracks">{"".join(tracks)}</div>
+</div></section>
+
+<section class="band alt" id="jobs"><div class="wrap">
+<h2>{X.e("Jobs paying about $80,000 or more")}</h2>
+<p class="muted">{X.e("Sorted by median pay. New workers usually start lower, closer to the lowest-paid 10%.")}</p>
+{table}
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>{X.e("What each job takes")}</h2>
+<div class="roles">{"".join(cards)}</div>
+</div></section>
+
+<section class="band alt" id="money"><div class="wrap">
+<h2>{X.e("Help paying for training")}</h2>
+<div class="feats">{money_cards}</div>
+<p class="more"><a href="/cna-to-lpn-massachusetts">{X.e("Read the step-by-step guide: CNA to LPN in Massachusetts")}</a></p>
+</div></section>
+
+<section class="band" id="how-we-check"><div class="wrap narrow">
+<h2>{X.e("How we check these facts")}</h2>
+<p>{X.e(CHECK_NOTE, email=EMAIL)} {X.e("We re-check every source at least once a year.")}</p>
+<p class="muted">{X.e("Paskle is an independent study tool. This map is general information, not career, legal or financial advice. Confirm details with schools and licensing boards before you enroll.")}</p>
+{c.box()}
+</div></section>'''
+    return c.finish(body)
+
+
+def careers_page(C, d, XS):
+    title = "Career map: CNA, HHA and driver's permit to $80k+ jobs in Massachusetts | Paskle"
+    desc = "Where a CNA, home health aide or driver's license can lead in Massachusetts: LPN, RN, respiratory therapist, X-ray and MRI tech, dental hygienist, plumber and more, with pay and requirements from official sources."
+    ld = [breadcrumbs([("Paskle", ""), ("Career map", "careers")])]
+    return page("careers", title, desc, {code: careers_body(C, XS[code]) for code in LANGS}, d, ld)
+
+
+# ---------- one page per job ----------
+def role_body(C, k, X):
     S, R = C["sources"], C["roles"]
     r, p = R[k], R[k]["pay"]
-    c = Cites(S)
-    name, short = r["name"], r["short"]
-    art = an(short)
-    plain = re.sub(r" \([^)]*\)", "", name)          # "Radiologic (X-ray) technologist" -> "Radiologic technologist"
-    lower = plain if plain[1:2].isupper() else plain[0].lower() + plain[1:]   # keep "MRI", lower "Registered"
-
-    facts = [f'<dt>Median pay</dt><dd>{money(p["median"])} a year{c.sup(p["src"])}</dd>',
-             f'<dt>Lowest-paid 10% earn under</dt><dd>{money(p["p10"])}</dd>']
+    c = Cites(S, X)
+    en = X.code == "en"
+    seo = r.get("seo", lower_name(r))            # the job name people search for, e.g. "registered nurse"
+    short, plain = r["short"], plain_name(r)
+    # English headings name the job (good for search); the translations use their own phrasing for each heading.
+    job_h1 = X("How to become {a} {job} in Massachusetts", a=an(seo), job=X(seo))
+    facts = [f'<dt>{X.e("Median pay")}</dt><dd>{X.e("{pay} a year", pay=X.money(p["median"]))}{c.sup(p["src"])}</dd>',
+             f'<dt>{X.e("Lowest-paid 10% earn under")}</dt><dd>{X.money(p["p10"])}</dd>']
     if r.get("edu"):
-        facts.append(f'<dt>Typical education</dt><dd>{esc(r["edu"])}{c.sup(r["edu_src"])}</dd>')
+        facts.append(f'<dt>{X.e("Typical education")}</dt><dd>{X.e(r["edu"])}{c.sup(r["edu_src"])}</dd>')
     if r.get("time"):
-        facts.append(f'<dt>How long</dt><dd>{esc(r["time"])}{c.sup(r["time_src"])}</dd>')
-
-    duties = "".join(f"<li>{esc(x)}</li>" for x in r["duties"])
-    steps = "".join(f'<li>{esc(st["text"])}{c.sup(st["src"])}</li>' for st in r["steps"])
+        facts.append(f'<dt>{X.e("How long")}</dt><dd>{X.e(r["time"])}{c.sup(r["time_src"])}</dd>')
+    duties = "".join(f"<li>{X.e(x)}</li>" for x in r["duties"])
+    steps = "".join(f'<li>{X.e(st["text"])}{c.sup(st["src"])}</li>' for st in r["steps"])
 
     rows = [("10th percentile", "p10"), ("25th percentile", "p25"), ("Median (50th)", "median"), ("75th percentile", "p75")]
-    pay_rows = "".join(f'<tr><th scope="row">{lbl}</th><td class="num">{money(p[f])}</td></tr>' for lbl, f in rows if f in p)
+    pay_rows = "".join(f'<tr><th scope="row">{X.e(lbl)}</th><td class="num">{X.money(p[f])}</td></tr>' for lbl, f in rows if f in p)
     gap = ""
     cna = R["cna"]["pay"]["median"]
     if k not in ("cna", "hha") and p["median"] > cna:
-        gap = (f' The median is {money(p["median"] - cna)} a year more than the median for nursing assistants '
-               f'({money(cna)}){c.sup(R["cna"]["pay"]["src"])}.')
+        gap = " " + X.e("The median is {diff} a year more than the median for nursing assistants ({cna})",
+                        diff=X.money(p["median"] - cna), cna=X.money(cna)) + c.sup(R["cna"]["pay"]["src"]) + "."
 
     came = [j for j in ORDER if k in R[j].get("next", [])]
     went = r.get("next", [])
 
     def job_links(ks):
-        return "".join(f'<li><a href="{url(R[j])}">{esc(R[j]["name"])}</a> <span class="muted">{money(R[j]["pay"]["median"])} median</span></li>' for j in ks)
+        return "".join(f'<li><a href="{url(R[j])}">{X.e(R[j]["name"])}</a> <span class="muted">{X.e("{pay} median", pay=X.money(R[j]["pay"]["median"]))}</span></li>' for j in ks)
 
     paths = ""
     if came or went:
-        paths = '<h2>Paths to and from this job</h2><div class="pathcols">'
+        paths = f'<h2>{X.e("Paths to and from this job")}</h2><div class="pathcols">'
         if came:
-            paths += f'<div><h3>Jobs that lead here</h3><ul class="joblist">{job_links(came)}</ul></div>'
+            paths += f'<div><h3>{X.e("Jobs that lead here")}</h3><ul class="joblist">{job_links(came)}</ul></div>'
         if went:
-            paths += f'<div><h3>Where this job can lead</h3><ul class="joblist">{job_links(went)}</ul></div>'
+            paths += f'<div><h3>{X.e("Where this job can lead")}</h3><ul class="joblist">{job_links(went)}</ul></div>'
         paths += "</div>"
-
     related = [j for j in ORDER if j != k and R[j]["group"] == r["group"] and j not in came and j not in went]
     more = [j for j in sorted(ORDER, key=lambda j: -R[j]["pay"]["median"])
             if j != k and j not in related and j not in came and j not in went and R[j]["tier"] == "dest"][:4]
-    related_html = f'<h2>Related careers</h2><ul class="joblist cols">{job_links(related + more)}</ul><p class="more"><a href="/careers">See the full career map</a></p>'
+    related_html = (f'<h2>{X.e("Related careers")}</h2><ul class="joblist cols">{job_links(related + more)}</ul>'
+                    f'<p class="more"><a href="/careers">{X.e("See the full career map")}</a></p>')
 
     cta = ""
     if r.get("practice"):
-        cta = (f'<div class="callout"><p><strong>Getting ready for the exam?</strong> Paskle has free {esc(short)} practice questions in Kreyòl, French, Spanish and English.</p>'
-               f'<p>{practice_link(r["practice"], "Start free practice", "btn").strip()}</p></div>')
+        cta = (f'<div class="callout"><p><strong>{X.e("Getting ready for the exam?")}</strong> '
+               f'{X.e("Paskle has free {short} practice questions in Kreyòl, French, Spanish and English.", short=esc(X(short)))}</p>'
+               f'<p>{practice_link(r["practice"], X.e("Start free practice"), "btn").strip()}</p></div>')
     elif k == "truck":
-        cta = ('<div class="callout"><p><strong>Starting with your learner\'s permit?</strong> Practice the Massachusetts permit test free on Paskle in Kreyòl, French, Spanish and English.</p>'
-               f'<p>{practice_link("permit", "Start permit practice", "btn").strip()}</p></div>')
+        cta = (f'<div class="callout"><p><strong>{X.e("Starting with your learner's permit?")}</strong> '
+               f'{X.e("Practice the Massachusetts permit test free on Paskle in Kreyòl, French, Spanish and English.")}</p>'
+               f'<p>{practice_link("permit", X.e("Start permit practice"), "btn").strip()}</p></div>')
     guide = ""
     if r.get("guide"):
         gtitle = next(a[2] for a in ARTICLES if a[0] == r["guide"]).split(" | ")[0]
-        guide = f'<p class="more">Step-by-step guide: <a href="/{r["guide"]}">{esc(gtitle)}</a></p>'
+        guide = f'<p class="more">{X.e("Step-by-step guide:")} <a href="/{r["guide"]}">{X.e(gtitle)}</a></p>'
     money_html = ""
     if r["group"] in ("nursing", "imaging", "health") and k not in ("cna", "hha"):
-        money_html = "<h2>Help paying for training</h2>" + "".join(
-            f'<h3>{esc(m["name"])}</h3><p>{esc(m["text"])}{c.sup(m["src"])}</p>' for m in C["money"]
+        money_html = f'<h2>{X.e("Help paying for training")}</h2>' + "".join(
+            f'<h3>{X.e(m["name"])}</h3><p>{X.e(m["text"])}{c.sup(m["src"])}</p>' for m in C["money"]
             if "Career Ladder" not in m["name"] or k == "lpn")
 
-    near = ""
+    intro = X.e("The median {job} in Massachusetts earns {pay} a year.", job=esc(X(lower_name(r))), pay=X.money(p["median"]))
     if r.get("near"):
-        near = f' That is just under $80,000, but the top quarter earn over {money(p["p75"])}.'
-    seo = r.get("seo", lower)            # full job name people search for, e.g. "registered nurse"
-    h1 = f"How to become {an(seo)} {seo} in Massachusetts"
-    intro = (f'The median {esc(lower)} in Massachusetts earns {money(p["median"])} a year.{near} '
-             f'Here is what the job involves and the steps to get there.')
-
+        intro += " " + X.e("That is just under {k80}, but the top quarter earn over {p75}.", k80=X.money(80000), p75=X.money(p["p75"]))
+    intro += " " + X.e("Here is what the job involves and the steps to get there.")
+    art = an(short)
     body = f'''<section class="hero slim"><div class="wrap narrow">
-<p class="eyebrow"><a href="/careers">Career map</a> · {esc(C["groups"][r["group"]])}</p>
-<h1>{esc(h1)}</h1>
+<p class="eyebrow"><a href="/careers">{X.e("Career map")}</a> · {X.e(C["groups"][r["group"]])}</p>
+<h1>{esc(job_h1)}</h1>
 <p class="lead">{intro}</p>
-<p class="note">Pay: Bureau of Labor Statistics, May 2025 · Facts checked {fmt_date(C["as_of"])}</p>
-{ennote(d)}
+<p class="note">{X.e("Pay: Bureau of Labor Statistics, May 2025 · Facts checked {date}", date=X.date(C["as_of"]))}</p>
 </div></section>
 <article class="band"><div class="wrap narrow prose">
-<div class="glance"><h2>{esc(plain)} at a glance</h2><dl>{"".join(facts)}</dl></div>
+<div class="glance"><h2>{X.e("{job} at a glance", job=esc(X(plain)))}</h2><dl>{"".join(facts)}</dl></div>
 
-<h2>What {art} {esc(short)} does</h2>
-<p>{esc(r["what"])}{c.sup(r["about_src"])}</p>
-<h3>Main duties</h3>
+<h2>{X.e("What {a} {short} does", a=art, short=esc(X(short)))}</h2>
+<p>{X.e(r["what"])}{c.sup(r["about_src"])}</p>
+<h3>{X.e("Main duties")}</h3>
 <ul class="duties">{duties}</ul>
-<h3>Where they work</h3>
-<p>{esc(r["where"])}{c.sup(r["about_src"])}</p>
+<h3>{X.e("Where they work")}</h3>
+<p>{X.e(r["where"])}{c.sup(r["about_src"])}</p>
 
-<h2>How to become {art} {esc(short)} in Massachusetts</h2>
+<h2>{X.e("How to become {a} {short} in Massachusetts", a=art, short=esc(X(short)))}</h2>
 <ol class="steps">{steps}</ol>
 {guide}
 
-<h2>{esc(plain)} pay in Massachusetts</h2>
-<p>Yearly wages across the state from the Bureau of Labor Statistics survey of May 2025{c.sup(p["src"])}.{gap}</p>
+<h2>{X.e("{job} pay in Massachusetts", job=esc(X(plain)))}</h2>
+<p>{X.e("Yearly wages across the state from the Bureau of Labor Statistics survey of May 2025")}{c.sup(p["src"])}.{gap}</p>
 <div class="tablewrap fit"><table class="paytable mini"><tbody>{pay_rows}</tbody></table></div>
-<p class="muted">A percentile tells you how many people earn less: 10% of workers earn under the 10th percentile, and 75% earn under the 75th. New workers usually start in the lower range.</p>
+<p class="muted">{X.e("A percentile tells you how many people earn less: 10% of workers earn under the 10th percentile, and 75% earn under the 75th. New workers usually start in the lower range.")}</p>
 
 {money_html}
 {paths}
 {cta}
 {related_html}
 
-<p class="muted">Paskle is an independent study tool. This page is general information, not career, legal or financial advice. Rules and pay change, so confirm details with schools and licensing boards before you enroll.</p>
-{c.box(CHECK_NOTE)}
+<p class="muted">{X.e("Paskle is an independent study tool. This page is general information, not career, legal or financial advice. Rules and pay change, so confirm details with schools and licensing boards before you enroll.")}</p>
+{c.box(X.e(CHECK_NOTE, email=EMAIL))}
 </div></article>'''
+    return c.finish(body), job_h1
+
+
+def role_page(C, d, k, XS):
+    R = C["roles"]
+    r, p = R[k], R[k]["pay"]
+    bodies = {}
+    for code in LANGS:
+        bodies[code], h = role_body(C, k, XS[code])
+        if code == "en":
+            h1 = h
+    plain = plain_name(r)
     title = f"{h1} | Paskle"
-    desc = (f"{plain} in Massachusetts: median pay {money(p['median'])} a year (BLS, May 2025), what the job involves, "
+    desc = (f"{plain} in Massachusetts: median pay {XS['en'].money(p['median'])} a year (BLS, May 2025), what the job involves, "
             f"and the training, exams and license you need. Sources cited.")
     dist = {"@type": "MonetaryAmountDistribution", "name": "base", "currency": "USD", "duration": "P1Y",
             "percentile10": p["p10"], "median": p["median"]}
     for f, key in (("p25", "percentile25"), ("p75", "percentile75")):
         if f in p:
             dist[key] = p[f]
-    occ = {"@context": "https://schema.org", "@type": "Occupation", "name": name, "description": r["what"],
+    occ = {"@context": "https://schema.org", "@type": "Occupation", "name": r["name"], "description": r["what"],
            "occupationLocation": [{"@type": "State", "name": "Massachusetts"}], "estimatedSalary": [dist],
            "mainEntityOfPage": mp.SITE + "careers/" + r["slug"], "dateModified": C["as_of"],
            "responsibilities": "; ".join(r["duties"])}
     if r.get("edu"):
         occ["educationRequirements"] = r["edu"]
-    ld = [occ, breadcrumbs([("Paskle", ""), ("Career map", "careers"), (name, "careers/" + r["slug"])])]
-    return absolute(page("careers/" + r["slug"], title, desc, c.finish(body), d, ld))
+    ld = [occ, breadcrumbs([("Paskle", ""), ("Career map", "careers"), (r["name"], "careers/" + r["slug"])])]
+    return absolute(page("careers/" + r["slug"], title, desc, bodies, d, ld))
 
 
 # ---------- articles ----------
-def article_page(C, d, slug, frag, title, desc):
+def article_body(C, frag, X, title):
+    """An article is written once per language: content/careers/<name>.html (English) and <name>.<lang>.html."""
     S, R = C["sources"], C["roles"]
-    c = Cites(S)
-    src = open(os.path.join(ROOT, "content", "careers", frag), encoding="utf-8").read()
+    c = Cites(S, X)
+    name = frag if X.code == "en" else frag.replace(".html", f".{X.code}.html")
+    path = os.path.join(ROOT, "content", "careers", name)
+    if not os.path.exists(path):
+        Lang.missing.setdefault(X.code, set()).add(f"(article file {name})")
+        path = os.path.join(ROOT, "content", "careers", frag)
+    src = open(path, encoding="utf-8").read()
     src = re.sub(r"<!--.*?-->", "", src, flags=re.S).strip()
     errs = []
-    if re.search(r"\$\s?\d", src):
-        errs.append(f"{frag}: typed dollar figure; use {{{{pay:...}}}} or {{{{fig:...}}}}")
+    if re.search(r"\$\s?\d|\d\s?\$", src):
+        errs.append(f"{name}: typed dollar figure; use {{{{pay:...}}}} or {{{{fig:...}}}}")
 
     def pay(m):
-        role, field = m.group(1), m.group(2)
         try:
-            return money(R[role]["pay"][field])
+            return X.money(R[m.group(1)]["pay"][m.group(2)])
         except KeyError:
-            errs.append(f"{frag}: unknown pay {role}.{field}")
+            errs.append(f"{name}: unknown pay {m.group(1)}.{m.group(2)}")
             return "?"
 
     def fig(m):
         f = C.get("figures", {}).get(m.group(1))
         if not f:
-            errs.append(f"{frag}: unknown figure {m.group(1)}")
+            errs.append(f"{name}: unknown figure {m.group(1)}")
             return "?"
-        return f["value"]
+        return X.money(f["amount"]) if "amount" in f else f["value"]
 
     def cite(m):
         ids = re.findall(r"\[\[(\w+)\]\]", m.group(0))
         for i in ids:
             if i not in S:
-                errs.append(f"{frag}: unknown source {i}")
+                errs.append(f"{name}: unknown source {i}")
                 return ""
         return c.sup(ids)
 
     def job(m):
-        k = m.group(1)
-        if k not in R:
-            errs.append(f"{frag}: unknown job {k}")
+        if m.group(1) not in R:
+            errs.append(f"{name}: unknown job {m.group(1)}")
             return "?"
-        return url(R[k])
+        return url(R[m.group(1)])
 
     out = re.sub(r"\{\{pay:(\w+)\.(\w+)\}\}", pay, src)
     out = re.sub(r"\{\{fig:(\w+)\}\}", fig, out)
     out = re.sub(r"\{\{job:(\w+)\}\}", job, out)
-    out = out.replace("{{as_of}}", fmt_date(C["as_of"]))
+    out = out.replace("{{as_of}}", X.date(C["as_of"]))
     out = re.sub(r"(?:\s*\[\[\w+\]\])+", cite, out)
     if re.search(r"\{\{|\[\[", out):
-        errs.append(f"{frag}: unfilled placeholder")
+        errs.append(f"{name}: unfilled placeholder")
     if errs:
         fail(errs)
+    body = f'''<section class="hero slim"><div class="wrap narrow">
+<p class="eyebrow"><a href="/careers">{X.e("Career map")}</a> · {X.e("Guide")}</p>
+<h1>{X.e(title)}</h1>
+<p class="note">{X.e("Updated {date}", date=X.date(C["as_of"]))}</p>
+</div></section>
+<article class="band"><div class="wrap narrow prose">
+{out}
+{c.box(X.e(CHECK_NOTE, email=EMAIL))}
+</div></article>'''
+    return c.finish(body)
+
+
+def article_page(C, d, slug, frag, title, desc, XS):
     h1 = title.split(" | ")[0]
     art = {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
            "dateModified": C["as_of"], "inLanguage": "en", "mainEntityOfPage": mp.SITE + slug,
            "publisher": {"@type": "Organization", "name": "Paskle", "url": mp.SITE}}
-    body = f'''<section class="hero slim"><div class="wrap narrow">
-<p class="eyebrow"><a href="/careers">Career map</a> · Guide</p>
-<h1>{esc(h1)}</h1>
-<p class="note">Updated {fmt_date(C["as_of"])}</p>
-{ennote(d)}
-</div></section>
-<article class="band"><div class="wrap narrow prose">
-{out}
-{c.box(CHECK_NOTE)}
-</div></article>'''
     ld = [art, breadcrumbs([("Paskle", ""), ("Career map", "careers"), (h1, slug)])]
-    return page(slug, title, desc, c.finish(body), d, ld)
+    return page(slug, title, desc, {code: article_body(C, frag, XS[code], h1) for code in LANGS}, d, ld)
 
 
 def update_sitemap(C):
@@ -564,23 +643,33 @@ def main():
     errs = check(C)
     if errs:
         fail(errs)
+    XS = load_langs()
     mp.main()                                   # homepage, exam pages, site.js (sets mp.VER)
     D = mp.load_data()
     d = mp.build_dict(D)
-    open(os.path.join(ROOT, "careers.html"), "w", encoding="utf-8").write(careers_page(C, d))
-    written = ["careers.html"]
+    out = {"careers.html": careers_page(C, d, XS)}
     for slug, frag, title, desc in ARTICLES:
-        open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(article_page(C, d, slug, frag, title, desc))
-        written.append(slug + ".html")
+        out[slug + ".html"] = article_page(C, d, slug, frag, title, desc, XS)
+    for k in ORDER:
+        out[os.path.join(ROLE_DIR, C["roles"][k]["slug"] + ".html")] = role_page(C, d, k, XS)
+    if Lang.missing:
+        # Write the untranslated English text so it can be translated, and stop before publishing half-translated pages.
+        os.makedirs(TR_DIR, exist_ok=True)
+        with open(os.path.join(TR_DIR, "missing.json"), "w", encoding="utf-8") as f:
+            json.dump({k: sorted(v) for k, v in Lang.missing.items()}, f, ensure_ascii=False, indent=1)
+        fail([f"{code}: {len(v)} texts have no translation (listed in content/careers/tr/missing.json)" for code, v in Lang.missing.items()])
+    mp_missing = os.path.join(TR_DIR, "missing.json")
+    if os.path.exists(mp_missing):
+        os.remove(mp_missing)
     os.makedirs(os.path.join(ROOT, ROLE_DIR), exist_ok=True)
     for f in os.listdir(os.path.join(ROOT, ROLE_DIR)):
         os.remove(os.path.join(ROOT, ROLE_DIR, f))
-    for k in ORDER:
-        open(os.path.join(ROOT, ROLE_DIR, C["roles"][k]["slug"] + ".html"), "w", encoding="utf-8").write(role_page(C, d, k))
+    for name, html in out.items():
+        open(os.path.join(ROOT, name), "w", encoding="utf-8").write(html)
     update_sitemap(C)
     n = sum(1 for r in C["roles"].values() if r["tier"] == "dest")
-    print(f"Career data OK: {len(C['sources'])} sources, {len(C['roles'])} jobs ({n} destinations). Wrote",
-          ", ".join(written), f"and {len(ORDER)} career pages in {ROLE_DIR}/; sitemap updated.")
+    print(f"Career data OK: {len(C['sources'])} sources, {len(C['roles'])} jobs ({n} destinations), all text in "
+          f"{', '.join(LANGS)}. Wrote careers.html, {len(ARTICLES)} article(s) and {len(ORDER)} career pages; sitemap updated.")
 
 
 if __name__ == "__main__":

@@ -33,8 +33,17 @@
     });
   }
 
+  // Career pages carry their Kreyòl, French and Spanish text in <template data-lang="..."> next to the English <main>.
+  var swap = document.querySelector("main[data-swap]");
+  var swapEn = swap ? swap.innerHTML : "";
+
   function apply() {
     document.documentElement.lang = L;
+    if (swap) {
+      var tpl = document.querySelector('template[data-lang="' + L + '"]');
+      var html = tpl ? tpl.innerHTML : swapEn;
+      if (swap.dataset.lang !== (tpl ? L : "en")) { swap.innerHTML = html; swap.dataset.lang = tpl ? L : "en"; }
+    }
     document.querySelectorAll("[data-t]").forEach(function (el) { var v = t(el.dataset.t, el); if (v != null) el.textContent = v; });
     document.querySelectorAll("[data-ta]").forEach(function (el) { var v = t(el.dataset.ta, el); if (v != null) el.alt = v; });
     document.querySelectorAll("a[data-app]").forEach(function (a) {
@@ -68,7 +77,7 @@
     try { history.replaceState(null, "", h); } catch (err) {}
     openSource(h);
   });
-  openSource(location.hash);
+
 
   function toast(msg) {
     var el = document.getElementById("toast");
@@ -139,6 +148,7 @@
     apply();
   });
   apply();
+  openSource(location.hash);
   // Clean the address after reading a shared link's language.
   if (q.has("lang")) { q.delete("lang"); try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {} }
 

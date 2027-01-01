@@ -15,9 +15,9 @@ SITE = "https://paskleapp.com/"
 PLAY = "https://play.google.com/store/apps/details?id=app.lexcellent.paskle"
 EXAMS = ["permit", "cna", "hha"]          # pages, in this order
 SHOTS = {"home": "7-hha-ht", "permit": "6-question-ht", "cna": "5-cna-fr", "hha": "7-hha-ht"}   # brand/screens; retake with the app in Kreyòl mode
-ABBR = {"permit": {"ht": "PÈMI", "en": "permit", "fr": "permis", "es": "permiso"},
-        "cna": {"ht": "CNA", "en": "CNA", "fr": "CNA", "es": "CNA"},
-        "hha": {"ht": "HHA", "en": "HHA", "fr": "HHA", "es": "HHA"}}
+ABBR = {"permit": {"ht": "PÈMI", "en": "permit", "fr": "permis", "es": "permiso", "pt": "permissão"},
+        "cna": {"ht": "CNA", "en": "CNA", "fr": "CNA", "es": "CNA", "pt": "CNA"},
+        "hha": {"ht": "HHA", "en": "HHA", "fr": "HHA", "es": "HHA", "pt": "HHA"}}
 
 # Website copy: key -> (English, Kreyòl, Français, Español)
 C = {
@@ -106,8 +106,77 @@ C = {
  "other_h": ("Other exams", "Lòt egzamen", "Autres examens", "Otros exámenes"),
  "all_exams": ("All exams", "Tout egzamen yo", "Tous les examens", "Todos los exámenes"),
 }
-LANGS = ["en", "ht", "fr", "es"]
-LANG_NAMES = [("ht", "Kreyòl"), ("fr", "Français"), ("es", "Español"), ("en", "English")]
+# Português: key -> text. Kept apart from C so the four-column table above stays readable.
+C_PT = {
+ "lang_label": "Idioma",
+ "nav_exams": "Provas",
+ "nav_how": "Como funciona",
+ "nav_careers": "Carreiras",
+ "careers_h": "Planeje seu próximo passo",
+ "careers_p": "Veja aonde um CNA, um auxiliar de saúde domiciliar ou uma carteira de motorista podem levar você: empregos que pagam cerca de $80,000 a $110,000 por ano em Massachusetts, e o que cada um exige.",
+ "careers_btn": "Ver o mapa de carreiras",
+ "article_btn": "Leia: de CNA a LPN em Massachusetts",
+ "en_only": "Esta página está em inglês por enquanto. Estamos traduzindo.",
+ "open_app": "Abrir o aplicativo",
+ "hero_eyebrow": "CNA · Auxiliar de saúde domiciliar · Permissão de Massachusetts",
+ "hero_h1": "Passe na sua prova no idioma que você conhece melhor.",
+ "hero_p": "Simulados e guias de estudo gratuitos em crioulo haitiano, francês, espanhol e inglês. O inglês fica ao lado de cada pergunta, para você aprender também as palavras da prova real.",
+ "cta_start": "Comece a praticar grátis",
+ "cta_continue": "Continuar estudando",
+ "cta_android": "Baixar o app para Android",
+ "hero_note": "Sem cadastro · Funciona offline · Sem anúncios",
+ "shot_alt": "Paskle em um celular",
+ "exams_h": "Escolha sua prova",
+ "q_count": "{n} perguntas de prática",
+ "ch_count": "{n} capítulos",
+ "practice": "Praticar",
+ "details": "Detalhes",
+ "share": "Compartilhar",
+ "soon": "Em breve",
+ "features_h": "Como o Paskle ajuda",
+ "f1_h": "Guias de estudo claros",
+ "f1_p": "Capítulos curtos que ensinam o que cai na prova antes de você praticar.",
+ "f2_h": "Cada resposta explicada",
+ "f2_p": "Veja por que uma resposta está certa, com a fonte e a página de onde ela vem.",
+ "f3_h": "O formato da prova real",
+ "f3_p": "Simulados cronometrados com o mesmo tamanho e a mesma nota para passar, mais uma nota estimada.",
+ "f4_h": "Aprenda as palavras em inglês",
+ "f4_p": "Termos-chave com o significado no seu idioma, e um quiz rápido de palavras.",
+ "f5_h": "Ouça as perguntas",
+ "f5_p": "Ouça cada pergunta lida em voz alta em inglês.",
+ "f6_h": "Funciona offline",
+ "f6_p": "Depois da primeira visita, estude em qualquer lugar, mesmo sem internet.",
+ "how_h": "Como funciona",
+ "s1": "Escolha seu idioma e sua prova.",
+ "s2": "Leia um guia curto e depois pratique por tema.",
+ "s3": "Faça um simulado cronometrado para ver se está pronto.",
+ "langs_h": "Estude no seu idioma",
+ "langs_p": "Troque de idioma quando quiser. O inglês continua ao lado de cada pergunta.",
+ "share_h": "Estudando com um amigo?",
+ "share_p": "Envie um link para a mesma prática. Também é grátis para ele.",
+ "share_btn": "Compartilhar o Paskle",
+ "share_home": "Prática grátis para as provas de CNA, auxiliar de saúde domiciliar e permissão de Massachusetts, em crioulo haitiano, francês, espanhol e inglês:",
+ "share_exam": "Estou praticando para a prova {exam} com o Paskle. É grátis, em crioulo haitiano, francês, espanhol e inglês:",
+ "copied": "Link copiado. Cole em uma mensagem para um amigo.",
+ "indep": "O Paskle é uma ferramenta de estudo independente. Não tem vínculo com o RMV de Massachusetts, o Departamento de Saúde Pública nem nenhuma empresa de provas. O conteúdo vem de fontes públicas gratuitas, citadas no aplicativo.",
+ "privacy": "Privacidade",
+ "terms": "Termos",
+ "delete": "Excluir conta",
+ "contact": "Contato",
+ "ex_eyebrow": "Prática grátis para a prova",
+ "ex_p": "{n} perguntas de prática com guias de estudo, em crioulo haitiano, francês, espanhol ou inglês, com o inglês ao lado de cada pergunta.",
+ "ex_start": "Começar a prática de {code}",
+ "ex_share": "Compartilhar com um amigo",
+ "about_h": "Sobre a prova",
+ "mock": "Simulado do Paskle: {n} perguntas em {min} minutos, {p}% para passar.",
+ "faq_line": "Mais {n} respostas sobre como tirar sua permissão e sua carteira em Massachusetts.",
+ "inside_h": "O que você vai estudar",
+ "other_h": "Outras provas",
+ "all_exams": "Todas as provas"
+}
+
+LANGS = ["en", "ht", "fr", "es", "pt"]
+LANG_NAMES = [("ht", "Kreyòl"), ("fr", "Français"), ("es", "Español"), ("pt", "Português"), ("en", "English")]
 MODE_NAMES = ["Kreyòl + English", "Français + English", "Español + English", "English"]
 
 META = {
@@ -131,9 +200,13 @@ def load_data():
 
 def build_dict(D):
     d = {l: {} for l in LANGS}
+    missing = sorted(set(C) - set(C_PT))
+    if missing:
+        sys.exit("make_pages.py: C_PT is missing Portuguese for: " + ", ".join(missing))
     for k, v in C.items():
-        for i, l in enumerate(LANGS):
+        for i, l in enumerate(LANGS[:4]):
             d[l][k] = v[i]
+        d["pt"][k] = C_PT[k]
     for t, x in D.items():
         if t == "faq":
             continue

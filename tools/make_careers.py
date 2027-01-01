@@ -149,13 +149,14 @@ def check(C):
 
 
 # ---------- languages ----------
-LANGS = ["en", "ht", "fr", "es"]
+LANGS = ["en", "ht", "fr", "es", "pt"]
 TR_DIR = os.path.join(ROOT, "content", "careers", "tr")
 MONTHS = {
     "en": "January February March April May June July August September October November December".split(),
     "ht": "janvye fevriye mas avril me jen jiyè out septanm oktòb novanm desanm".split(),
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
     "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+    "pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(),
 }
 
 
@@ -195,6 +196,8 @@ class Lang:
             return f"{'1er' if d.day == 1 else d.day} {m} {d.year}"
         if self.code == "ht":
             return f"{'1ye' if d.day == 1 else d.day} {m} {d.year}"
+        if self.code == "pt":
+            return f"{'1º' if d.day == 1 else d.day} de {m} de {d.year}"
         return f"{d.day} de {m} de {d.year}"
 
 

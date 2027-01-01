@@ -4,8 +4,8 @@
   "use strict";
   var D = /*DICT*/{};
   var SITE = "https://paskleapp.com/";
-  var TO_APP = { ht: "both", fr: "fr", es: "es", en: "en" };          // website language -> app language mode
-  var FROM_APP = { both: "ht", ht: "ht", fr: "fr", es: "es", en: "en" };
+  var TO_APP = { ht: "both", fr: "fr", es: "es", pt: "pt", en: "en" };          // website language -> app language mode
+  var FROM_APP = { both: "ht", ht: "ht", fr: "fr", es: "es", pt: "pt", en: "en" };
   var app = {};
   try { app = JSON.parse(localStorage.getItem("pase:v1") || "{}") || {}; } catch (e) {}
   var q = new URLSearchParams(location.search);

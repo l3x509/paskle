@@ -55,7 +55,8 @@
     // People who already study with Paskle get "Continue studying" and go straight back to their exam.
     var cta = document.getElementById("cta");
     if (cta && app.track) { cta.textContent = t("cta_continue"); cta.href = "/app"; }
-    var sel = document.getElementById("lang");
+  
+  var sel = document.getElementById("lang");
     if (sel) sel.value = L;
     // Pages that exist only in English for now say so to people reading the site in another language.
     document.querySelectorAll("[data-ennote]").forEach(function (el) { el.hidden = L === "en"; });
@@ -141,13 +142,88 @@
     if (a) { count("start", a.dataset.app || "home"); return; }
     if (e.target.closest("a[href*='play.google.com']")) count("play_click", document.body.dataset.page);
   });
+  // Careers: job filters (/careers), the 3-question finder (/careers/start) and the map (/careers/map).
+  // The page body is swapped when the language changes, so everything here uses delegation and re-reads the DOM.
+  function fill(el, n, extra) {
+    if (!el) return;
+    var t = el.getAttribute("data-count") || "";
+    el.textContent = t.replace("{n}", n).replace("{t}", extra && extra.t != null ? extra.t : "").replace("{start}", extra && extra.start || "");
+  }
+  function filterJobs(v) {
+    var box = document.querySelector("[data-filters]");
+    if (!box) return;
+    box.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === v ? "true" : "false"); });
+    var cards = document.querySelectorAll(".jobgrid:not(.fitlist) .jobcard"), n = 0;
+    cards.forEach(function (c) {
+      var ok = v === "all" || (v === "practice" ? c.hasAttribute("data-practice") : c.dataset.kind === v);
+      c.hidden = !ok; if (ok) n++;
+    });
+    fill(document.querySelector("#jobs .fcount"), n, { t: cards.length });
+  }
+  function pickMap(v) {
+    var box = document.querySelector("[data-map]");
+    if (!box) return;
+    box.querySelectorAll("[data-pick]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pick === v ? "true" : "false"); });
+    var cols = document.querySelector(".mapcols"), n = 0;
+    cols.classList.toggle("picked", !!v);
+    cols.querySelectorAll(".mnode").forEach(function (m) {
+      var hit = !!v && (" " + m.dataset.from + " ").indexOf(" " + v + " ") > -1;
+      m.classList.toggle("hit", hit);
+      m.classList.toggle("self", !!v && m.dataset.self === v);
+      if (hit) n++;
+    });
+    var out = box.parentNode.querySelector(".fcount"), names = {};
+    try { names = JSON.parse(out.getAttribute("data-names") || "{}"); } catch (e) {}
+    if (v) fill(out, n, { start: names[v] || v }); else out.textContent = "";
+  }
+  function careersInit() { filterJobs("all"); pickMap(""); }
+  document.addEventListener("click", function (e) {
+    var f = e.target.closest("[data-filter]");
+    if (f) { filterJobs(f.dataset.filter); return; }
+    var p = e.target.closest("[data-pick]");
+    if (p) { pickMap(p.dataset.pick); count("map_pick", p.dataset.pick || "all"); }
+  });
+  document.addEventListener("change", function (e) {
+    var fm = e.target.closest && e.target.closest("[data-finder]");
+    if (fm) fm.querySelector(".ferr").textContent = "";
+  });
+  document.addEventListener("submit", function (e) {
+    var fm = e.target.closest("[data-finder]");
+    if (!fm) return;
+    e.preventDefault();
+    var a = {};
+    ["f1", "f2", "f3"].forEach(function (n) { var x = fm.querySelector("input[name=" + n + "]:checked"); a[n] = x ? x.value : ""; });
+    var err = fm.querySelector(".ferr");
+    if (!a.f1 || !a.f2 || !a.f3) { err.textContent = err.getAttribute("data-err"); return; }
+    err.textContent = "";
+    var groups = a.f1.split(" "), res = fm.parentNode.querySelector(".fitres"), list = res.querySelector(".fitlist");
+    // A job shows if it's in the chosen field, or if it fits the timing and the reader's current start leads to it.
+    // Their own job, and jobs that come before it (home health aide for a CNA), never show.
+    var items = Array.prototype.slice.call(list.children).map(function (li) {
+      var from = " " + li.dataset.from + " ", below = " " + li.dataset.below + " ";
+      var g = groups.indexOf(li.dataset.group) > -1, t = li.dataset.kind === a.f2;
+      var r = a.f3 !== "none" && from.indexOf(" " + a.f3 + " ") > -1;
+      var s = (g ? 4 : 0) + (t ? 2 : 0) + (r ? 1 : 0);
+      if (!g && !(t && r)) s = 0;
+      if (li.dataset.key === a.f3 || below.indexOf(" " + a.f3 + " ") > -1) s = 0;
+      return { li: li, s: s, pay: +li.dataset.pay };
+    });
+    items.sort(function (x, y) { return y.s - x.s || y.pay - x.pay; });
+    items.forEach(function (it, i) { it.li.hidden = i > 2 || it.s <= 0; list.appendChild(it.li); });
+    res.querySelector(".fithead").hidden = false;
+    res.querySelector(".fitnote").hidden = false;
+    count("finder", a.f1.split(" ")[0] + "/" + a.f2 + "/" + a.f3);
+    res.querySelector(".fithead").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
   var sel = document.getElementById("lang");
   if (sel) sel.addEventListener("change", function () {
     L = sel.value;
     try { localStorage.setItem("paskle:site-lang", L); } catch (e) {}
     apply();
+    careersInit();
   });
   apply();
+  careersInit();
   openSource(location.hash);
   // Clean the address after reading a shared link's language.
   if (q.has("lang")) { q.delete("lang"); try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {} }

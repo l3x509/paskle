@@ -177,6 +177,48 @@ sup.ref a:hover{color:var(--fg);text-decoration:underline}
 .role h3 a:hover{text-decoration:underline}
 @media (max-width:420px){.glance dl{grid-template-columns:1fr}.glance dd{margin-bottom:6px}}
 
+/* careers hub, start page and map */
+.tools,.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tool,.door{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;color:inherit}
+.tool:hover,.door:hover{border-color:var(--brass)}
+.tool .ti{flex:none;width:40px;height:40px;border-radius:50%;background:var(--brass);color:var(--brass-ink);display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.tool b,.door b{display:block;font-size:1.12rem;margin-bottom:2px}
+.tool span span,.door span{color:var(--muted);font-size:.97rem}
+.door{flex-direction:column;gap:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.flabel{font-weight:800;margin-right:4px}
+.fchip{font:inherit;font-weight:700;font-size:.95rem;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.fcount{color:var(--muted);font-size:.95rem;min-height:1.6em;margin:4px 0 0}
+.jobgrid{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.jobcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.jobcard[hidden],.mnode[hidden]{display:none}
+.jobcard .grp{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800;color:var(--muted)}
+.jobcard .nm,.mnode .nm{font-weight:800;text-decoration:none;font-size:1.05rem}
+.jobcard a.nm:hover,.mnode a.nm:hover{text-decoration:underline}
+.jobcard .pay,.mnode .pay{font-weight:800;font-variant-numeric:tabular-nums}
+.jobcard .pay small,.mnode .pay small{font-weight:700;color:var(--muted)}
+.jobcard .edu{color:var(--muted);font-size:.93rem}
+.jobcard .mini{margin-top:4px}
+.finder fieldset{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px 16px 14px;margin:0 0 14px}
+.finder legend{font-weight:800;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--navy);flex:none}
+.ferr{color:#B42318;font-weight:700;min-height:1.4em;margin:0 0 8px}
+@media (prefers-color-scheme:dark){.ferr{color:#FDA29B}}
+.fitres{margin-top:18px}
+.fitlist{counter-reset:f}
+.mapcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px;align-items:start}
+.colh{font-size:1.05rem;margin:0 0 8px}
+.mcol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.mnode{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:opacity .15s}
+.mnode .how{color:var(--muted);font-size:.93rem}
+.mapcols.picked .mnode{opacity:.35}
+.mapcols.picked .mnode.hit{opacity:1;border-color:var(--brass)}
+.mapcols.picked .mnode.self{opacity:1;border-color:var(--navy-2);background:var(--brass-soft)}
+@media (max-width:820px){.mapcols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.mnode{transition:none}}
+
 /* footer */
 .foot{background:var(--navy);color:var(--on-navy-2);padding:36px 0;font-size:.95rem}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0}

@@ -174,7 +174,8 @@
     });
     var out = box.parentNode.querySelector(".fcount"), names = {};
     try { names = JSON.parse(out.getAttribute("data-names") || "{}"); } catch (e) {}
-    if (v) fill(out, n, { start: names[v] || v }); else out.textContent = "";
+    if (v === "fresh") out.textContent = (out.getAttribute("data-count-fresh") || "").replace("{n}", n);
+    else if (v) fill(out, n, { start: names[v] || v }); else out.textContent = "";
   }
   function careersInit() { filterJobs("all"); pickMap(""); }
   document.addEventListener("click", function (e) {

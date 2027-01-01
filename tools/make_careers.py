@@ -346,6 +346,14 @@ def reach_from(C, k):
     return seen
 
 
+def fresh_set(C):
+    """Places to begin with nothing yet: the three starting points, plus jobs whose typical entry
+    (from the sourced "edu" field) is a certificate or a high school diploma and apprenticeship."""
+    R = C["roles"]
+    return {"cna", "hha", "license"} | {k for k, r in R.items()
+                                       if r.get("edu", "") == "Certificate" or r.get("edu", "").startswith("High school diploma")}
+
+
 def from_attr(reach_map, k):
     return " ".join(s for s in STARTS if k in reach_map[s])
 
@@ -544,7 +552,7 @@ def start_page(C, d, XS):
 
 # ---------- /careers/map ----------
 def map_body(C, X):
-    R, rm = C["roles"], reach(C)
+    R, rm, fresh = C["roles"], reach(C), fresh_set(C)
     c = Cites(C["sources"], X)
     permit_track = next(t for t in C["tracks"] if t["id"] == "permit")
 
@@ -553,17 +561,18 @@ def map_body(C, X):
         pr = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
         start = f' data-self="{k}"' if k in STARTS else ""
         near = f' <span class="tag">{X.e("near $80k")}</span>' if r.get("near") else ""
-        return (f'<li class="mnode" data-from="{from_attr(rm, k)}"{start}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
+        frm = (from_attr(rm, k) + (" fresh" if k in fresh else "")).strip()
+        return (f'<li class="mnode" data-from="{frm}"{start}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
                 f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small>{c.sup(r["pay"]["src"])}</span>{pr}</li>')
 
     lic_name, lic_how = X.e("Driver's license"), X.e("Learner's permit, then a Class D license")
-    lic = (f'<li class="mnode" data-from="" data-self="license"><span class="nm">{lic_name}</span>'
+    lic = (f'<li class="mnode" data-from="fresh" data-self="license"><span class="nm">{lic_name}</span>'
            f'<span class="how">{lic_how}{c.sup(permit_track["pre_src"])}</span>'
            f'{practice_link("permit", X.e("Practice free"))}</li>')
     col1 = mnode("cna") + mnode("hha") + lic
     mid = sorted([k for k, r in R.items() if r["tier"] != "dest" and k not in STARTS], key=lambda k: -R[k]["pay"]["median"])
     dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
-    picks = [("cna", "CNA"), ("hha", "Home health aide"), ("license", "Driver's license"), ("", "Show all")]
+    picks = [("cna", "CNA"), ("hha", "Home health aide"), ("license", "Driver's license"), ("fresh", "Starting fresh"), ("", "Show all")]
     chips = "".join(f'<button type="button" class="fchip" data-pick="{v}" aria-pressed="{"true" if not v else "false"}">{X.e(t)}</button>'
                     for v, t in picks)
     names = {v: X(t) for v, t in picks if v}
@@ -573,7 +582,7 @@ def map_body(C, X):
 <section class="band"><div class="wrap">
 <div class="filters" data-map role="group" aria-label="{X.e("Start from")}">
 <span class="flabel">{X.e("Start from:")}</span>{chips}</div>
-<p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("From {start}: {n} jobs it can lead to")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
+<p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("From {start}: {n} jobs it can lead to")}" data-count-fresh="{X.e("Starting fresh: {n} places to begin")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
 <div class="mapcols">
 <section><h2 class="colh">{X.e("Where you can start")}</h2><ol class="mcol">{col1}</ol></section>
 <section><h2 class="colh">{X.e("Other first jobs")}</h2><ol class="mcol">{"".join(mnode(k) for k in mid)}</ol></section>

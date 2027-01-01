@@ -189,6 +189,8 @@ sup.ref a:hover{color:var(--fg);text-decoration:underline}
 .flabel{font-weight:800;margin-right:4px}
 .fchip{font:inherit;font-weight:700;font-size:.95rem;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .fchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.fchip[aria-pressed="true"]{outline:3px solid var(--brass);outline-offset:2px}
+.mapcols.picked .mnode.hit,.mapcols.picked .mnode.self{outline:3px solid var(--brass);outline-offset:2px}
 .fcount{color:var(--muted);font-size:.95rem;min-height:1.6em;margin:4px 0 0}
 .jobgrid{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .jobcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}

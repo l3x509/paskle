@@ -24,6 +24,15 @@ C = {
  "lang_label": ("Language", "Lang", "Langue", "Idioma"),
  "nav_exams": ("Exams", "Egzamen", "Examens", "Exámenes"),
  "nav_how": ("How it works", "Kijan li mache", "Comment ça marche", "Cómo funciona"),
+ "nav_careers": ("Careers", "Karyè", "Carrières", "Carreras"),
+ "careers_h": ("Plan your next step", "Planifye pwochen etap ou", "Planifiez votre prochaine étape", "Planee su próximo paso"),
+ "careers_p": ("See where a CNA, home health aide or driver's license can lead: jobs paying about $80,000 to $110,000 a year in Massachusetts, and what each one takes.",
+               "Gade kote yon CNA, yon ed swen a domisil oswa yon lisans kondui ka mennen w: travay ki peye anviwon $80,000 rive $110,000 pa ane nan Massachusetts, ak sa chak travay mande.",
+               "Découvrez où peuvent mener un poste de CNA, d'aide à domicile ou un permis de conduire : des emplois payés environ 80 000 à 110 000 $ par an au Massachusetts, et ce que chacun exige.",
+               "Vea a dónde puede llevarle ser CNA, asistente de salud en el hogar o tener licencia de conducir: empleos que pagan entre unos $80,000 y $110,000 al año en Massachusetts, y lo que pide cada uno."),
+ "careers_btn": ("See the career map", "Gade kat karyè a", "Voir la carte des carrières", "Ver el mapa de carreras"),
+ "article_btn": ("Read: CNA to LPN in Massachusetts", "Li: soti CNA pou vin LPN nan Massachusetts", "Lire : de CNA à LPN au Massachusetts", "Leer: de CNA a LPN en Massachusetts"),
+ "en_only": ("This page is in English for now. We're translating it.", "Paj sa a an Anglè pou kounye a. N ap tradui l.", "Cette page est en anglais pour l'instant. Nous la traduisons.", "Esta página está en inglés por ahora. La estamos traduciendo."),
  "open_app": ("Open the app", "Louvri aplikasyon an", "Ouvrir l'application", "Abrir la aplicación"),
  "hero_eyebrow": ("CNA · Home health aide · Massachusetts permit", "CNA · Ed swen a domisil · Pèmi Massachusetts", "CNA · Aide à domicile · Permis du Massachusetts", "CNA · Asistente de salud en el hogar · Permiso de Massachusetts"),
  "hero_h1": ("Pass your exam in the language you know best.", "Pase egzamen w nan lang ou pi konnen an.", "Réussissez votre examen dans la langue que vous connaissez le mieux.", "Apruebe su examen en el idioma que mejor conoce."),
@@ -182,7 +191,7 @@ def header(d):
     opts = "".join(f'<option value="{c}">{n}</option>' for c, n in LANG_NAMES)
     return f'''<header class="top"><div class="wrap bar">
 <a class="logo" href="./"><img src="brand/paskle-logo-header.png" alt="Paskle" width="600" height="234"></a>
-<nav class="links"><a href="./#exams" {T(d,"nav_exams")}</a><a href="./#how" {T(d,"nav_how")}</a></nav>
+<nav class="links"><a href="./#exams" {T(d,"nav_exams")}</a><a href="careers" {T(d,"nav_careers")}</a><a href="./#how" {T(d,"nav_how")}</a></nav>
 <label class="lang"><span class="sr" {T(d,"lang_label")}</span><select id="lang" aria-label="Language">{opts}</select></label>
 <a class="btn small" data-app="" href="/app" {T(d,"open_app")}</a>
 </div></header>
@@ -200,7 +209,7 @@ def share_icon():
 def footer(d):
     return f'''<footer class="foot"><div class="wrap">
 <p class="indep" {T(d,"indep")}</p>
-<nav><a href="privacy.html" {T(d,"privacy")}</a><a href="terms.html" {T(d,"terms")}</a><a href="delete-account.html" {T(d,"delete")}</a><a href="mailto:support@paskleapp.com" {T(d,"contact")}</a></nav>
+<nav><a href="careers" {T(d,"nav_careers")}</a><a href="privacy.html" {T(d,"privacy")}</a><a href="terms.html" {T(d,"terms")}</a><a href="delete-account.html" {T(d,"delete")}</a><a href="mailto:support@paskleapp.com" {T(d,"contact")}</a></nav>
 <p class="copy">© 2026 Lexcellent Solutions LLC</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -261,6 +270,11 @@ def home(D, d):
 </div></section>
 
 <section class="band alt"><div class="wrap sharebox">
+<div><h2 {T(d,"careers_h")}</h2><p {T(d,"careers_p")}</p></div>
+<div class="row"><a class="btn big" href="careers" {T(d,"careers_btn")}</a><a class="btn ghost big" href="cna-to-lpn-massachusetts" {T(d,"article_btn")}</a></div>
+</div></section>
+
+<section class="band"><div class="wrap sharebox">
 <div><h2 {T(d,"share_h")}</h2><p {T(d,"share_p")}</p></div>
 <button type="button" class="btn big icon" data-share="">{share_icon()}<span {T(d,"share_btn")}</span></button>
 </div></section>

@@ -4,9 +4,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Clean addresses: /app is the web app; /permit, /cna and /hha are the exam pages people share.
-RewriteRule ^(app|permit|cna|hha)/$ /$1 [R=301,L]
-RewriteRule ^(app|permit|cna|hha)$ $1.html [L]
+# Clean addresses: /app is the web app; /permit, /cna and /hha are the exam pages people share;
+# /careers is the career map and /cna-to-lpn-massachusetts is a guide.
+RewriteRule ^(app|permit|cna|hha|careers|cna-to-lpn-massachusetts)/$ /$1 [R=301,L]
+RewriteRule ^(app|permit|cna|hha|careers|cna-to-lpn-massachusetts)$ $1.html [L]
 # Typed /index.html goes to / (the condition stops a loop with the server's own index lookup)
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ / [R=301,L]
@@ -18,7 +19,7 @@ RedirectMatch 404 /\.git(/.*)?$
 
 # Always check for a new app page and service worker, so updates reach people quickly.
 <IfModule mod_headers.c>
-  <FilesMatch "^(index|app|permit|cna|hha)\.html$|^(sw\.js|manifest\.webmanifest)$">
+  <FilesMatch "^(index|app|permit|cna|hha|careers|cna-to-lpn-massachusetts)\.html$|^(sw\.js|manifest\.webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

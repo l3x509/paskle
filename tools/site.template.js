@@ -48,6 +48,8 @@
     if (cta && app.track) { cta.textContent = t("cta_continue"); cta.href = "/app"; }
     var sel = document.getElementById("lang");
     if (sel) sel.value = L;
+    // Pages that exist only in English for now say so to people reading the site in another language.
+    document.querySelectorAll("[data-ennote]").forEach(function (el) { el.hidden = L === "en"; });
   }
 
   function toast(msg) {

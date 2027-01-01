@@ -9,12 +9,12 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Paskle: CNA, HHA and Massachusetts permit practice</title>
-<meta name="description" content="Practice tests and study guides for the Massachusetts CNA, home health aide and Massachusetts learner's permit exams, in Kreyòl, French, Spanish and English, with every answer sourced.">
+<meta name="description" content="Practice tests and study guides for the Massachusetts CNA, home health aide and Massachusetts learner's permit exams, in Kreyòl, French, Spanish, Portuguese and English, with every answer sourced.">
 <link rel="canonical" href="https://paskleapp.com/app">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paskle">
 <meta property="og:title" content="Paskle: CNA, HHA and Massachusetts permit practice">
-<meta property="og:description" content="Practice tests and study guides in Kreyòl, French, Spanish and English, with the English beside every question.">
+<meta property="og:description" content="Practice tests and study guides in Kreyòl, French, Spanish, Portuguese and English, with the English beside every question.">
 <meta property="og:url" content="https://paskleapp.com/app">
 <meta property="og:image" content="https://paskleapp.com/brand/og-image.png">
 <meta property="og:image:width" content="1024">
@@ -714,7 +714,7 @@ function load(){const d={lang:"both",premium:false,hist:{}};try{const s=JSON.par
 const FIRST_RUN=(()=>{try{return !localStorage.getItem(KEY)}catch(e){return false}})();
 /* Português + English stays hidden until data/i18n-pt.js covers every string (node tools/i18n-check.js).
    To preview it early on one device: localStorage.setItem("paskle:pt-preview","1") and reload. */
-const PT_DONE=false;
+const PT_DONE=true;
 const PT_READY=PT_DONE||(()=>{try{return localStorage.getItem("paskle:pt-preview")==="1"}catch(e){return false}})();
 const S=load();
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -924,8 +924,8 @@ Object.assign(UI.en,{words:"Practice key terms",wordsSub:"Learn the English word
  drillScore:"{a} of {b} right",reviewWords:"Words to review",noWords:"Not enough words for this exam yet.",card:"Card",wordCtx:"Which word completes the sentence?",feedback:"Send feedback",rate:"Rate Paskle on Google Play"});
 Object.assign(UI.ht,{authSub2:"Sove pwogrè w epi kontinye sou telefòn oswa òdinatè w.",sendCode:"Voye yon kòd pou konekte nan imèl mwen",codeSent:"Nou voye yon kòd pou konekte bay {e}. Antre l anba a. Li ka pran yon minit pou l rive; gade nan dosye spam ou tou.",codeLabel:"Kòd pou konekte",confirmCode:"Konekte",resend:"Voye yon lòt kòd",otherEmail:"Sèvi ak yon lòt imèl",authErr:"Gen yon pwoblèm. Tcheke koneksyon w epi eseye ankò.",codeBad:"Kòd sa a pa mache. Tcheke l, oswa mande yon lòt.",tooMany:"Twòp eseye. Tann kèk minit, epi eseye ankò.",delFail:"Nou pa t ka efase kont ou. Tcheke koneksyon w epi eseye ankò."});
 Object.assign(UI.en,{authSub2:"Save your progress and pick it up on your phone or computer.",sendCode:"Email me a sign-in code",codeSent:"We sent a sign-in code to {e}. Enter it below. It can take a minute to arrive; check your spam folder too.",codeLabel:"Sign-in code",confirmCode:"Sign in",resend:"Send a new code",otherEmail:"Use a different email",authErr:"Something went wrong. Check your connection and try again.",codeBad:"That code didn't work. Check it, or send a new one.",tooMany:"Too many tries. Wait a few minutes, then try again.",delFail:"We couldn't delete your account. Check your connection and try again."});
-Object.assign(UI.ht,{shareCard:"Pataje pratik {exam} la ak yon zanmi",shareSub:"Etidye ansanm ede. Li gratis pou yo tou.",shareApp:"Pataje Paskle ak yon zanmi",shareTitle:"Pataje ak",shareText:"M ap pratike pou egzamen {exam} la ak Paskle. Li gratis, an Kreyòl, Fransè, Panyòl ak Anglè:",linkCopied:"Lyen an kopye. Kole l nan yon mesaj pou yon zanmi.",copyLink:"Kopye lyen sa a:"});
-Object.assign(UI.en,{shareCard:"Share {exam} practice with a friend",shareSub:"Studying together helps. It's free for them too.",shareApp:"Share Paskle with a friend",shareTitle:"Share with",shareText:"I'm practicing for the {exam} test with Paskle. It's free, in Kreyòl, French, Spanish and English:",linkCopied:"Link copied. Paste it in a message to a friend.",copyLink:"Copy this link:"});
+Object.assign(UI.ht,{shareCard:"Pataje pratik {exam} la ak yon zanmi",shareSub:"Etidye ansanm ede. Li gratis pou yo tou.",shareApp:"Pataje Paskle ak yon zanmi",shareTitle:"Pataje ak",shareText:"M ap pratike pou egzamen {exam} la ak Paskle. Li gratis, an Kreyòl, Fransè, Panyòl, Pòtigè ak Anglè:",linkCopied:"Lyen an kopye. Kole l nan yon mesaj pou yon zanmi.",copyLink:"Kopye lyen sa a:"});
+Object.assign(UI.en,{shareCard:"Share {exam} practice with a friend",shareSub:"Studying together helps. It's free for them too.",shareApp:"Share Paskle with a friend",shareTitle:"Share with",shareText:"I'm practicing for the {exam} test with Paskle. It's free, in Kreyòl, French, Spanish, Portuguese and English:",linkCopied:"Link copied. Paste it in a message to a friend.",copyLink:"Copy this link:"});
 Object.assign(UI.en,{estCover:"Practice {k} more topics to see your estimated score.",verdictMini:"A {n}-question mini exam. The real test has {N}."});
 
 /* ---------- Launch switches ----------

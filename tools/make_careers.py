@@ -471,11 +471,11 @@ def role_body(C, k, X):
     cta = ""
     if r.get("practice"):
         cta = (f'<div class="callout"><p><strong>{X.e("Getting ready for the exam?")}</strong> '
-               f'{X.e("Paskle has free {short} practice questions in Kreyòl, French, Spanish and English.", short=esc(X(short)))}</p>'
+               f'{X.e("Paskle has free {short} practice questions in Kreyòl, French, Spanish, Portuguese and English.", short=esc(X(short)))}</p>'
                f'<p>{practice_link(r["practice"], X.e("Start free practice"), "btn").strip()}</p></div>')
     elif k == "truck":
         cta = (f'<div class="callout"><p><strong>{X.e("Starting with your learner's permit?")}</strong> '
-               f'{X.e("Practice the Massachusetts permit test free on Paskle in Kreyòl, French, Spanish and English.")}</p>'
+               f'{X.e("Practice the Massachusetts permit test free on Paskle in Kreyòl, French, Spanish, Portuguese and English.")}</p>'
                f'<p>{practice_link("permit", X.e("Start permit practice"), "btn").strip()}</p></div>')
     guide = ""
     if r.get("guide"):

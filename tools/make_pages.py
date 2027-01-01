@@ -36,10 +36,10 @@ C = {
  "open_app": ("Open the app", "Louvri aplikasyon an", "Ouvrir l'application", "Abrir la aplicación"),
  "hero_eyebrow": ("CNA · Home health aide · Massachusetts permit", "CNA · Ed swen a domisil · Pèmi Massachusetts", "CNA · Aide à domicile · Permis du Massachusetts", "CNA · Asistente de salud en el hogar · Permiso de Massachusetts"),
  "hero_h1": ("Pass your exam in the language you know best.", "Pase egzamen w nan lang ou pi konnen an.", "Réussissez votre examen dans la langue que vous connaissez le mieux.", "Apruebe su examen en el idioma que mejor conoce."),
- "hero_p": ("Free practice tests and study guides in Kreyòl, French, Spanish and English. The English is right beside every question, so you also learn the words you'll see on the real test.",
-            "Tès pratik ak gid etid gratis an Kreyòl, Fransè, Panyòl ak Anglè. Anglè a toujou bò kote chak kesyon, konsa ou aprann mo ou pral wè nan vrè egzamen an tou.",
-            "Des tests d'entraînement et des guides d'étude gratuits en créole, français, espagnol et anglais. L'anglais est juste à côté de chaque question, pour apprendre aussi les mots du vrai examen.",
-            "Exámenes de práctica y guías de estudio gratis en criollo, francés, español e inglés. El inglés está al lado de cada pregunta, para que también aprenda las palabras del examen real."),
+ "hero_p": ("Free practice tests and study guides in Kreyòl, French, Spanish, Portuguese and English. The English is right beside every question, so you also learn the words you'll see on the real test.",
+            "Tès pratik ak gid etid gratis an Kreyòl, Fransè, Panyòl, Pòtigè ak Anglè. Anglè a toujou bò kote chak kesyon, konsa ou aprann mo ou pral wè nan vrè egzamen an tou.",
+            "Des tests d'entraînement et des guides d'étude gratuits en créole, français, espagnol, portugais et anglais. L'anglais est juste à côté de chaque question, pour apprendre aussi les mots du vrai examen.",
+            "Exámenes de práctica y guías de estudio gratis en criollo, francés, español, portugués e inglés. El inglés está al lado de cada pregunta, para que también aprenda las palabras del examen real."),
  "cta_start": ("Start practicing free", "Kòmanse pratike gratis", "Commencer gratuitement", "Empezar a practicar gratis"),
  "cta_continue": ("Continue studying", "Kontinye etidye", "Continuer à étudier", "Seguir estudiando"),
  "cta_android": ("Get the Android app", "Pran aplikasyon Android lan", "Obtenir l'application Android", "Obtener la aplicación Android"),
@@ -74,14 +74,14 @@ C = {
  "share_h": ("Studying with a friend?", "W ap etidye ak yon zanmi?", "Vous étudiez avec un ami ?", "¿Estudia con un amigo?"),
  "share_p": ("Send them a link to the same practice. It's free for them too.", "Voye yon lyen ba yo pou menm pratik la. Li gratis pou yo tou.", "Envoyez-lui un lien vers le même entraînement. C'est gratuit pour lui aussi.", "Envíele un enlace a la misma práctica. También es gratis para él."),
  "share_btn": ("Share Paskle", "Pataje Paskle", "Partager Paskle", "Compartir Paskle"),
- "share_home": ("Free practice for the CNA, home health aide and Massachusetts permit tests, in Kreyòl, French, Spanish and English:",
-                "Pratik gratis pou egzamen CNA, ed swen a domisil ak pèmi Massachusetts, an Kreyòl, Fransè, Panyòl ak Anglè:",
-                "Entraînement gratuit aux examens CNA, d'aide à domicile et du permis du Massachusetts, en créole, français, espagnol et anglais :",
-                "Práctica gratis para los exámenes CNA, de asistente de salud en el hogar y del permiso de Massachusetts, en criollo, francés, español e inglés:"),
- "share_exam": ("I'm practicing for the {exam} test with Paskle. It's free, in Kreyòl, French, Spanish and English:",
-                "M ap pratike pou egzamen {exam} la ak Paskle. Li gratis, an Kreyòl, Fransè, Panyòl ak Anglè:",
-                "Je m'entraîne pour l'examen {exam} avec Paskle. C'est gratuit, en créole, français, espagnol et anglais :",
-                "Estoy practicando para el examen {exam} con Paskle. Es gratis, en criollo, francés, español e inglés:"),
+ "share_home": ("Free practice for the CNA, home health aide and Massachusetts permit tests, in Kreyòl, French, Spanish, Portuguese and English:",
+                "Pratik gratis pou egzamen CNA, ed swen a domisil ak pèmi Massachusetts, an Kreyòl, Fransè, Panyòl, Pòtigè ak Anglè:",
+                "Entraînement gratuit aux examens CNA, d'aide à domicile et du permis du Massachusetts, en créole, français, espagnol, portugais et anglais :",
+                "Práctica gratis para los exámenes CNA, de asistente de salud en el hogar y del permiso de Massachusetts, en criollo, francés, español, portugués e inglés:"),
+ "share_exam": ("I'm practicing for the {exam} test with Paskle. It's free, in Kreyòl, French, Spanish, Portuguese and English:",
+                "M ap pratike pou egzamen {exam} la ak Paskle. Li gratis, an Kreyòl, Fransè, Panyòl, Pòtigè ak Anglè:",
+                "Je m'entraîne pour l'examen {exam} avec Paskle. C'est gratuit, en créole, français, espagnol, portugais et anglais :",
+                "Estoy practicando para el examen {exam} con Paskle. Es gratis, en criollo, francés, español, portugués e inglés:"),
  "copied": ("Link copied. Paste it in a message to a friend.", "Lyen an kopye. Kole l nan yon mesaj pou yon zanmi.", "Lien copié. Collez-le dans un message à un ami.", "Enlace copiado. Péguelo en un mensaje a un amigo."),
  "indep": ("Paskle is an independent study tool. It is not affiliated with the Massachusetts RMV, the Department of Public Health or any testing company. Content comes from free public sources, cited in the app.",
            "Paskle se yon zouti etid endepandan. Li pa gen okenn lyen ak RMV Massachusetts, Depatman Sante Piblik la oswa okenn konpayi egzamen. Kontni an soti nan sous piblik gratis, epi chak sous site nan aplikasyon an.",
@@ -93,10 +93,10 @@ C = {
  "contact": ("Contact", "Kontak", "Contact", "Contacto"),
  # exam pages
  "ex_eyebrow": ("Free exam practice", "Pratik egzamen gratis", "Entraînement gratuit", "Práctica de examen gratis"),
- "ex_p": ("{n} practice questions with study guides, in Kreyòl, French, Spanish or English, with the English beside every question.",
-          "{n} kesyon pratik ak gid etid, an Kreyòl, Fransè, Panyòl oswa Anglè, ak Anglè a bò kote chak kesyon.",
-          "{n} questions d'entraînement avec des guides d'étude, en créole, français, espagnol ou anglais, avec l'anglais à côté de chaque question.",
-          "{n} preguntas de práctica con guías de estudio, en criollo, francés, español o inglés, con el inglés al lado de cada pregunta."),
+ "ex_p": ("{n} practice questions with study guides, in Kreyòl, French, Spanish, Portuguese or English, with the English beside every question.",
+          "{n} kesyon pratik ak gid etid, an Kreyòl, Fransè, Panyòl, Pòtigè oswa Anglè, ak Anglè a bò kote chak kesyon.",
+          "{n} questions d'entraînement avec des guides d'étude, en créole, français, espagnol, portugais ou anglais, avec l'anglais à côté de chaque question.",
+          "{n} preguntas de práctica con guías de estudio, en criollo, francés, español, portugués o inglés, con el inglés al lado de cada pregunta."),
  "ex_start": ("Start {code} practice", "Kòmanse pratik {code}", "Commencer l'entraînement {code}", "Empezar la práctica de {code}"),
  "ex_share": ("Share with a friend", "Pataje ak yon zanmi", "Partager avec un ami", "Compartir con un amigo"),
  "about_h": ("About the test", "Sou egzamen an", "À propos de l'examen", "Sobre el examen"),
@@ -120,7 +120,7 @@ C_PT = {
  "open_app": "Abrir o aplicativo",
  "hero_eyebrow": "CNA · Auxiliar de saúde domiciliar · Permissão de Massachusetts",
  "hero_h1": "Passe na sua prova no idioma que você conhece melhor.",
- "hero_p": "Simulados e guias de estudo gratuitos em crioulo haitiano, francês, espanhol e inglês. O inglês fica ao lado de cada pergunta, para você aprender também as palavras da prova real.",
+ "hero_p": "Simulados e guias de estudo gratuitos em crioulo haitiano, francês, espanhol, português e inglês. O inglês fica ao lado de cada pergunta, para você aprender também as palavras da prova real.",
  "cta_start": "Comece a praticar grátis",
  "cta_continue": "Continuar estudando",
  "cta_android": "Baixar o app para Android",
@@ -155,8 +155,8 @@ C_PT = {
  "share_h": "Estudando com um amigo?",
  "share_p": "Envie um link para a mesma prática. Também é grátis para ele.",
  "share_btn": "Compartilhar o Paskle",
- "share_home": "Prática grátis para as provas de CNA, auxiliar de saúde domiciliar e permissão de Massachusetts, em crioulo haitiano, francês, espanhol e inglês:",
- "share_exam": "Estou praticando para a prova {exam} com o Paskle. É grátis, em crioulo haitiano, francês, espanhol e inglês:",
+ "share_home": "Prática grátis para as provas de CNA, auxiliar de saúde domiciliar e permissão de Massachusetts, em crioulo haitiano, francês, espanhol, português e inglês:",
+ "share_exam": "Estou praticando para a prova {exam} com o Paskle. É grátis, em crioulo haitiano, francês, espanhol, português e inglês:",
  "copied": "Link copiado. Cole em uma mensagem para um amigo.",
  "indep": "O Paskle é uma ferramenta de estudo independente. Não tem vínculo com o RMV de Massachusetts, o Departamento de Saúde Pública nem nenhuma empresa de provas. O conteúdo vem de fontes públicas gratuitas, citadas no aplicativo.",
  "privacy": "Privacidade",
@@ -164,7 +164,7 @@ C_PT = {
  "delete": "Excluir conta",
  "contact": "Contato",
  "ex_eyebrow": "Prática grátis para a prova",
- "ex_p": "{n} perguntas de prática com guias de estudo, em crioulo haitiano, francês, espanhol ou inglês, com o inglês ao lado de cada pergunta.",
+ "ex_p": "{n} perguntas de prática com guias de estudo, em crioulo haitiano, francês, espanhol, português ou inglês, com o inglês ao lado de cada pergunta.",
  "ex_start": "Começar a prática de {code}",
  "ex_share": "Compartilhar com um amigo",
  "about_h": "Sobre a prova",
@@ -177,17 +177,17 @@ C_PT = {
 
 LANGS = ["en", "ht", "fr", "es", "pt"]
 LANG_NAMES = [("ht", "Kreyòl"), ("fr", "Français"), ("es", "Español"), ("pt", "Português"), ("en", "English")]
-MODE_NAMES = ["Kreyòl + English", "Français + English", "Español + English", "English"]
+MODE_NAMES = ["Kreyòl + English", "Français + English", "Español + English", "Português + English", "English"]
 
 META = {
  "home": ("Paskle: free CNA, HHA and Massachusetts permit practice in Kreyòl, French and Spanish",
-          "Free practice tests and study guides for the CNA, home health aide and Massachusetts learner's permit exams, in Kreyòl, French, Spanish and English, with the English beside every question."),
+          "Free practice tests and study guides for the CNA, home health aide and Massachusetts learner's permit exams, in Kreyòl, French, Spanish, Portuguese and English, with the English beside every question."),
  "permit": ("Massachusetts permit practice test in Kreyòl, French and Spanish | Paskle",
-            "Free Massachusetts learner's permit practice: questions from the Massachusetts Driver's Manual, road signs and a timed practice test, in Kreyòl, French, Spanish and English."),
+            "Free Massachusetts learner's permit practice: questions from the Massachusetts Driver's Manual, road signs and a timed practice test, in Kreyòl, French, Spanish, Portuguese and English."),
  "cna": ("CNA practice test in Kreyòl, French and Spanish | Paskle",
-         "Free CNA practice for the Massachusetts written exam: questions by topic, study guides and a timed 60-question practice exam, in Kreyòl, French, Spanish and English."),
+         "Free CNA practice for the Massachusetts written exam: questions by topic, study guides and a timed 60-question practice exam, in Kreyòl, French, Spanish, Portuguese and English."),
  "hha": ("Home health aide (HHA) practice in Kreyòl, French and Spanish | Paskle",
-         "Free home health aide practice covering all 14 federal training subjects, with study guides and a practice exam, in Kreyòl, French, Spanish and English."),
+         "Free home health aide practice covering all 14 federal training subjects, with study guides and a practice exam, in Kreyòl, French, Spanish, Portuguese and English."),
 }
 
 esc = lambda s: html.escape(str(s), quote=True)
@@ -310,7 +310,7 @@ def home(D, d):
     cards = "\n".join(exam_card(t, D[t], d) for t in EXAMS)
     soon = "".join(f'<article class="exam soon"><span class="code">{esc(x["code"])}</span><h3 {T(d,t+".name")}</h3><p><span class="pill" {T(d,"soon")}</span></p></article>' for t, x in D.items() if t != "faq" and x["soon"])
     feats = "".join(f'<div class="feat"><h3 {T(d,f"f{i}_h")}</h3><p {T(d,f"f{i}_p")}</p></div>' for i in range(1, 7))
-    modes = "".join(f'<li lang="{c}">{esc(n)}</li>' for c, n in zip(["ht", "fr", "es", "en"], MODE_NAMES))
+    modes = "".join(f'<li lang="{c}">{esc(n)}</li>' for c, n in zip(["ht", "fr", "es", "pt", "en"], MODE_NAMES))
     title, desc = META["home"]
     return head("home", title, desc, SITE) + header(d) + f'''<main>
 <section class="hero"><div class="wrap grid">

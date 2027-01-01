@@ -4568,7 +4568,7 @@
 "Studying together helps. It's free for them too.": "Estudiar juntos ayuda. También es gratis para ellos.",
 "Share Paskle with a friend": "Compartir Paskle con un amigo",
 "Share with": "Compartir con",
-"I'm practicing for the {exam} test with Paskle. It's free, in Kreyòl, French, Spanish and English:": "Estoy practicando para el examen {exam} con Paskle. Es gratis, en criollo, francés, español e inglés:",
+"I'm practicing for the {exam} test with Paskle. It's free, in Kreyòl, French, Spanish, Portuguese and English:": "Estoy practicando para el examen {exam} con Paskle. Es gratis, en criollo, francés, español, portugués e inglés:",
 "Link copied. Paste it in a message to a friend.": "Enlace copiado. Péguelo en un mensaje a un amigo.",
 "Copy this link:": "Copie este enlace:"
 };

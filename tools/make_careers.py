@@ -670,7 +670,7 @@ def map_body(C, X):
 <div class="filters" data-map role="group" aria-label="{X.e("Start from")}">
 <span class="flabel">{X.e("Start from:")}</span>{chips}</div>
 {field_chips(C, X, "data-mfield")}
-<p class="maplegend"><span class="lg solid"></span> {X.e("Next step: builds straight on the job")} <span class="lg dashed"></span> {X.e("Needs a new school program or apprenticeship")}</p>
+<p class="maplegend"><span class="li"><span class="lg solid"></span> {X.e("Next step: builds straight on the job")}</span> <span class="li"><span class="lg dashed"></span> {X.e("Needs a new school program or apprenticeship")}</span></p>
 <p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
 <div class="mapcols">
 <section><h2 class="colh">{X.e("Where you can start")}</h2><ol class="mcol">{col1}</ol></section>

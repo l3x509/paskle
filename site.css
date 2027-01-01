@@ -237,9 +237,21 @@ sup.ref a:hover{color:var(--fg);text-decoration:underline}
 .lt-next{border-color:var(--brass)}
 .lt-school{border-style:dashed}
 .maplegend{font-size:.92rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 0}
-.maplegend .lg{display:inline-block;width:26px;height:14px;border-radius:5px;border:3px solid var(--brass);vertical-align:middle}
+.maplegend .li{display:inline-flex;align-items:center;gap:6px}
+.maplegend .lg{flex:none;display:inline-block;width:26px;height:14px;border-radius:5px;border:3px solid var(--brass);vertical-align:middle}
 .maplegend .lg.dashed{border-style:dashed}
 .mapcols.picked .mnode.far{opacity:1;outline:3px dashed var(--brass);outline-offset:2px}
+
+/* two rows of chips, two shades of blue: where you start, then the field */
+[data-pick],[data-filter]{--c-bg:#E6EEFC;--c-line:#A9C1EE;--c-ink:#1A3F86;--c-on:#2452B3}
+[data-mfield],[data-field]{--c-bg:#E1F3F9;--c-line:#93CDE2;--c-ink:#0B4F6C;--c-on:#0E6F93}
+@media (prefers-color-scheme:dark){
+  [data-pick],[data-filter]{--c-bg:#1B2C55;--c-line:#3F5FA8;--c-ink:#C9D8FA;--c-on:#3B6FD8}
+  [data-mfield],[data-field]{--c-bg:#10344A;--c-line:#2E7FA3;--c-ink:#BFE6F5;--c-on:#136F93}
+}
+.fchip[data-pick],.fchip[data-filter],.fchip[data-mfield],.fchip[data-field]{background:var(--c-bg);border-color:var(--c-line);color:var(--c-ink)}
+.fchip[data-pick][aria-pressed="true"],.fchip[data-filter][aria-pressed="true"],.fchip[data-mfield][aria-pressed="true"],.fchip[data-field][aria-pressed="true"]{background:var(--c-on);border-color:var(--c-on);color:#fff}
+.mapcols section[hidden]{display:none}
 
 /* footer */
 .foot{background:var(--navy);color:var(--on-navy-2);padding:36px 0;font-size:.95rem}

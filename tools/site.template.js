@@ -189,6 +189,9 @@
       if (shown && hit) n++;
       if (shown && far) m++;
     });
+    cols.querySelectorAll("section").forEach(function (sec) {
+      sec.hidden = !sec.querySelector(".mnode:not([hidden])");
+    });
     var names = {};
     try { names = JSON.parse(out.getAttribute("data-names") || "{}"); } catch (e) {}
     if (v === "fresh") out.textContent = (out.getAttribute("data-count-fresh") || "").replace("{n}", n);
@@ -202,7 +205,7 @@
     var g = e.target.closest("[data-field]");
     if (g) { filterJobs(null, g.dataset.field); return; }
     var p = e.target.closest("[data-pick]");
-    if (p) { pickMap(p.dataset.pick, null); count("map_pick", p.dataset.pick || "all"); return; }
+    if (p) { pickMap(p.dataset.pick, ""); count("map_pick", p.dataset.pick || "all"); return; }
     var h = e.target.closest("[data-mfield]");
     if (h) { pickMap(null, h.dataset.mfield); }
   });

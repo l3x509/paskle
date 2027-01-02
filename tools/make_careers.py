@@ -527,6 +527,8 @@ def careers_body(C, X):
     shows = [("all", "All jobs"), ("entry", "Entry-level"), ("dest", "About $80,000 or more"), ("nodegree", "No college degree"), ("practice", "Practice free on Paskle")]
     show_short = {"all": "All", "entry": "Entry-level", "dest": "$80k+", "nodegree": "No degree", "practice": "Practice free"}
     show_chips = "".join(f'<button type="button" class="fchip small" data-filter="{v}" aria-pressed="{"true" if v == "all" else "false"}" title="{X.e(t)}" aria-label="{X.e(t)}">{X.e(show_short[v])}</button>' for v, t in shows)
+    seg = (f'<div class="seg" role="group" aria-label="{X.e("View")}"><button type="button" data-view="map" aria-pressed="true">{X.e("Map")}</button>'
+           f'<button type="button" data-view="list" aria-pressed="false">{X.e("List")}</button></div>')
     show_opts = "".join(f'<option value="{v}">{X.e(t)}</option>' for v, t in shows)
     used = [g for g in GROUP_ORDER if any(r["group"] == g for r in R.values())]
     field_opts = f'<option value="">{X.e("All fields")}</option>' + "".join(f'<option value="{g}">{X.e(C["groups"][g])}</option>' for g in used)
@@ -551,12 +553,12 @@ def careers_body(C, X):
 
 <div class="chiprows">
 {field_chips(C, X, "data-field")}
-<div class="filters shows" role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{show_chips}</div>
+<div class="filters shows" role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{show_chips}{seg}</div>
 </div>
 <div class="toolbar">
 <label class="sel"><span>{X.e("Field:")}</span><select data-field-select>{field_opts}</select></label>
 <label class="sel"><span>{X.e("Show:")}</span><select data-filter-select>{show_opts}</select></label>
-<div class="seg" role="group" aria-label="{X.e("View")}"><button type="button" data-view="map" aria-pressed="true">{X.e("Map")}</button><button type="button" data-view="list" aria-pressed="false">{X.e("List")}</button></div>
+{seg}
 </div>
 <div class="subbar">
 <p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}" data-count-start="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>

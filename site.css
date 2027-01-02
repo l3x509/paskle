@@ -355,5 +355,7 @@ button.door[aria-pressed="true"] span{color:var(--on-navy-2)}
 .chiprows .filters{flex-wrap:nowrap;gap:6px;white-space:nowrap}
 .chiprows .fchip.small{flex:none;min-height:34px;font-size:.84rem;padding:4px 11px}
 .chiprows .flabel{flex:none;min-width:48px}
-@media (min-width:1100px){.toolbar .sel{display:none}.toolbar{margin-top:12px;border-top:0;padding-top:0}.toolbar .seg{margin-left:0}}
+@media (min-width:1100px){.toolbar{display:none}.subbar{margin-top:14px}}
+.chiprows .shows .seg{margin-left:auto;flex:none}
+.chiprows .shows .seg button{min-height:34px;padding:4px 16px;font-size:.88rem}
 @media (max-width:1099px){.chiprows{display:none}}

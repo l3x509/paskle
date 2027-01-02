@@ -520,7 +520,6 @@ def careers_body(C, X):
                         for v, t, s in doors)
     names = {"cna": X("CNA"), "hha": X("Home health aide"), "license": X("Driver's license"), "fresh": X("Starting fresh")}
     shows = [("all", "All jobs"), ("entry", "Entry-level"), ("dest", "About $80,000 or more"), ("nodegree", "No college degree"), ("practice", "Practice free on Paskle")]
-    show_chips = "".join(f'<button type="button" class="fchip small" data-filter="{v}" aria-pressed="{"true" if v == "all" else "false"}">{X.e(t)}</button>' for v, t in shows)
     show_opts = "".join(f'<option value="{v}">{X.e(t)}</option>' for v, t in shows)
     used = [g for g in GROUP_ORDER if any(r["group"] == g for r in R.values())]
     field_opts = f'<option value="">{X.e("All fields")}</option>' + "".join(f'<option value="{g}">{X.e(C["groups"][g])}</option>' for g in used)
@@ -543,10 +542,6 @@ def careers_body(C, X):
 {finder_html(C, X, c)}
 </details>
 
-<div class="chiprows">
-{field_chips(C, X, "data-field")}
-<div class="filters shows" role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{show_chips}</div>
-</div>
 <div class="toolbar">
 <label class="sel"><span>{X.e("Field:")}</span><select data-field-select>{field_opts}</select></label>
 <label class="sel"><span>{X.e("Show:")}</span><select data-filter-select>{show_opts}</select></label>

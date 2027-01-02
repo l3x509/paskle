@@ -831,12 +831,17 @@ def role_body(C, k, X):
         if went:
             paths += f'<div><h3>{X.e("Where this job can lead")}</h3><ul class="joblist">{job_links(went, r.get("next_type"))}</ul></div>'
         paths += "</div>"
-    related = [j for j in sorted(ORDER, key=lambda j: -med(R[j]))
-               if j not in used and R[j]["group"] == r["group"]][:6]
-    more = [j for j in sorted(ORDER, key=lambda j: -med(R[j]))
-            if j not in used and j not in related and R[j]["tier"] == "dest"][:max(0, 6 - len(related))]
-    related_html = (f'<h2>{X.e("Related careers")}</h2><ul class="joblist cols">{job_links(related + more)}</ul>'
-                    f'<p class="more"><a href="/careers?job={k}#explore">{X.e("See this job on the career map")}</a></p>')
+    # Related: the same field first, then close fields. Never filler from unrelated fields.
+    fam = {"nursing": "care", "health": "care", "imaging": "care", "trades": "build", "manufacturing": "build", "office": "desk", "service": "desk"}
+    f0 = fam.get(r["group"], r["group"])
+    byp = sorted(ORDER, key=lambda j: -med(R[j]))
+    related = ([j for j in byp if j not in used and R[j]["group"] == r["group"]]
+               + [j for j in byp if j not in used and R[j]["group"] != r["group"] and fam.get(R[j]["group"], R[j]["group"]) == f0])[:6]
+    # When a field has few jobs on the site, show jobs people start the same way instead (same entry class).
+    same = [j for j in byp if j not in used and j not in related and entry_class(R[j]) == ec][:6] if not related else []
+    related_html = ((f'<h2>{X.e("Related careers")}</h2><ul class="joblist cols">{job_links(related)}</ul>' if related else "")
+                    + (f'<h2>{X.e("Other jobs you can start the same way")}</h2><p class="muted"><span class="cls cls-{ec}">{X.e(CLASSES[ec][0])}</span></p><ul class="joblist cols">{job_links(same)}</ul>' if same else "")
+                    + f'<p class="more"><a href="/careers?job={k}#explore">{X.e("See this job on the career map")}</a></p>')
 
     cta = ""
     if r.get("practice"):

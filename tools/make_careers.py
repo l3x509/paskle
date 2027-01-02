@@ -520,8 +520,9 @@ def careers_body(C, X):
                         for v, t, s in doors)
     names = {"cna": X("CNA"), "hha": X("Home health aide"), "license": X("Driver's license"), "fresh": X("Starting fresh")}
     shows = [("all", "All jobs"), ("entry", "Entry-level"), ("dest", "About $80,000 or more"), ("nodegree", "No college degree"), ("practice", "Practice free on Paskle")]
-    show_chips = "".join(f'<button type="button" class="fchip small" data-filter="{v}" aria-pressed="{"true" if v == "all" else "false"}">{X.e(t)}</button>'
-                         for v, t in shows)
+    show_opts = "".join(f'<option value="{v}">{X.e(t)}</option>' for v, t in shows)
+    used = [g for g in GROUP_ORDER if any(r["group"] == g for r in R.values())]
+    field_opts = f'<option value="">{X.e("All fields")}</option>' + "".join(f'<option value="{g}">{X.e(C["groups"][g])}</option>' for g in used)
     lic = (f'<li class="mnode" data-key="license" data-group="driving" data-kind="entry" data-class="A" data-practice data-near="fresh" data-far="" data-self="license">'
            f'<span class="nm">{X.e("Driver\'s license")}</span>'
            f'<span class="how">{X.e("Learner\'s permit, then a Class D license")}{c.sup(permit_track["pre_src"])}</span>'
@@ -536,23 +537,23 @@ def careers_body(C, X):
 <section class="band" id="explore"><div class="wrap">
 <h2>{X.e("Where are you starting?")}</h2>
 <div class="doors" role="group" aria-label="{X.e("Start from")}">{door_html}</div>
-<p class="doorlinks"><button type="button" class="linkbtn" data-pick="" aria-pressed="true">{X.e("Show every job")}</button></p>
-
-<details class="finderbox" id="finder"><summary>{X.e("Find your best matches: 3 quick questions")}</summary>
+<details class="finderbox" id="finder"><summary>{X.e("Not sure where to start? Answer 3 quick questions")}</summary>
 <p class="muted">{X.e("Nothing is saved or sent. Your answers stay on this page.")}</p>
 {finder_html(C, X, c)}
 </details>
 
-{field_chips(C, X, "data-field")}
-<div class="filters shows" role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{show_chips}</div>
-
-<div class="viewbar">
+<div class="toolbar">
+<label class="sel"><span>{X.e("Field:")}</span><select data-field-select>{field_opts}</select></label>
+<label class="sel"><span>{X.e("Show:")}</span><select data-filter-select>{show_opts}</select></label>
 <div class="seg" role="group" aria-label="{X.e("View")}"><button type="button" data-view="map" aria-pressed="true">{X.e("Map")}</button><button type="button" data-view="list" aria-pressed="false">{X.e("List")}</button></div>
+</div>
+<div class="subbar">
+<p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}" data-count-start="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
+<button type="button" class="linkbtn" data-clear hidden>{X.e("Clear filters")}</button>
 {class_key(X)}
 </div>
 <p class="maplegend"><span class="li"><span class="lg solid"></span> {X.e("Next step: builds straight on the job")}</span> <span class="li"><span class="lg dashed"></span> {X.e("Needs a new school program or apprenticeship")}</span></p>
-<p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}" data-count-start="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
-<p class="muted fnone" hidden>{X.e("No jobs match these filters. Try All fields or All jobs.")}</p>
+<p class="muted fnone" hidden>{X.e("No jobs match these filters.")} <button type="button" class="linkbtn" data-clear>{X.e("Clear filters")}</button></p>
 
 <div class="mapcols" data-view-pane="map">
 <section><h3 class="colh">{X.e("Where you can start")}</h3><ol class="mcol">{col1}</ol></section>

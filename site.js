@@ -168,7 +168,11 @@
   function careersInit() {
     var ex = document.getElementById("explore");
     if (!ex || !ex.querySelector("[data-view-pane]")) return;
-    press("data-pick", CS.pick); press("data-field", CS.field); press("data-filter", CS.show); press("data-view", CS.view);
+    press("data-pick", CS.pick); press("data-view", CS.view);
+    var fsel = ex.querySelector("[data-field-select]"), ssel = ex.querySelector("[data-filter-select]");
+    if (fsel) fsel.value = CS.field; if (ssel) ssel.value = CS.show;
+    var dirty = !!(CS.pick || CS.field || CS.show !== "all");
+    ex.querySelectorAll(".subbar [data-clear]").forEach(function (b) { b.hidden = !dirty; });
     var v = CS.pick, n = 0, m = 0, shown = 0, total = 0;
     var mapPane = ex.querySelector('[data-view-pane="map"]'), listPane = ex.querySelector('[data-view-pane="list"]');
     mapPane.hidden = CS.view !== "map"; listPane.hidden = CS.view !== "list";
@@ -200,15 +204,15 @@
     ex.querySelector(".fnone").hidden = shown > 0;
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-pick],[data-field],[data-filter],[data-view],[data-open-finder]");
+    var b = e.target.closest("[data-pick],[data-view],[data-clear],[data-open-finder]");
     if (!b || b.closest(".finder")) return;
     if (b.hasAttribute("data-open-finder")) { var fb = document.getElementById("finder"); if (fb) fb.open = true; return; }
-    if (b.hasAttribute("data-pick")) {
-      CS.pick = b.dataset.pick; CS.field = ""; CS.show = "all"; CS.job = "";
+    if (b.hasAttribute("data-clear")) { CS.pick = ""; CS.field = ""; CS.show = "all"; CS.job = ""; }
+    else if (b.hasAttribute("data-pick")) {
+      // a second tap on the chosen start clears it
+      CS.pick = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.pick; CS.field = ""; CS.show = "all"; CS.job = "";
       count("map_pick", CS.pick || "all");
-    } else if (b.hasAttribute("data-field")) CS.field = b.dataset.field;
-    else if (b.hasAttribute("data-filter")) CS.show = b.dataset.filter;
-    else if (b.hasAttribute("data-view")) { CS.view = b.dataset.view; count("careers_view", CS.view); }
+    } else if (b.hasAttribute("data-view")) { CS.view = b.dataset.view; count("careers_view", CS.view); }
     careersInit();
     if (b.classList.contains("door")) {
       var fc = document.querySelector("#explore .fcount");
@@ -216,6 +220,9 @@
     }
   });
   document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.matches && t.matches("[data-field-select]")) { CS.field = t.value; careersInit(); return; }
+    if (t.matches && t.matches("[data-filter-select]")) { CS.show = t.value; careersInit(); return; }
     var fm = e.target.closest && e.target.closest("[data-finder]");
     if (fm) fm.querySelector(".ferr").textContent = "";
   });

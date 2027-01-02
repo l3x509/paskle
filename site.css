@@ -383,3 +383,10 @@ button.door[aria-pressed="true"] span{color:var(--on-navy-2)}
   .chiprows .fchip.small{min-height:40px}
   .chiprows .shows .seg button{min-height:40px}
 }
+/* Your path box on each job page */
+.yourpath{margin:28px 0}
+.yourpath .ladder .node.here-node{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass) inset}
+.yourpath .here{flex:1 1 100%;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brass)}
+.yourpath .node.pre{border-style:dashed}
+.yourpath .node.pre .chips{flex:1 1 100%}
+.chip.plain{background:transparent}

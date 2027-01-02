@@ -606,12 +606,6 @@ def careers_body(C, X):
 <p class="muted">{X.e('"Median" means half of the people in that job in Massachusetts earn more and half earn less. New workers usually start lower.')}</p>
 </div></section>
 
-<section class="band alt" id="ladders"><div class="wrap">
-<h2>{X.e("Step-by-step ladders")}</h2>
-<p class="muted">{X.e("The exact steps from CNA, home health aide or a driver's license, with what each move takes.")}</p>
-<div class="tracks">{tracks_html(C, X, c)}</div>
-</div></section>
-
 {money_band(C, X, c)}
 
 {check_band(C, X, c)}'''
@@ -700,6 +694,82 @@ def finder_html(C, X, c):
 
 
 # ---------- one page per job ----------
+# ---------- "Your path" on every job page: built from the same links as the map ----------
+def needs_text(r):
+    return r.get("needs") or r["steps"][0]["text"]
+
+
+def chain_from(C, E, k, depth=2):
+    """The main ladder up from a job: each time, the closest higher-paying next step or specialty."""
+    R, out, cur = C["roles"], [], k
+    for _ in range(depth):
+        opts = [j for j, t in E.get(cur, {}).items() if t != "school" and j in R and j != k and j not in out and med(R[j]) > med(R[cur])]
+        if not opts:
+            break
+        cur = min(opts, key=lambda j: med(R[j]))
+        out.append(cur)
+    return out
+
+
+def path_html(C, X, k):
+    R, E = C["roles"], edges(C)
+    r = R[k]
+
+    def chip(j):
+        rj = R[j]
+        pay = f' <b>{X.money(med(rj))}</b>' if med(rj) else ""
+        return f'<a class="chip" href="{url(rj)}">{X.e(rj["name"])}{pay}</a>'
+
+    def node(j, cls):
+        rj = R[j]
+        pr = practice_link(rj["practice"], X.e("Practice free")) if rj.get("practice") else ""
+        here = f'<span class="here">{X.e("This job")}</span>' if j == k else ""
+        name = f'<span class="nm">{X.e(rj["name"])}</span>' if j == k else f'<a class="nm" href="{url(rj)}">{X.e(rj["name"])}</a>'
+        return f'<li class="node {cls}">{here}{name}{pay_html(X, rj, "median")}{pr}</li>'
+
+    # How people get here: the jobs that lead here, a driver's license, or no experience at all.
+    came = sorted([j for j, d in E.items() if k in d and j != k], key=lambda j: med(R[j]) if j in R else -1)
+    froms = []
+    for j in came:
+        froms.append(f'<span class="chip plain">{X.e("Driver's license")}</span>' if j == "license" else chip(j))
+    if entry_class(r) in ("A", "B", "C"):
+        froms.append(f'<a class="chip plain" href="/careers?from=fresh#explore">{X.e("Starting fresh")}</a>')
+    lis = []
+    if froms:
+        lis.append(f'<li class="node pre"><span class="nm">{X.e("How people get here")}</span><span class="chips">{"".join(froms)}</span></li>')
+        lis.append(f'<li class="step"><span class="how">{X.e(needs_text(r))}</span></li>')
+    lis.append(node(k, "start here-node"))
+    main = chain_from(C, E, k)
+    for j in main:
+        lis.append(f'<li class="step"><span class="how">{X.e(needs_text(R[j]))}</span></li>')
+        lis.append(node(j, "goal" if R[j]["tier"] == "dest" else ""))
+
+    # Everything else this job links to, by kind of move.
+    went = {j: t for j, t in E.get(k, {}).items() if j in R and j not in main and j != k}
+    groups = []
+    near = sorted([j for j, t in went.items() if t != "school"], key=lambda j: -med(R[j]))
+    school = sorted([j for j, t in went.items() if t == "school"], key=lambda j: -med(R[j]))
+    if near:
+        groups.append((X.e("Other next steps"), near))
+    if school:
+        groups.append((X.e("With a new school program or apprenticeship"), school))
+    # Jobs with few links also get higher-paying jobs that need training but no experience in this job.
+    shown = set(main) | set(went) | {k}
+    if len(shown) - 1 < 3:
+        cand = [j for j, rj in R.items() if j not in shown and rj["tier"] == "dest" and med(rj) > med(r)
+                and entry_class(rj) in ("A", "B", "C", "D")]
+        fam = {"nursing": "care", "health": "care", "imaging": "care", "trades": "build", "manufacturing": "build"}
+        f0 = fam.get(r["group"], r["group"])
+        cand.sort(key=lambda j: (R[j]["group"] != r["group"], fam.get(R[j]["group"], R[j]["group"]) != f0, entry_class(R[j]) == "D", -med(R[j])))
+        extra = cand[:3]
+        if extra:
+            groups.append((X.e("Or train for a higher-paying job. These need a new program or on-the-job training, but no experience in this job."), extra))
+    used = shown | {j for _, js in groups for j in js} | set(c for c in came if c in R)
+    br = "".join(f'<div class="branches"><p>{t}</p><div class="chips">{"".join(chip(j) for j in js)}</div></div>' for t, js in groups)
+    return (f'<section class="yourpath"><h2>{X.e("Your path")}</h2><ol class="ladder">{"".join(lis)}</ol>{br}'
+            f'<p class="more"><a href="/careers?job={k}#explore">{X.e("See all paths on the career map")}</a></p></section>'), used
+
+
 def role_body(C, k, X):
     S, R = C["sources"], C["roles"]
     r, p = R[k], R[k]["pay"] or {}
@@ -744,8 +814,8 @@ def role_body(C, k, X):
         gap = " " + X.e("The median is {diff} a year more than the median for nursing assistants ({cna})",
                         diff=X.money(p["median"] - cna), cna=X.money(cna)) + c.sup(R["cna"]["pay"]["src"]) + "."
 
-    came = [j for j in ORDER if k in R[j].get("next", [])]
-    went = r.get("next", [])
+    path, used = path_html(C, X, k)
+    came = went = []
 
     def job_links(ks, types=None):
         def tag(j):
@@ -762,9 +832,9 @@ def role_body(C, k, X):
             paths += f'<div><h3>{X.e("Where this job can lead")}</h3><ul class="joblist">{job_links(went, r.get("next_type"))}</ul></div>'
         paths += "</div>"
     related = [j for j in sorted(ORDER, key=lambda j: -med(R[j]))
-               if j != k and R[j]["group"] == r["group"] and j not in came and j not in went][:6]
+               if j not in used and R[j]["group"] == r["group"]][:6]
     more = [j for j in sorted(ORDER, key=lambda j: -med(R[j]))
-            if j != k and j not in related and j not in came and j not in went and R[j]["tier"] == "dest"][:max(0, 6 - len(related))]
+            if j not in used and j not in related and R[j]["tier"] == "dest"][:max(0, 6 - len(related))]
     related_html = (f'<h2>{X.e("Related careers")}</h2><ul class="joblist cols">{job_links(related + more)}</ul>'
                     f'<p class="more"><a href="/careers?job={k}#explore">{X.e("See this job on the career map")}</a></p>')
 
@@ -819,10 +889,11 @@ def role_body(C, k, X):
 <ol class="steps">{steps}</ol>
 {guide}
 
+{path}
+
 {pay_section}
 
 {money_html}
-{paths}
 {cta}
 {related_html}
 

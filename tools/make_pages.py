@@ -31,6 +31,10 @@ C = {
            "Chak egzamen ka premye etap sou yon nechèl karyè. Salè a se medyàn Massachusetts (Bureau of Labor Statistics, me 2025); louvri yon travay pou w wè sous li yo.",
            "Chaque examen peut être le premier échelon d'une carrière. Le salaire est la médiane du Massachusetts (Bureau of Labor Statistics, mai 2025) ; ouvrez un métier pour voir ses sources.",
            "Cada examen puede ser el primer paso de una carrera. El pago es la mediana de Massachusetts (Bureau of Labor Statistics, mayo de 2025); abra un trabajo para ver sus fuentes."),
+ "home_car_p": ("See 32 jobs in Massachusetts: what each one pays, what it takes and where it can lead. Every job page shows your path, step by step.",
+           "Gade 32 travay nan Massachusetts: konbyen chak travay peye, sa li mande ak kote li ka mennen w. Chak paj travay montre w chemen ou, etap pa etap.",
+           "Découvrez 32 métiers au Massachusetts : ce que chacun paie, ce qu'il exige et où il peut mener. Chaque page métier montre votre parcours, étape par étape.",
+           "Vea 32 trabajos en Massachusetts: cuánto paga cada uno, qué requiere y a dónde puede llevarle. Cada página de trabajo muestra su camino, paso a paso."),
  "lad_btn": ("Explore all 32 jobs on the career map", "Gade tout 32 travay yo sou kat karyè a", "Explorer les 32 métiers sur la carte des carrières", "Explore los 32 trabajos en el mapa de carreras"),
  "lead_h": ("Where this exam can lead", "Kote egzamen sa a ka mennen w", "Où cet examen peut vous mener", "A dónde puede llevarle este examen"),
  "lead_btn": ("See every job it can lead to", "Gade tout travay li ka mennen w", "Voir tous les métiers où il peut mener", "Ver todos los trabajos a los que puede llevarle"),
@@ -134,6 +138,7 @@ C_PT = {
  "nav_app": "App Android",
  "lad_h": "Aonde sua prova pode levar você?",
  "lad_p": "Cada prova pode ser o primeiro degrau de uma carreira. O salário é a mediana de Massachusetts (Bureau of Labor Statistics, maio de 2025); abra uma profissão para ver as fontes.",
+ "home_car_p": "Veja 32 profissões em Massachusetts: quanto cada uma paga, o que exige e aonde pode levar. Cada página de profissão mostra seu caminho, passo a passo.",
  "lad_btn": "Explore as 32 profissões no mapa de carreiras",
  "lead_h": "Aonde esta prova pode levar você",
  "lead_btn": "Ver todas as profissões a que ela pode levar",
@@ -393,9 +398,8 @@ def home(D, d):
 </div></div></section>
 
 <section class="band alt" id="careers"><div class="wrap">
-<h2 {T(d,"lad_h")}</h2>
-<p class="muted" {T(d,"lad_p")}</p>
-<div class="xladders">{"".join(ladder(t, d) for t in ("cna", "hha", "permit"))}</div>
+<h2 {T(d,"careers_h")}</h2>
+<p class="muted" {T(d,"home_car_p")}</p>
 <div class="row"><a class="btn big" href="careers#explore" {T(d,"lad_btn")}</a><a class="btn ghost big" href="cna-to-lpn-massachusetts" {T(d,"article_btn")}</a></div>
 </div></section>
 

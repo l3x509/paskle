@@ -2236,7 +2236,9 @@
      ]
     }
    ],
-   "next": [],
+   "next": [
+    "dh"
+   ],
    "bls": {
     "edu": "Postsecondary nondegree award",
     "exp": "None",
@@ -2244,6 +2246,9 @@
     "src": [
      "bls_et"
     ]
+   },
+   "next_type": {
+    "dh": "school"
    }
   },
   "itsupport": {
@@ -2959,8 +2964,7 @@
       "ma_guard_form"
      ]
     }
-   ],
-   "next": []
+   ]
   },
   "frontdesk": {
    "name": "Hotel front desk agent",

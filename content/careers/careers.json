@@ -747,6 +747,110 @@
    "kind": "money",
    "checked": "2027-01-01",
    "official": true
+  },
+  "ooh_guard": {
+   "t": "Occupational Outlook Handbook: Security guards and gambling surveillance officers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/protective-service/security-guards.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_bus": {
+   "t": "Occupational Outlook Handbook: Bus drivers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/transportation-and-material-moving/bus-drivers.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_delivery": {
+   "t": "Occupational Outlook Handbook: Delivery truck drivers and driver/sales workers",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/transportation-and-material-moving/delivery-truck-drivers-and-driver-sales-workers.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ooh_concierge": {
+   "t": "Occupational Outlook Handbook: Concierges",
+   "pub": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/personal-care-and-service/concierges.htm",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "onet_desk": {
+   "t": "Hotel, motel, and resort desk clerks: details",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/details/43-4081.00",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "onet_desk_titles": {
+   "t": "Hotel, motel, and resort desk clerks: summary and reported job titles",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/summary/43-4081.00",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "onet_concierge": {
+   "t": "Concierges: summary and reported job titles",
+   "pub": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/summary/39-6012.00",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_guard_law": {
+   "t": "General Laws chapter 147, section 23: license needed for watch, guard or patrol agencies",
+   "pub": "Massachusetts Legislature",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter147/Section23",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_guard_form": {
+   "t": "Employee sworn statement for private investigator, watch and guard companies (chapter 147, section 28)",
+   "pub": "Massachusetts State Police",
+   "url": "https://forms.mass.gov/eopss-msp/form/13",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_schoolbus": {
+   "t": "Apply for a school bus driver certificate",
+   "pub": "Massachusetts Registry of Motor Vehicles",
+   "url": "https://www.mass.gov/how-to/apply-for-a-school-bus-driver-certificate",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_7d": {
+   "t": "Apply for a school pupil transport (7D) driver's certificate",
+   "pub": "Massachusetts Registry of Motor Vehicles",
+   "url": "https://www.mass.gov/how-to/apply-for-your-school-pupil-transport-7d-learners-permit-and-drivers-license",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_tnc": {
+   "t": "Rideshare driver eligibility requirements",
+   "pub": "Massachusetts Department of Public Utilities, TNC Division",
+   "url": "https://www.mass.gov/info-details/rideshare-driver-eligibility-requirements",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
+  },
+  "ma_tnc_appeal": {
+   "t": "Appeal your rideshare background check denial or suspension",
+   "pub": "Massachusetts Department of Public Utilities, TNC Division",
+   "url": "https://www.mass.gov/info-details/appeal-your-rideshare-background-check-denial-or-suspension",
+   "kind": "rules",
+   "checked": "2027-01-01",
+   "official": true
   }
  },
  "roles": {
@@ -2486,6 +2590,507 @@
      "bls_et"
     ]
    }
+  },
+  "schoolbus": {
+   "name": "School bus driver",
+   "soc": "53-3051",
+   "tier": "start",
+   "slug": "school-bus-driver",
+   "short": "school bus driver",
+   "group": "driving",
+   "pay": {
+    "median": 65170,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Short-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   },
+   "edu": "High school diploma or equivalent",
+   "edu_src": [
+    "ooh_bus",
+    "bls_et"
+   ],
+   "needs": "A commercial driver's license with passenger (P) and school bus (S) endorsements, plus a Massachusetts school bus certificate from the RMV.",
+   "needs_src": [
+    "ooh_bus",
+    "ma_schoolbus"
+   ],
+   "what": "School bus drivers take students to and from school and school activities. They watch over children getting on and off, keep order on the bus and help children with disabilities.",
+   "duties": [
+    "Drive students to and from school and activities",
+    "Watch over children as they get on and off the bus",
+    "Help children with disabilities",
+    "Keep order and enforce the school's rules on the bus",
+    "Report discipline problems"
+   ],
+   "where": "Part-time work is common. School bus drivers work only during the school year, and many make several trips a day when schools start and end at different times.",
+   "about_src": [
+    "ooh_bus"
+   ],
+   "steps": [
+    {
+     "text": "Get a commercial driver's license (CDL) with the passenger (P) and school bus (S) endorsements. Some drivers earn the CDL during on-the-job training.",
+     "src": [
+      "ooh_bus"
+     ]
+    },
+    {
+     "text": "Finish the pre-service training before you apply: 40 hours if you already hold a CDL, or 60 hours (28 in class, 32 behind the wheel) if you don't. You also need a first aid course that covers using an epinephrine auto-injector.",
+     "src": [
+      "ma_schoolbus"
+     ]
+    },
+    {
+     "text": "Have a medical exam within 90 days of applying, and fill out a notarized CORI (criminal record) form.",
+     "src": [
+      "ma_schoolbus"
+     ]
+    },
+    {
+     "text": "Apply online to the RMV for a school bus certificate. It costs $15 and is renewed every year.",
+     "src": [
+      "ma_schoolbus"
+     ]
+    }
+   ],
+   "note": "Smaller school vehicles, such as vans, need a different Massachusetts certificate called 7D. The RMV offers the 7D written test in Spanish, Haitian Creole and Portuguese as well as English.",
+   "note_src": [
+    "ma_7d"
+   ],
+   "next": [
+    "transit"
+   ],
+   "next_type": {
+    "transit": "next"
+   }
+  },
+  "transit": {
+   "name": "City and intercity bus driver",
+   "soc": "53-3052",
+   "tier": "start",
+   "slug": "bus-driver",
+   "short": "bus driver",
+   "seo": "bus driver",
+   "group": "driving",
+   "pay": {
+    "median": 65460,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Moderate-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   },
+   "edu": "High school diploma or equivalent",
+   "edu_src": [
+    "ooh_bus",
+    "bls_et"
+   ],
+   "needs": "A commercial driver's license with a passenger (P) endorsement.",
+   "needs_src": [
+    "ooh_bus"
+   ],
+   "what": "Transit bus drivers drive set routes in a city or its suburbs and stop often. Intercity bus drivers travel between cities, sometimes across state lines.",
+   "duties": [
+    "Drive a set route on a daily schedule",
+    "Collect fares",
+    "Answer questions about routes and transfers",
+    "Report accidents to a dispatcher",
+    "On intercity trips, check tickets and help with baggage"
+   ],
+   "where": "Schedules may include early mornings, evenings or weekends. Transit and intercity bus drivers have one of the highest injury and illness rates of all jobs, mostly from vehicle accidents.",
+   "about_src": [
+    "ooh_bus"
+   ],
+   "steps": [
+    {
+     "text": "Get a commercial driver's license (CDL) with a passenger (P) endorsement. Some people earn the CDL during on-the-job training.",
+     "src": [
+      "ooh_bus"
+     ]
+    },
+    {
+     "text": "Keep a good driving record and pass the employer's background check.",
+     "src": [
+      "ooh_bus"
+     ]
+    },
+    {
+     "text": "Meet the federal hearing, vision and health standards for commercial drivers.",
+     "src": [
+      "ooh_bus"
+     ]
+    },
+    {
+     "text": "Learn the routes through on-the-job training, including practice runs with an experienced driver.",
+     "src": [
+      "ooh_bus"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "delivery": {
+   "name": "Delivery driver (van or small truck)",
+   "soc": "53-3033",
+   "tier": "start",
+   "slug": "delivery-driver",
+   "short": "delivery driver",
+   "seo": "delivery driver",
+   "group": "driving",
+   "pay": {
+    "median": 48110,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Short-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   },
+   "edu": "High school diploma or equivalent",
+   "edu_src": [
+    "ooh_delivery",
+    "bls_et"
+   ],
+   "needs": "A driver's license from the state where you work and a clean driving record. These drivers use trucks under 26,001 pounds, which don't need a commercial license.",
+   "needs_src": [
+    "ooh_delivery"
+   ],
+   "what": "Delivery drivers drive vans and small trucks from distribution centers to homes and businesses. They load and unload their cargo and often choose their own route.",
+   "duties": [
+    "Load and unload packages",
+    "Drive a van or small truck on a delivery route",
+    "Choose the best route between stops",
+    "Drop off packages with customers"
+   ],
+   "where": "The job is physically demanding, with lots of lifting, carrying and walking, and these drivers have one of the highest injury rates of all jobs. Drivers often work weekends and holidays, and some start very early or work late.",
+   "about_src": [
+    "ooh_delivery"
+   ],
+   "note": "This page is about drivers a company employs, such as a delivery service. If you deliver through an app with your own car, you work for yourself: see Rideshare and app delivery driver.",
+   "note_src": [
+    "ooh_delivery"
+   ],
+   "steps": [
+    {
+     "text": "Get your driver's license and keep a clean driving record.",
+     "src": [
+      "ooh_delivery"
+     ]
+    },
+    {
+     "text": "Apply to a delivery company. Most drivers train on the job for a month or less.",
+     "src": [
+      "ooh_delivery"
+     ]
+    },
+    {
+     "text": "To drive bigger trucks later, get a commercial learner's permit and then a commercial driver's license.",
+     "src": [
+      "ma_clp"
+     ]
+    }
+   ],
+   "next": [
+    "truck"
+   ],
+   "next_type": {
+    "truck": "next"
+   }
+  },
+  "rideshare": {
+   "name": "Rideshare and app delivery driver",
+   "soc": "",
+   "tier": "start",
+   "slug": "rideshare-driver",
+   "short": "rideshare driver",
+   "seo": "rideshare driver",
+   "group": "driving",
+   "pay": null,
+   "nopay": {
+    "text": "No official pay figure. Rideshare and app drivers work for themselves, and the government wage survey does not count self-employed workers.",
+    "src": [
+     "ooh_delivery"
+    ]
+   },
+   "needs": "Be at least 21, have had a U.S. driver's license for at least 1 year (3 years if you are under 23), and pass a two-step background check. You need a Social Security number: an ITIN is not accepted.",
+   "needs_src": [
+    "ma_tnc"
+   ],
+   "what": "Rideshare drivers use their own car to drive passengers for app companies such as Uber and Lyft. App delivery drivers use their own car to deliver orders, such as takeout food.",
+   "duties": [
+    "Accept ride or delivery requests in an app",
+    "Pick up passengers or orders and drive them where they need to go",
+    "Use your own car"
+   ],
+   "where": "You work for yourself, not as an employee. That is why the government has no official salary figure for this work.",
+   "about_src": [
+    "ma_tnc_appeal",
+    "ooh_delivery"
+   ],
+   "steps": [
+    {
+     "text": "Be at least 21, and have had a U.S. driver's license for at least 1 year, or at least 3 years if you are under 23.",
+     "src": [
+      "ma_tnc"
+     ]
+    },
+    {
+     "text": "Apply in the app. The company first checks your criminal and driving history across the country.",
+     "src": [
+      "ma_tnc"
+     ]
+    },
+    {
+     "text": "The state's TNC Division then checks your Massachusetts criminal record, driving record, warrants and the sex offender registry.",
+     "src": [
+      "ma_tnc"
+     ]
+    },
+    {
+     "text": "When you pass, you get a Background Check Clearance Certificate. Every rideshare driver in Massachusetts needs one.",
+     "src": [
+      "ma_tnc_appeal"
+     ]
+    }
+   ],
+   "next": [
+    "delivery"
+   ],
+   "next_type": {
+    "delivery": "next"
+   },
+   "class": {
+    "id": "A",
+    "why": "No school or exam: you need a driver's license, a clean record and a background check.",
+    "src": [
+     "ma_tnc"
+    ]
+   }
+  },
+  "security": {
+   "name": "Security officer",
+   "soc": "33-9032",
+   "tier": "start",
+   "slug": "security-officer",
+   "short": "security officer",
+   "seo": "security officer",
+   "group": "service",
+   "pay": {
+    "median": 44670,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Short-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   },
+   "edu": "High school diploma or equivalent",
+   "edu_src": [
+    "ooh_guard",
+    "bls_et"
+   ],
+   "needs": "In Massachusetts the security company holds the license, not each officer. Before you start, you give your employer a sworn statement with your full name, date of birth and address.",
+   "needs_src": [
+    "ma_guard_law",
+    "ma_guard_form"
+   ],
+   "what": "Security officers protect property, enforce the rules on it and work to prevent crime. They patrol, watch alarms and cameras, and control who comes into a building.",
+   "duties": [
+    "Patrol property",
+    "Enforce the rules of the property",
+    "Watch alarms and video cameras",
+    "Respond to emergencies",
+    "Control who comes into the building",
+    "Write reports on what they saw during their shift"
+   ],
+   "where": "Security officers work in places such as factories, stores and office buildings. Many buildings are open 24 hours a day, so shifts rotate and night shifts are common.",
+   "about_src": [
+    "ooh_guard"
+   ],
+   "steps": [
+    {
+     "text": "A high school diploma or equivalent is typical, though some jobs don't require one.",
+     "src": [
+      "ooh_guard"
+     ]
+    },
+    {
+     "text": "Get hired by a licensed security company and give them the sworn statement Massachusetts requires.",
+     "src": [
+      "ma_guard_form"
+     ]
+    },
+    {
+     "text": "Learn the job in a few weeks of employer training on emergencies, crime prevention and communication.",
+     "src": [
+      "ooh_guard"
+     ]
+    },
+    {
+     "text": "To work armed, you also need a Massachusetts firearms license.",
+     "src": [
+      "ma_guard_form"
+     ]
+    }
+   ],
+   "next": []
+  },
+  "frontdesk": {
+   "name": "Hotel front desk agent",
+   "soc": "43-4081",
+   "tier": "start",
+   "slug": "hotel-front-desk-agent",
+   "short": "front desk agent",
+   "seo": "hotel front desk agent",
+   "group": "service",
+   "pay": {
+    "median": 39400,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Short-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   },
+   "titles": [
+    "Front desk agent",
+    "Guest service agent",
+    "Night auditor",
+    "Reservationist"
+   ],
+   "titles_src": [
+    "onet_desk_titles"
+   ],
+   "what": "Front desk agents check hotel guests in and out, make and confirm reservations, take payment and answer questions about the hotel and the area.",
+   "duties": [
+    "Make and confirm reservations",
+    "Greet guests, register them and assign rooms",
+    "Check how guests will pay",
+    "Post charges to guests' accounts",
+    "Tell housekeeping when rooms are ready to clean",
+    "Take guest complaints and pass them to a manager when needed"
+   ],
+   "where": "Most front desk agents work about 40 hours a week on a set schedule, and some stand for much of the shift.",
+   "about_src": [
+    "onet_desk"
+   ],
+   "steps": [
+    {
+     "text": "Finish high school or get an equivalent diploma. Most employers ask for one.",
+     "src": [
+      "onet_desk"
+     ]
+    },
+    {
+     "text": "Learn the hotel's systems through on-the-job training, which can take from a few days to a year.",
+     "src": [
+      "onet_desk"
+     ]
+    }
+   ],
+   "next": [
+    "concierge"
+   ],
+   "next_type": {
+    "concierge": "next"
+   }
+  },
+  "concierge": {
+   "name": "Concierge",
+   "soc": "39-6012",
+   "tier": "start",
+   "slug": "concierge",
+   "short": "concierge",
+   "group": "service",
+   "pay": {
+    "median": 40120,
+    "src": [
+     "wdx_ma",
+     "abn_ma_all"
+    ]
+   },
+   "bls": {
+    "edu": "High school diploma or equivalent",
+    "exp": "None",
+    "ojt": "Moderate-term on-the-job training",
+    "src": [
+     "bls_et"
+    ]
+   },
+   "edu": "High school diploma or equivalent",
+   "edu_src": [
+    "ooh_concierge",
+    "bls_et"
+   ],
+   "titles": [
+    "Hotel concierge",
+    "Lobby concierge",
+    "Guest service agent"
+   ],
+   "titles_src": [
+    "onet_concierge"
+   ],
+   "what": "Concierges help hotel guests, building residents and office workers with personal services, such as making reservations, arranging travel and running errands.",
+   "duties": [
+    "Greet visitors, residents and others who come into the building",
+    "Make reservations",
+    "Arrange travel",
+    "Run errands",
+    "Give advice on transportation, business services and entertainment"
+   ],
+   "where": "Concierges work at a front desk in hotels, apartment and office buildings, and senior living and care facilities. Most work full time, with shifts that can include evenings, weekends and holidays.",
+   "about_src": [
+    "ooh_concierge",
+    "onet_concierge"
+   ],
+   "steps": [
+    {
+     "text": "A high school diploma or equivalent is typically required.",
+     "src": [
+      "ooh_concierge"
+     ]
+    },
+    {
+     "text": "Train on the job after you are hired, often alongside an experienced concierge.",
+     "src": [
+      "ooh_concierge"
+     ]
+    }
+   ],
+   "next": []
   }
  },
  "tracks": [
@@ -2589,7 +3194,20 @@
     "ooh_elec",
     "ooh_plumb"
    ],
-   "branch_type": "school"
+   "branch_type": "school",
+   "also": [
+    "delivery",
+    "rideshare",
+    "schoolbus",
+    "transit"
+   ],
+   "also_note": "Other driving jobs: some start with a regular license, and bus driving needs a commercial license and training.",
+   "also_src": [
+    "ooh_delivery",
+    "ma_tnc",
+    "ooh_bus"
+   ],
+   "also_type": "next"
   }
  ],
  "figures": {
@@ -2630,6 +3248,7 @@
   "driving": "Driving",
   "it": "Computers and IT",
   "office": "Office and finance",
-  "manufacturing": "Manufacturing"
+  "manufacturing": "Manufacturing",
+  "service": "Security, hotels and customer service"
  }
 }

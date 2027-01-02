@@ -35,7 +35,8 @@ ARTICLES = [  # (page file and URL, source fragment, title, description)
 esc = mp.esc
 PHRASE_RANGE = (79000, 111000)   # the homepage says "about $80,000 to $110,000": keep the data inside it
 ORDER = ["cna", "hha", "lpn", "rn", "rad", "mri", "sono", "cv", "rt", "dh", "surg", "phleb", "ptech", "medasst", "dentasst", "emt", "para",
-         "plumb", "elec", "hvac", "itsupport", "claims", "teller", "machinist", "truck"]
+         "plumb", "elec", "hvac", "itsupport", "claims", "teller", "machinist", "security", "frontdesk", "concierge",
+         "truck", "schoolbus", "transit", "delivery", "rideshare"]
 
 
 def money(n):
@@ -79,6 +80,11 @@ def check(C):
     slugs = set()
     for k, r in R.items():
         p = r.get("pay")
+        if not p:
+            if not r.get("nopay") or r["tier"] == "dest":
+                errs.append(f"{k}: needs pay, or a sourced 'nopay' note (and it can't be a destination)")
+            else:
+                refs(f"{k}.nopay", r["nopay"].get("src"))
         if p:
             src = p.get("src", [])
             pubs = {S[i]["pub"] for i in src if i in S}
@@ -127,7 +133,9 @@ def check(C):
             if r.get("next_type", {}).get(n) not in LINKS:
                 errs.append(f"{k} -> {n}: every link needs a type ({', '.join(LINKS)})")
         b = r.get("bls") or {}
-        if not all(b.get(f) for f in ("edu", "exp", "ojt")):
+        if not b and r.get("class"):
+            pass  # no federal occupation (app-based work): the entry class is set by hand, with its source
+        elif not all(b.get(f) for f in ("edu", "exp", "ojt")):
             errs.append(f"{k}: needs the BLS education, experience and training fields")
         else:
             refs(f"{k}.bls", b.get("src"))
@@ -331,7 +339,7 @@ def lower_name(r):
 
 
 # ---------- shared pieces for /careers ----------
-GROUP_ORDER = ["nursing", "imaging", "health", "trades", "it", "office", "manufacturing", "driving"]
+GROUP_ORDER = ["nursing", "imaging", "health", "trades", "it", "office", "manufacturing", "service", "driving"]
 # How people get into a job, worked out from the BLS education and training fields (Table 5.4), or set by hand
 # with a source when a Massachusetts or federal rule changes the picture (home health aides need 75 hours of training first).
 CLASSES = {
@@ -343,6 +351,17 @@ CLASSES = {
 }
 DEGREES = {"Associate's degree", "Bachelor's degree", "Master's degree", "Doctoral or professional degree"}
 LINKS = {"next": "Next step", "specialty": "Specialty", "school": "New program"}
+
+
+def med(r):
+    """The job's Massachusetts median, or 0 for work with no official pay figure (self-employed app drivers)."""
+    return r["pay"]["median"] if r.get("pay") else 0
+
+
+def pay_html(X, r, word):
+    if not r.get("pay"):
+        return f'<span class="pay nopay">{X.e("No official pay figure")}</span>'
+    return f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e(word)}</small></span>'
 
 
 def entry_class(r):
@@ -378,6 +397,8 @@ def edges(C):
             E.setdefault(src, {})[t["start"]] = "next"
         for st in t["steps"]:
             E.setdefault(src, {}).setdefault(st["to"], st["type"])
+        for a in t.get("also", []):
+            E.setdefault(src, {}).setdefault(a, t["also_type"])
         for br in t["branches"]:
             E.setdefault(src, {}).setdefault(br, t["branch_type"])
     return E
@@ -424,7 +445,7 @@ def from_attr(rm, k, which=("near", "far")):
 
 
 def by_group_then_pay(R):
-    return sorted(R, key=lambda k: (GROUP_ORDER.index(R[k]["group"]), -R[k]["pay"]["median"]))
+    return sorted(R, key=lambda k: (GROUP_ORDER.index(R[k]["group"]), -med(R[k])))
 
 
 def job_card(C, X, c, k, tag="li", cls="jobcard", extra=""):
@@ -438,12 +459,12 @@ def job_card(C, X, c, k, tag="li", cls="jobcard", extra=""):
     return (f'<{tag} class="{cls}" data-kind="{kind}" data-group="{r["group"]}" data-class="{ec}"{" data-practice" if pr else ""}{extra}>'
             f'<span class="grp">{X.e(C["groups"][r["group"]])}</span>'
             f'<a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
-            f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median a year")}</small></span>'
+            f'{pay_html(X, r, "median a year")}'
             f'{edu}{pr}</{tag}>')
 
 
 SHORT_GROUPS = {"nursing": "Nursing", "imaging": "Imaging", "health": "Other health", "trades": "Trades", "it": "IT",
-                "office": "Office", "manufacturing": "Manufacturing", "driving": "Driving"}
+                "office": "Office", "manufacturing": "Manufacturing", "service": "Service", "driving": "Driving"}
 
 
 def field_chips(C, X, attr):
@@ -479,11 +500,11 @@ def check_band(C, X, c):
 </div></section>'''
 
 
-def hero(C, X, eyebrow, h1, lead):
+def hero(C, X, eyebrow, h1, lead, **kw):
     return f'''<section class="hero slim"><div class="wrap">
 <p class="eyebrow">{X.e(eyebrow)}</p>
 <h1>{X.e(h1)}</h1>
-<p class="lead">{X.e(lead)}</p>
+<p class="lead">{X.e(lead, **kw)}</p>
 </div></section>'''
 
 
@@ -507,8 +528,8 @@ def mnode(C, X, c, rm, fresh, k):
     pr = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
     near = f' <span class="tag">{X.e("near $80k")}</span>' if r.get("near") else ""
     ec = entry_class(r)
-    return (f'<li class="mnode" data-pay="{r["pay"]["median"]}"{item_attrs(C, rm, fresh, k)}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
-            f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small></span>'
+    return (f'<li class="mnode" data-pay="{med(r)}"{item_attrs(C, rm, fresh, k)}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
+            f'{pay_html(X, r, "median")}'
             f'<span class="cls cls-{ec}">{X.e(CLASSES[ec][0])}</span>{pr}</li>')
 
 
@@ -547,11 +568,11 @@ def careers_body(C, X):
                           practice_link("permit", X.e("Practice the permit test free"), "strong"))
               + start_box("fresh", "You're starting fresh",
                           X.e("Every job below can be started without a college degree or related work experience."), ""))
-    entry = sorted([k for k, r in R.items() if r["tier"] != "dest"], key=lambda k: -R[k]["pay"]["median"])
-    dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
+    entry = sorted([k for k, r in R.items() if r["tier"] != "dest"], key=lambda k: -med(R[k]))
+    dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -med(R[k]))
     cards = "".join(job_card(C, X, c, k, extra=reach_attrs(C, rm, fresh, k)) for k in by_group_then_pay(R))
     body = hero(C, X, "Careers · Massachusetts", "Careers in Massachusetts",
-                "25 jobs in health care, the trades, IT, office work, manufacturing and driving. Pick where you're starting to see where it can lead, what each job pays and what it takes. Every fact links to its source.") + f'''
+                "{n} jobs in health care, the trades, IT, office work, manufacturing, service and driving. Pick where you're starting to see where it can lead, what each job pays and what it takes. Every fact links to its source.", n=len(R)) + f'''
 
 <section class="band" id="explore"><div class="wrap">
 <h2>{X.e("Where are you starting?")}</h2>
@@ -599,7 +620,7 @@ def careers_body(C, X):
 
 def careers_page(C, d, XS):
     title = "Careers in Massachusetts: career map, pay and how to get there | Paskle"
-    desc = ("An interactive map of 25 careers in Massachusetts, from CNA, pharmacy technician and EMT to RN, HVAC technician, help desk "
+    desc = (f"An interactive map of {len(C['roles'])} careers in Massachusetts, from CNA, security officer and school bus driver to RN, HVAC technician, help desk "
             "and claims adjuster. Pick where you're starting and see where it leads, with pay, duties and steps, all sourced.")
     ld = [breadcrumbs([("Paskle", ""), ("Careers", "careers")])]
     return page("careers", title, desc, {code: careers_body(C, XS[code]) for code in LANGS}, d, ld)
@@ -613,7 +634,7 @@ def tracks_html(C, X, c):
         r = R[k]
         practice = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
         return (f'<li class="{cls}"><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>'
-                f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small></span>{practice}</li>')
+                f'{pay_html(X, r, "median")}{practice}</li>')
 
     out = []
     for t in C["tracks"]:
@@ -634,9 +655,13 @@ def tracks_html(C, X, c):
             lis.append(node(st["to"], "node goal" if R[st["to"]]["tier"] == "dest" else "node"))
         br = ""
         if t["branches"]:
-            chips = "".join(f'<a class="chip" href="{url(R[b])}">{X.e(R[b]["name"])} <b>{X.money(R[b]["pay"]["median"])}</b></a>'
-                            for b in sorted(t["branches"], key=lambda b: -R[b]["pay"]["median"]))
+            chips = "".join(f'<a class="chip" href="{url(R[b])}">{X.e(R[b]["name"])} <b>{X.money(med(R[b])) if med(R[b]) else ""}</b></a>'
+                            for b in sorted(t["branches"], key=lambda b: -med(R[b])))
             br = f'<div class="branches"><p>{X.e(t["branch_note"])}{c.sup(t["branch_src"])}</p><div class="chips">{chips}</div></div>'
+        if t.get("also"):
+            chips = "".join(f'<a class="chip" href="{url(R[b])}">{X.e(R[b]["name"])} <b>{X.money(med(R[b])) if med(R[b]) else ""}</b></a>'
+                            for b in sorted(t["also"], key=lambda b: -med(R[b])))
+            br += f'<div class="branches"><p>{X.e(t["also_note"])}{c.sup(t["also_src"])}</p><div class="chips">{chips}</div></div>'
         out.append(f'<article class="track" id="from-{t["id"]}"><h3>{X.e(t["title"])}</h3><ol class="ladder">{"".join(lis)}</ol>{br}</article>')
     return "".join(out)
 
@@ -646,7 +671,8 @@ def finder_html(C, X, c):
     qs = [
         ("f1", "What kind of work interests you most?",
          [("nursing", "Caring for people"), ("imaging health", "Other health care jobs"), ("trades", "Building and fixing"),
-          ("it", "Computers and IT"), ("office", "Office and money"), ("manufacturing", "Making things"), ("driving", "Driving")]),
+          ("it", "Computers and IT"), ("office", "Office and money"), ("manufacturing", "Making things"),
+          ("service", "Security, hotels and service"), ("driving", "Driving")]),
         ("f2", "When do you need to be working?",
          [("entry", "As soon as I can"), ("dest", "I can train for a year or more first")]),
         ("f3", "Do you already have any of these?",
@@ -659,7 +685,7 @@ def finder_html(C, X, c):
     # data-below: the starting points this job leads to, so a CNA isn't offered home health aide as a "next step".
     below = {k: " ".join(s for s in STARTS if s in R and k != s and s in reach_from(C, k)) for k in R}
     items = "".join(job_card(C, X, c, k, cls="jobcard fit",
-                             extra=f' data-from="{from_attr(rm, k)}" data-below="{below[k]}" data-key="{k}" data-pay="{R[k]["pay"]["median"]}" hidden')
+                             extra=f' data-from="{from_attr(rm, k)}" data-below="{below[k]}" data-key="{k}" data-pay="{med(R[k])}" hidden')
                     for k in by_group_then_pay(R))
     return f'''<form class="finder" data-finder novalidate>
 {"".join(sets)}
@@ -676,7 +702,8 @@ def finder_html(C, X, c):
 # ---------- one page per job ----------
 def role_body(C, k, X):
     S, R = C["sources"], C["roles"]
-    r, p = R[k], R[k]["pay"]
+    r, p = R[k], R[k]["pay"] or {}
+    nop = not p                                  # work with no official pay figure (self-employed app drivers)
     c = Cites(S, X)
     en = X.code == "en"
     seo = r.get("seo", lower_name(r))            # the job name people search for, e.g. "registered nurse"
@@ -684,8 +711,11 @@ def role_body(C, k, X):
     # English headings name the job (good for search); the translations use their own phrasing for each heading.
     job_h1 = X("How to become {a} {job} in Massachusetts", a=an(seo), job=X(seo))
     ec = entry_class(r)
-    facts = [f'<dt>{X.e("Median pay")}</dt><dd>{X.e("{pay} a year", pay=X.money(p["median"]))}{c.sup(p["src"])}'
-             f' <span class="muted">{X.e("about {h} an hour", h=X.money(round(p["median"] / 2080)))}</span></dd>']
+    if nop:
+        facts = [f'<dt>{X.e("Pay")}</dt><dd>{X.e(r["nopay"]["text"])}{c.sup(r["nopay"]["src"])}</dd>']
+    else:
+        facts = [f'<dt>{X.e("Median pay")}</dt><dd>{X.e("{pay} a year", pay=X.money(p["median"]))}{c.sup(p["src"])}'
+                 f' <span class="muted">{X.e("about {h} an hour", h=X.money(round(p["median"] / 2080)))}</span></dd>']
     if "p10" in p:
         facts.append(f'<dt>{X.e("Lowest-paid 10% earn under")}</dt><dd>{X.money(p["p10"])}</dd>')
     facts.append(f'<dt>{X.e("How people get in")}</dt><dd><span class="cls cls-{ec}">{X.e(CLASSES[ec][0])}</span> '
@@ -708,7 +738,9 @@ def role_body(C, k, X):
         pay_note = f'<p class="muted">{X.e("Half of the people in this job in Massachusetts earn more than the median and half earn less. New workers usually start lower. We show only the median here because it is the one figure our sources give exactly for this job.")}</p>'
     gap = ""
     cna = R["cna"]["pay"]["median"]
-    if k not in ("cna", "hha") and r["group"] in ("nursing", "imaging", "health") and p["median"] - cna >= 5000:
+    if nop:
+        pass
+    elif k not in ("cna", "hha") and r["group"] in ("nursing", "imaging", "health") and p["median"] - cna >= 5000:
         gap = " " + X.e("The median is {diff} a year more than the median for nursing assistants ({cna})",
                         diff=X.money(p["median"] - cna), cna=X.money(cna)) + c.sup(R["cna"]["pay"]["src"]) + "."
 
@@ -719,7 +751,7 @@ def role_body(C, k, X):
         def tag(j):
             t = (types or {}).get(j)
             return f' <span class="ltype lt-{t}">{X.e(LINKS[t])}</span>' if t else ""
-        return "".join(f'<li><a href="{url(R[j])}">{X.e(R[j]["name"])}</a>{tag(j)} <span class="muted">{X.e("{pay} median", pay=X.money(R[j]["pay"]["median"]))}</span></li>' for j in ks)
+        return "".join(f'<li><a href="{url(R[j])}">{X.e(R[j]["name"])}</a>{tag(j)} <span class="muted">{X.e("{pay} median", pay=X.money(med(R[j]))) if med(R[j]) else X.e("No official pay figure")}</span></li>' for j in ks)
 
     paths = ""
     if came or went:
@@ -729,9 +761,9 @@ def role_body(C, k, X):
         if went:
             paths += f'<div><h3>{X.e("Where this job can lead")}</h3><ul class="joblist">{job_links(went, r.get("next_type"))}</ul></div>'
         paths += "</div>"
-    related = [j for j in sorted(ORDER, key=lambda j: -R[j]["pay"]["median"])
+    related = [j for j in sorted(ORDER, key=lambda j: -med(R[j]))
                if j != k and R[j]["group"] == r["group"] and j not in came and j not in went][:6]
-    more = [j for j in sorted(ORDER, key=lambda j: -R[j]["pay"]["median"])
+    more = [j for j in sorted(ORDER, key=lambda j: -med(R[j]))
             if j != k and j not in related and j not in came and j not in went and R[j]["tier"] == "dest"][:max(0, 6 - len(related))]
     related_html = (f'<h2>{X.e("Related careers")}</h2><ul class="joblist cols">{job_links(related + more)}</ul>'
                     f'<p class="more"><a href="/careers?job={k}#explore">{X.e("See this job on the career map")}</a></p>')
@@ -755,7 +787,13 @@ def role_body(C, k, X):
             f'<h3>{X.e(m["name"])}</h3><p>{X.e(m["text"])}{c.sup(m["src"])}</p>' for m in C["money"]
             if "Career Ladder" not in m["name"] or k == "lpn")
 
-    intro = X.e("The median {job} in Massachusetts earns {pay} a year.", job=esc(X(lower_name(r))), pay=X.money(p["median"]))
+    pay_section = (f'''<h2>{X.e("{job} pay in Massachusetts", job=esc(X(plain)))}</h2>
+<p>{X.e(r["nopay"]["text"])}{c.sup(r["nopay"]["src"])}</p>''' if nop else f'''<h2>{X.e("{job} pay in Massachusetts", job=esc(X(plain)))}</h2>
+<p>{X.e("Yearly wages across the state from the Bureau of Labor Statistics survey of May 2025")}{c.sup(p["src"])}.{gap}</p>
+<div class="tablewrap fit"><table class="paytable mini"><tbody>{pay_rows}</tbody></table></div>
+{pay_note}''')
+    intro = (X.e("There is no official pay figure for this work, because these drivers work for themselves.") if nop else
+             X.e("The median {job} in Massachusetts earns {pay} a year.", job=esc(X(lower_name(r))), pay=X.money(p["median"])))
     if r.get("near"):
         intro += " " + X.e("That is just under {k80}, but the top quarter earn over {p75}.", k80=X.money(80000), p75=X.money(p["p75"]))
     intro += " " + X.e("Here is what the job involves and the steps to get there.")
@@ -781,10 +819,7 @@ def role_body(C, k, X):
 <ol class="steps">{steps}</ol>
 {guide}
 
-<h2>{X.e("{job} pay in Massachusetts", job=esc(X(plain)))}</h2>
-<p>{X.e("Yearly wages across the state from the Bureau of Labor Statistics survey of May 2025")}{c.sup(p["src"])}.{gap}</p>
-<div class="tablewrap fit"><table class="paytable mini"><tbody>{pay_rows}</tbody></table></div>
-{pay_note}
+{pay_section}
 
 {money_html}
 {paths}
@@ -799,7 +834,7 @@ def role_body(C, k, X):
 
 def role_page(C, d, k, XS):
     R = C["roles"]
-    r, p = R[k], R[k]["pay"]
+    r, p = R[k], R[k]["pay"] or {}
     bodies = {}
     for code in LANGS:
         bodies[code], h = role_body(C, k, XS[code])
@@ -807,17 +842,20 @@ def role_page(C, d, k, XS):
             h1 = h
     plain = plain_name(r)
     title = f"{h1} | Paskle"
-    desc = (f"{plain} in Massachusetts: median pay {XS['en'].money(p['median'])} a year (BLS, May 2025), what the job involves, "
-            f"and the training, exams and license you need. Sources cited.")
+    desc = ((f"{plain} in Massachusetts: median pay {XS['en'].money(p['median'])} a year (BLS, May 2025), what the job involves, "
+             f"and the training, exams and license you need. Sources cited.") if p else
+            f"{plain} in Massachusetts: the age, license and background check rules, what the work involves and how to start. Sources cited.")
     dist = {"@type": "MonetaryAmountDistribution", "name": "base", "currency": "USD", "duration": "P1Y",
-            "median": p["median"]}
+            "median": p.get("median")}
     for f, key in (("p10", "percentile10"), ("p25", "percentile25"), ("p75", "percentile75"), ("p90", "percentile90")):
         if f in p:
             dist[key] = p[f]
     occ = {"@context": "https://schema.org", "@type": "Occupation", "name": r["name"], "description": r["what"],
-           "occupationLocation": [{"@type": "State", "name": "Massachusetts"}], "estimatedSalary": [dist],
+           "occupationLocation": [{"@type": "State", "name": "Massachusetts"}],
            "mainEntityOfPage": mp.SITE + "careers/" + r["slug"], "dateModified": C["as_of"],
            "responsibilities": "; ".join(r["duties"])}
+    if p:
+        occ["estimatedSalary"] = [dist]
     if r.get("edu"):
         occ["educationRequirements"] = r["edu"]
     ld = [occ, breadcrumbs([("Paskle", ""), ("Careers", "careers"), (r["name"], "careers/" + r["slug"])])]

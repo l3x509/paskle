@@ -150,7 +150,7 @@
     el.textContent = t.replace("{n}", n).replace("{t}", extra && extra.t != null ? extra.t : "").replace("{start}", extra && extra.start || "");
   }
   // /careers: one state drives the doors, the filters, the map and the list, and survives a language switch.
-  var CS = { pick: "", field: "", show: "all", view: "map", job: "" };
+  var CS = { pick: "", field: "", show: "all", view: "map", job: "", rest: false };
   (function () {
     var f = q.get("from"), g = q.get("field"), v = q.get("view"), j = q.get("job");
     if (/^(cna|hha|license|fresh)$/.test(f || "")) CS.pick = f;
@@ -176,41 +176,72 @@
     var v = CS.pick, n = 0, m = 0, shown = 0, total = 0;
     var mapPane = ex.querySelector('[data-view-pane="map"]'), listPane = ex.querySelector('[data-view-pane="list"]');
     mapPane.hidden = CS.view !== "map"; listPane.hidden = CS.view !== "list";
-    ex.querySelector(".maplegend").hidden = !v || CS.view !== "map";
-    [mapPane, listPane].forEach(function (pane) { pane.classList.toggle("picked", !!v); });
-    var seen = {};
-    ex.querySelectorAll('[data-view-pane] .mnode, [data-view-pane] .jobcard').forEach(function (el) {
-      var inList = !!el.closest('[data-view-pane="list"]'), k = el.dataset.key, d = el.dataset;
-      var ok = (!CS.field || d.group === CS.field) &&
-               (CS.show === "all" || (CS.show === "practice" ? el.hasAttribute("data-practice") :
-                CS.show === "nodegree" ? "ABC".indexOf(d.class) > -1 : d.kind === CS.show));
+    listPane.classList.toggle("picked", !!v);
+    ex.querySelectorAll(".startbox").forEach(function (sb) { sb.hidden = sb.dataset.start !== v; });
+    function passes(el) {
+      var d = el.dataset;
+      return (!CS.field || d.group === CS.field) &&
+             (CS.show === "all" || (CS.show === "practice" ? el.hasAttribute("data-practice") :
+              CS.show === "nodegree" ? "ABC".indexOf(d.class) > -1 : d.kind === CS.show));
+    }
+    // The map: two columns that answer "where can this start lead?" (next steps, then jobs that need a new program);
+    // every other job waits behind one button. With no start chosen: first jobs, then the $80k+ jobs.
+    var cols = { a: [], b: [], rest: [] }, isMap = CS.view === "map";
+    mapPane.querySelectorAll(".mnode").forEach(function (el) {
+      var d = el.dataset, ok = passes(el), where;
+      var hit = !!v && has(d.near, v), far = !!v && !hit && has(d.far, v);
+      el.classList.toggle("focus", !!CS.job && d.key === CS.job);
+      if (!v) where = d.kind === "dest" ? "b" : "a";
+      else if (v === "fresh") where = hit ? (d.kind === "dest" ? "b" : "a") : "rest";
+      else if (d.self === v) where = null;
+      else where = hit ? "a" : far ? "b" : "rest";
+      el.hidden = !ok || !where;
+      if (where) cols[where].push(el);
+      if (isMap) { total++; if (ok && where && where !== "rest") { shown++; if (hit) n++; if (far) m++; } }
+    });
+    function byPay(x, y) { return (+y.dataset.pay || 0) - (+x.dataset.pay || 0); }
+    ["a", "b"].forEach(function (c) {
+      var sec = mapPane.querySelector('[data-col="' + c + '"]'), ol = sec.querySelector("ol"), h = sec.querySelector(".colh");
+      cols[c].sort(byPay).forEach(function (el) { ol.appendChild(el); });
+      var mode = v && v !== "fresh" ? "data-h-pick" : "data-h", sub = sec.querySelector(".colsub");
+      var cnt = cols[c].filter(function (el) { return !el.hidden; }).length;
+      h.textContent = h.getAttribute(mode) + (v ? " (" + cnt + ")" : "");
+      if (sub) sub.textContent = sub.getAttribute(mode);
+      sec.hidden = !ol.querySelector(".mnode:not([hidden])");
+    });
+    var rb = mapPane.querySelector(".restbox"), rc = rb.querySelector(".restcol"), rbtn = rb.querySelector("[data-rest]");
+    cols.rest.sort(byPay).forEach(function (el) { rc.appendChild(el); });
+    var nRest = cols.rest.filter(function (el) { return !el.hidden; }).length;
+    rb.hidden = !v || !nRest; rc.hidden = !CS.rest;
+    rbtn.textContent = CS.rest ? rbtn.getAttribute("data-t-hide") : rbtn.getAttribute("data-t-show").replace("{n}", nRest);
+    rbtn.setAttribute("aria-expanded", CS.rest ? "true" : "false");
+    // The list: the jobs a chosen start leads to, marked solid (next step) or dashed (new program).
+    listPane.querySelectorAll(".jobcard").forEach(function (el) {
+      var d = el.dataset, ok = passes(el);
       var hit = !!v && has(d.near, v), far = !!v && !hit && has(d.far, v), self = !!v && d.self === v;
-      // The list keeps only the jobs a chosen start leads to; the map keeps every job and dims the rest.
-      if (inList && v && !hit && !far && !self) ok = false;
+      if (v && !hit && !far && !self) ok = false;
       el.hidden = !ok;
       el.classList.toggle("hit", hit); el.classList.toggle("far", far); el.classList.toggle("self", self);
-      el.classList.toggle("focus", !!CS.job && k === CS.job);
-      if (inList === (CS.view === "list") && k !== "license" && !seen[k]) {
-        seen[k] = 1; total++;
-        if (ok) { shown++; if (hit) n++; if (far) m++; }
-      }
+      el.classList.toggle("focus", !!CS.job && d.key === CS.job);
+      if (!isMap) { total++; if (ok) { shown++; if (hit) n++; if (far) m++; } }
     });
-    mapPane.querySelectorAll("section").forEach(function (sec) { sec.hidden = !sec.querySelector(".mnode:not([hidden])"); });
     var out = ex.querySelector(".fcount"), names = {};
     try { names = JSON.parse(out.getAttribute("data-names") || "{}"); } catch (e) {}
+    out.hidden = !!v && isMap;
     if (v === "fresh") out.textContent = (out.getAttribute("data-count-fresh") || "").replace("{n}", n);
     else if (v) out.textContent = (out.getAttribute("data-count-start") || "").replace("{start}", names[v] || v).replace("{n}", n).replace("{m}", m);
     else out.textContent = (out.getAttribute("data-count") || "").replace("{n}", shown).replace("{t}", total);
     ex.querySelector(".fnone").hidden = shown > 0;
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-pick],[data-view],[data-clear],[data-open-finder],[data-field],[data-filter]");
+    var b = e.target.closest("[data-pick],[data-view],[data-clear],[data-open-finder],[data-field],[data-filter],[data-rest]");
     if (!b || b.closest(".finder")) return;
     if (b.hasAttribute("data-open-finder")) { var fb = document.getElementById("finder"); if (fb) fb.open = true; return; }
-    if (b.hasAttribute("data-clear")) { CS.pick = ""; CS.field = ""; CS.show = "all"; CS.job = ""; }
+    if (b.hasAttribute("data-rest")) CS.rest = !CS.rest;
+    else if (b.hasAttribute("data-clear")) { CS.pick = ""; CS.field = ""; CS.show = "all"; CS.job = ""; CS.rest = false; }
     else if (b.hasAttribute("data-pick")) {
       // a second tap on the chosen start clears it
-      CS.pick = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.pick; CS.field = ""; CS.show = "all"; CS.job = "";
+      CS.pick = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.pick; CS.field = ""; CS.show = "all"; CS.job = ""; CS.rest = false;
       count("map_pick", CS.pick || "all");
     } else if (b.hasAttribute("data-view")) { CS.view = b.dataset.view; count("careers_view", CS.view); }
     else if (b.hasAttribute("data-field")) CS.field = b.dataset.field;

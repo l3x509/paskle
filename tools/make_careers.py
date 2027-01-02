@@ -508,7 +508,7 @@ def mnode(C, X, c, rm, fresh, k):
     pr = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
     near = f' <span class="tag">{X.e("near $80k")}</span>' if r.get("near") else ""
     ec = entry_class(r)
-    return (f'<li class="mnode"{item_attrs(C, rm, fresh, k)}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
+    return (f'<li class="mnode" data-pay="{r["pay"]["median"]}"{item_attrs(C, rm, fresh, k)}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
             f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small>{c.sup(r["pay"]["src"])}</span>'
             f'<span class="cls cls-{ec}">{X.e(CLASSES[ec][0])}</span>{pr}</li>')
 
@@ -532,12 +532,23 @@ def careers_body(C, X):
     show_opts = "".join(f'<option value="{v}">{X.e(t)}</option>' for v, t in shows)
     used = [g for g in GROUP_ORDER if any(r["group"] == g for r in R.values())]
     field_opts = f'<option value="">{X.e("All fields")}</option>' + "".join(f'<option value="{g}">{X.e(C["groups"][g])}</option>' for g in used)
-    lic = (f'<li class="mnode" data-key="license" data-group="driving" data-kind="entry" data-class="A" data-practice data-near="fresh" data-far="" data-self="license">'
-           f'<span class="nm">{X.e("Driver\'s license")}</span>'
-           f'<span class="how">{X.e("Learner\'s permit, then a Class D license")}{c.sup(permit_track["pre_src"])}</span>'
-           f'{practice_link("permit", X.e("Practice free"))}</li>')
-    col1 = mnode(C, X, c, rm, fresh, "cna") + mnode(C, X, c, rm, fresh, "hha") + lic
-    mid = sorted([k for k, r in R.items() if r["tier"] != "dest" and k not in STARTS], key=lambda k: -R[k]["pay"]["median"])
+    # What the page says about the chosen start: the start itself, so the map below can be all about where it leads.
+    def start_box(v, title, line, links):
+        return (f'<div class="startbox" data-start="{v}" hidden><p class="sbh">{X.e(title)}</p><p class="sbl">{line}</p>'
+                f'<p class="sblinks">{links}</p></div>')
+    def job_start(k, title):
+        r = R[k]
+        line = X.e("{pay} median pay in Massachusetts", pay=X.money(r["pay"]["median"])) + c.sup(r["pay"]["src"])
+        links = (f'<a href="{url(r)}">{X.e("What the job is and how to get it")}</a>'
+                 + practice_link(r["practice"], X.e("Practice the exam free"), "strong"))
+        return start_box(k, title, line, links)
+    starts = (job_start("cna", "You're starting as a CNA") + job_start("hha", "You're starting as a home health aide")
+              + start_box("license", "You're starting with a driver's license",
+                          X.e("Learner's permit, then a Class D license") + c.sup(permit_track["pre_src"]),
+                          practice_link("permit", X.e("Practice the permit test free"), "strong"))
+              + start_box("fresh", "You're starting fresh",
+                          X.e("Every job below can be started without a college degree or related work experience.") + c.sup(["bls_et"]), ""))
+    entry = sorted([k for k, r in R.items() if r["tier"] != "dest"], key=lambda k: -R[k]["pay"]["median"])
     dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
     cards = "".join(job_card(C, X, c, k, extra=reach_attrs(C, rm, fresh, k)) for k in by_group_then_pay(R))
     body = hero(C, X, "Careers · Massachusetts", "Careers in Massachusetts",
@@ -562,16 +573,19 @@ def careers_body(C, X):
 </div>
 <div class="subbar">
 <p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}" data-count-start="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
-<button type="button" class="linkbtn" data-clear hidden>{X.e("Clear filters")}</button>
+<button type="button" class="linkbtn" data-clear hidden>{X.e("Start over")}</button>
 {class_key(X)}
 </div>
-<p class="maplegend"><span class="li"><span class="lg solid"></span> {X.e("Next step: builds straight on the job")}</span> <span class="li"><span class="lg dashed"></span> {X.e("Needs a new school program or apprenticeship")}</span></p>
 <p class="muted fnone" hidden>{X.e("No jobs match these filters.")} <button type="button" class="linkbtn" data-clear>{X.e("Clear filters")}</button></p>
 
-<div class="mapcols" data-view-pane="map">
-<section><h3 class="colh">{X.e("Where you can start")}</h3><ol class="mcol">{col1}</ol></section>
-<section><h3 class="colh">{X.e("Other first jobs")}</h3><ol class="mcol">{"".join(mnode(C, X, c, rm, fresh, k) for k in mid)}</ol></section>
-<section><h3 class="colh">{X.e("Jobs paying about $80,000 or more")}</h3><ol class="mcol">{"".join(mnode(C, X, c, rm, fresh, k) for k in dests)}</ol></section>
+<div class="startboxes">{starts}</div>
+<div class="mapwrap" data-view-pane="map">
+<div class="mapcols">
+<section data-col="a"><h3 class="colh" data-h="{X.e("First jobs")}" data-h-pick="{X.e("Next steps")}">{X.e("First jobs")}</h3><p class="colsub" data-h="{X.e("Jobs you can start with little or no college.")}" data-h-pick="{X.e("These build on what you already do.")}">{X.e("Jobs you can start with little or no college.")}</p><ol class="mcol">{"".join(mnode(C, X, c, rm, fresh, k) for k in entry)}</ol></section>
+<section data-col="b"><h3 class="colh" data-h="{X.e("Jobs paying about $80,000 or more")}" data-h-pick="{X.e("With a new school program or apprenticeship")}">{X.e("Jobs paying about $80,000 or more")}</h3><p class="colsub" data-h="{X.e("Higher-paying jobs to aim for.")}" data-h-pick="{X.e("You would go back to school or train for these.")}">{X.e("Higher-paying jobs to aim for.")}</p><ol class="mcol">{"".join(mnode(C, X, c, rm, fresh, k) for k in dests)}</ol></section>
+</div>
+<div class="restbox" hidden><button type="button" class="linkbtn" data-rest data-t-show="{X.e("Show the other {n} jobs")}" data-t-hide="{X.e("Hide the other jobs")}"></button>
+<ol class="mcol restcol" hidden></ol></div>
 </div>
 <ul class="jobgrid alljobs" data-view-pane="list" hidden>{cards}</ul>
 <p class="muted">{X.e('"Median" means half of the people in that job in Massachusetts earn more and half earn less. New workers usually start lower.')}</p>

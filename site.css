@@ -346,3 +346,11 @@ button.door[aria-pressed="true"] span{color:var(--on-navy-2)}
 [data-view-pane][hidden],.maplegend[hidden]{display:none!important}
 .mapcols.picked .mnode.hit{border-color:var(--line)}
 @media (max-width:820px){button.door b{font-size:.95rem}button.door{padding:10px 12px;min-height:0}}
+
+/* careers filters: chip rows on wide screens, dropdowns on phones */
+.chiprows .filters.fields,.chiprows .filters.shows{padding:10px 12px;border-radius:16px}
+.chiprows .filters.fields{background:#DFF2F8;margin-top:18px}
+.chiprows .filters.shows{background:#EEF0F4;margin-top:8px}
+@media (prefers-color-scheme:dark){.chiprows .filters.fields{background:#0F3042}.chiprows .filters.shows{background:#1A2233}}
+@media (min-width:821px){.toolbar .sel{display:none}.toolbar{margin-top:12px;border-top:0;padding-top:0}.toolbar .seg{margin-left:0}}
+@media (max-width:820px){.chiprows{display:none}}

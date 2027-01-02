@@ -390,3 +390,11 @@ button.door[aria-pressed="true"] span{color:var(--on-navy-2)}
 .yourpath .node.pre{border-style:dashed}
 .yourpath .node.pre .chips{flex:1 1 100%}
 .chip.plain{background:transparent}
+/* Map/List: at the end of the Show row on wide screens; on phones and tablets, its own full-width switch above the results */
+.seg-m{display:none}
+@media (max-width:1099px){
+  .chiprows .shows .seg{display:none}
+  .seg-m{display:flex;width:100%;flex:1 1 100%;margin:0 0 8px}
+  .seg-m button{flex:1;min-height:44px;font-size:1rem}
+}
+.seg button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--brass)}

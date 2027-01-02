@@ -587,6 +587,7 @@ def careers_body(C, X):
 <div class="filters shows" role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{show_chips}{seg}</div>
 </div>
 <div class="subbar">
+{seg.replace('class="seg"', 'class="seg seg-m"', 1)}
 <p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}" data-count-start="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
 <button type="button" class="linkbtn" data-clear hidden>{X.e("Start over")}</button>
 {class_key(X)}

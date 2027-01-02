@@ -438,7 +438,7 @@ def job_card(C, X, c, k, tag="li", cls="jobcard", extra=""):
     return (f'<{tag} class="{cls}" data-kind="{kind}" data-group="{r["group"]}" data-class="{ec}"{" data-practice" if pr else ""}{extra}>'
             f'<span class="grp">{X.e(C["groups"][r["group"]])}</span>'
             f'<a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
-            f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median a year")}</small>{c.sup(r["pay"]["src"])}</span>'
+            f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median a year")}</small></span>'
             f'{edu}{pr}</{tag}>')
 
 
@@ -462,7 +462,7 @@ def class_key(X):
 
 
 def money_band(C, X, c):
-    cards = "".join(f'<div class="feat"><h3>{X.e(m["name"])}</h3><p>{X.e(m["text"])}{c.sup(m["src"])}</p></div>' for m in C["money"])
+    cards = "".join(f'<div class="feat"><h3>{X.e(m["name"])}</h3><p>{X.e(m["text"])}</p></div>' for m in C["money"])
     return f'''<section class="band alt" id="money"><div class="wrap">
 <h2>{X.e("Help paying for training")}</h2>
 <div class="feats">{cards}</div>
@@ -509,7 +509,7 @@ def mnode(C, X, c, rm, fresh, k):
     near = f' <span class="tag">{X.e("near $80k")}</span>' if r.get("near") else ""
     ec = entry_class(r)
     return (f'<li class="mnode" data-pay="{r["pay"]["median"]}"{item_attrs(C, rm, fresh, k)}><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>{near}'
-            f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small>{c.sup(r["pay"]["src"])}</span>'
+            f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small></span>'
             f'<span class="cls cls-{ec}">{X.e(CLASSES[ec][0])}</span>{pr}</li>')
 
 
@@ -538,16 +538,16 @@ def careers_body(C, X):
                 f'<p class="sblinks">{links}</p></div>')
     def job_start(k, title):
         r = R[k]
-        line = X.e("{pay} median pay in Massachusetts", pay=X.money(r["pay"]["median"])) + c.sup(r["pay"]["src"])
+        line = X.e("{pay} median pay in Massachusetts", pay=X.money(r["pay"]["median"]))
         links = (f'<a href="{url(r)}">{X.e("What the job is and how to get it")}</a>'
                  + practice_link(r["practice"], X.e("Practice the exam free"), "strong"))
         return start_box(k, title, line, links)
     starts = (job_start("cna", "You're starting as a CNA") + job_start("hha", "You're starting as a home health aide")
               + start_box("license", "You're starting with a driver's license",
-                          X.e("Learner's permit, then a Class D license") + c.sup(permit_track["pre_src"]),
+                          X.e("Learner's permit, then a Class D license"),
                           practice_link("permit", X.e("Practice the permit test free"), "strong"))
               + start_box("fresh", "You're starting fresh",
-                          X.e("Every job below can be started without a college degree or related work experience.") + c.sup(["bls_et"]), ""))
+                          X.e("Every job below can be started without a college degree or related work experience."), ""))
     entry = sorted([k for k, r in R.items() if r["tier"] != "dest"], key=lambda k: -R[k]["pay"]["median"])
     dests = sorted([k for k, r in R.items() if r["tier"] == "dest"], key=lambda k: -R[k]["pay"]["median"])
     cards = "".join(job_card(C, X, c, k, extra=reach_attrs(C, rm, fresh, k)) for k in by_group_then_pay(R))
@@ -619,7 +619,7 @@ def tracks_html(C, X, c):
         r = R[k]
         practice = practice_link(r["practice"], X.e("Practice free")) if r.get("practice") else ""
         return (f'<li class="{cls}"><a class="nm" href="{url(r)}">{X.e(r["name"])}</a>'
-                f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small></span>{c.sup(r["pay"]["src"])}{practice}</li>')
+                f'<span class="pay">{X.money(r["pay"]["median"])} <small>{X.e("median")}</small></span>{practice}</li>')
 
     out = []
     for t in C["tracks"]:

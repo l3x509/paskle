@@ -547,8 +547,8 @@ def careers_body(C, X):
     shows = [("all", "All jobs"), ("entry", "Entry-level"), ("dest", "About $80,000 or more"), ("nodegree", "No college degree"), ("practice", "Practice free on Paskle")]
     show_short = {"all": "All", "entry": "Entry-level", "dest": "$80k+", "nodegree": "No degree", "practice": "Practice free"}
     show_chips = "".join(f'<button type="button" class="fchip small" data-filter="{v}" aria-pressed="{"true" if v == "all" else "false"}" title="{X.e(t)}" aria-label="{X.e(t)}">{X.e(show_short[v])}</button>' for v, t in shows)
-    seg = (f'<div class="seg" role="group" aria-label="{X.e("View")}"><button type="button" data-view="map" aria-pressed="true">{X.e("Map")}</button>'
-           f'<button type="button" data-view="list" aria-pressed="false">{X.e("List")}</button></div>')
+    seg = (f'<div class="seg" role="group" aria-label="{X.e("View")}"><button type="button" data-view="map" aria-pressed="true">{X.e("Career map")}</button>'
+           f'<button type="button" data-view="list" aria-pressed="false">{X.e("Job list")}</button></div>')
     show_opts = "".join(f'<option value="{v}">{X.e(t)}</option>' for v, t in shows)
     used = [g for g in GROUP_ORDER if any(r["group"] == g for r in R.values())]
     field_opts = f'<option value="">{X.e("All fields")}</option>' + "".join(f'<option value="{g}">{X.e(C["groups"][g])}</option>' for g in used)

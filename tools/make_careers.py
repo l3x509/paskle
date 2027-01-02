@@ -484,7 +484,6 @@ def hero(C, X, eyebrow, h1, lead):
 <p class="eyebrow">{X.e(eyebrow)}</p>
 <h1>{X.e(h1)}</h1>
 <p class="lead">{X.e(lead)}</p>
-<p class="note">{X.e("Pay: Bureau of Labor Statistics, May 2025 · Facts checked {date}", date=X.date(C["as_of"]))}</p>
 </div></section>'''
 
 
@@ -565,11 +564,6 @@ def careers_body(C, X):
 <div class="chiprows">
 {field_chips(C, X, "data-field")}
 <div class="filters shows" role="group" aria-label="{X.e("Filter jobs")}"><span class="flabel">{X.e("Show:")}</span>{show_chips}{seg}</div>
-</div>
-<div class="toolbar">
-<label class="sel"><span>{X.e("Field:")}</span><select data-field-select>{field_opts}</select></label>
-<label class="sel"><span>{X.e("Show:")}</span><select data-filter-select>{show_opts}</select></label>
-{seg}
 </div>
 <div class="subbar">
 <p class="fcount" aria-live="polite" aria-atomic="true" data-count="{X.e("Showing {n} of {t} jobs")}" data-count-start="{X.e("From {start}. Next steps: {n}. With a new program: {m}.")}" data-count-fresh="{X.e("Starting fresh: {n} jobs with no college degree or work experience needed")}" data-names='{esc(json.dumps(names, ensure_ascii=False))}'></p>
@@ -770,7 +764,6 @@ def role_body(C, k, X):
 <p class="eyebrow"><a href="/careers">{X.e("Careers")}</a> · {X.e(C["groups"][r["group"]])}</p>
 <h1>{esc(job_h1)}</h1>
 <p class="lead">{intro}</p>
-<p class="note">{X.e("Pay: Bureau of Labor Statistics, May 2025 · Facts checked {date}", date=X.date(C["as_of"]))}</p>
 <p class="maplink"><a href="/careers?job={k}#explore">{X.e("See this job on the career map")}</a></p>
 </div></section>
 <article class="band"><div class="wrap narrow prose">
